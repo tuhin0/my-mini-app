@@ -40,4 +40,123 @@
     }
     .methods {
       display: grid;
-      grid-template-columns: repeat(2, 1fr
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+    .method-btn {
+      padding: 11px 8px;
+      border-radius: 10px;
+      border: 1px solid #35475c;
+      background: #10171f;
+      color: #cfd8e3;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .method-btn.active {
+      border-color: #29b6f6;
+      background: rgba(41, 182, 246, 0.18);
+      color: #ffffff;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #2e3d4f;
+      background: #10171f;
+      color: #ffffff;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: #18b8e8;
+      color: #081018;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .muted {
+      color: #9fb0c2;
+      font-size: 13px;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #4dd0e1;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>Earn Money Community</h2>
+  </div>
+
+  <div class="card balance-card">
+    <div class="muted" id="greeting">YOUR BALANCE</div>
+    <div class="balance" id="balance-display">1,250 TK</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Withdraw TK</h3>
+    <div class="muted">Withdrawal Method Selector</div>
+    <div class="methods">
+      <button type="button" class="method-btn active" onclick="selectMethod('bKash', this)">bKash</button>
+      <button type="button" class="method-btn" onclick="selectMethod('Nagad', this)">Nagad</button>
+    </div>
+
+    <label class="muted">Account Number</label>
+    <input type="text" id="account-number" placeholder="01XXXXXXXXX" />
+
+    <label class="muted">Amount (TK) — Min 1000 TK</label>
+    <input type="number" id="withdraw-amount" placeholder="Min 1000 TK" />
+
+    <button type="button" class="submit-btn" onclick="submitWithdraw()">WITHDRAW TK</button>
+    <div class="status-msg" id="status-msg"></div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    let selectedMethod = "bKash";
+    let balance = Number(localStorage.getItem("tg_balance_tk") || localStorage.getItem("tg_points") || 1250);
+
+    function renderBalance() {
+      document.getElementById("balance-display").innerText = `${balance.toLocaleString()} TK`;
+      localStorage.setItem("tg_balance_tk", balance);
+    }
+    renderBalance();
+
+    function selectMethod(method, btn) {
+      selectedMethod = method;
+      document.querySelectorAll(".method-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function submitWithdraw() {
+      const acc = document.getElementById("account-number").value.trim();
+      const amt = Number(document.getElementById("withdraw-amount").value);
+      const statusEl = document.getElementById("status-msg");
+
+      if (!acc) {
+        statusEl.innerText = "Please enter your account number.";
+        return;
+      }
+      if (amt < 1000 || amt > balance) {
+        statusEl.innerText = "Enter a valid amount (min 1000 TK, within your balance).";
+        return;
+      }
+
+      balance -= amt;
+      renderBalance();
+      statusEl.innerText = `Request recorded: ${amt} TK via ${selectedMethod} (${acc}). Connect a backend to process real requests.`;
+    }
+  </script>
+</body>
+</html>
