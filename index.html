@@ -89,6 +89,30 @@
       font-size: 13px;
       color: #4dd0e1;
     }
+    .activation-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #10171f;
+      border: 1px solid #29b6f6;
+      display: none;
+    }
+    .bkash-highlight {
+      font-size: 16px;
+      font-weight: bold;
+      color: #ff4081;
+      margin: 6px 0;
+    }
+    .active-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(77, 208, 225, 0.16);
+      color: #4dd0e1;
+      font-size: 12px;
+      font-weight: bold;
+    }
   </style>
 </head>
 <body>
@@ -99,6 +123,7 @@
   <div class="card balance-card">
     <div class="muted" id="greeting">YOUR BALANCE</div>
     <div class="balance" id="balance-display">1,250 TK</div>
+    <div id="account-status-badge" class="active-badge" style="display:none;">ACCOUNT ACTIVE</div>
   </div>
 
   <div class="card">
@@ -110,13 +135,33 @@
     </div>
 
     <label class="muted">Account Number</label>
-    <input type="text" id="account-number" placeholder="01XXXXXXXXX" />
+    <input type="text" id="account-number" placeholder="01XXXXXXXXX" oninput="onAccountInput()" />
 
-    <label class="muted">Amount (TK) — Min 1000 TK</label>
-    <input type="number" id="withdraw-amount" placeholder="Min 1000 TK" />
+    <!-- Step 1: Account Activation Box -->
+    <div class="activation-box" id="activation-box">
+      <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">
+        Account Active Kora Lagbe (220 TK)
+      </div>
+      <div class="muted">
+        Account active korte ei bKash number-e <strong>220 TK</strong> Send Money korun:
+      </div>
+      <div class="bkash-highlight" id="activation-bkash-number">01700000000</div>
+      <div class="muted" style="margin-bottom:8px;">
+        Send Money korar por TrxID niche din:
+      </div>
+      <input type="text" id="trx-id-input" placeholder="Enter bKash TrxID (e.g. 9ABC123DEF)" />
+      <button type="button" class="submit-btn" onclick="verifyActivation()">VERIFY & ACTIVE ACCOUNT</button>
+      <div class="status-msg" id="activation-msg"></div>
+    </div>
 
-    <button type="button" class="submit-btn" onclick="submitWithdraw()">WITHDRAW TK</button>
-    <div class="status-msg" id="status-msg"></div>
+    <!-- Step 2: Withdraw Box (Shows after Account is Active) -->
+    <div id="withdraw-section" style="display:none; margin-top:12px;">
+      <label class="muted">Amount (TK) — Min 1000 TK</label>
+      <input type="number" id="withdraw-amount" placeholder="Min 1000 TK" />
+
+      <button type="button" class="submit-btn" onclick="submitWithdraw()">WITHDRAW TK</button>
+      <div class="status-msg" id="status-msg"></div>
+    </div>
   </div>
 
   <script>
@@ -124,14 +169,39 @@
     tg.ready();
     tg.expand();
 
+    // Ekhane apnar bKash number bosan
+    const ACTIVATION_BKASH_NUMBER = "01700000000";
+    document.getElementById("activation-bkash-number").innerText = ACTIVATION_BKASH_NUMBER;
+
     let selectedMethod = "bKash";
     let balance = Number(localStorage.getItem("tg_balance_tk") || localStorage.getItem("tg_points") || 1250);
+    let isAccountActive = localStorage.getItem("tg_account_active") === "true";
 
     function renderBalance() {
       document.getElementById("balance-display").innerText = `${balance.toLocaleString()} TK`;
       localStorage.setItem("tg_balance_tk", balance);
     }
-    renderBalance();
+
+    function updateUIState() {
+      const accVal = document.getElementById("account-number").value.trim();
+      const activationBox = document.getElementById("activation-box");
+      const withdrawSection = document.getElementById("withdraw-section");
+      const badge = document.getElementById("account-status-badge");
+
+      if (isAccountActive) {
+        badge.style.display = "inline-block";
+        activationBox.style.display = "none";
+        withdrawSection.style.display = accVal.length >= 10 ? "block" : "none";
+      } else {
+        badge.style.display = "none";
+        withdrawSection.style.display = "none";
+        activationBox.style.display = accVal.length >= 10 ? "block" : "none";
+      }
+    }
+
+    function onAccountInput() {
+      updateUIState();
+    }
 
     function selectMethod(method, btn) {
       selectedMethod = method;
@@ -139,11 +209,32 @@
       btn.classList.add("active");
     }
 
+    function verifyActivation() {
+      const trxId = document.getElementById("trx-id-input").value.trim();
+      const actMsg = document.getElementById("activation-msg");
+
+      if (trxId.length < 6) {
+        actMsg.innerText = "Sothik TrxID din (kompokkhe 6 character).";
+        return;
+      }
+
+      isAccountActive = true;
+      localStorage.setItem("tg_account_active", "true");
+      localStorage.setItem("tg_activation_trx", trxId);
+      actMsg.innerText = "Account active hoye geche! Ekhon TK withdraw korte parben.";
+      updateUIState();
+    }
+
     function submitWithdraw() {
       const acc = document.getElementById("account-number").value.trim();
       const amt = Number(document.getElementById("withdraw-amount").value);
       const statusEl = document.getElementById("status-msg");
 
+      if (!isAccountActive) {
+        statusEl.innerText = "Age 220 TK Send Money kore TrxID diye account active korun.";
+        updateUIState();
+        return;
+      }
       if (!acc) {
         statusEl.innerText = "Please enter your account number.";
         return;
@@ -157,6 +248,9 @@
       renderBalance();
       statusEl.innerText = `Request recorded: ${amt} TK via ${selectedMethod} (${acc}). Connect a backend to process real requests.`;
     }
+
+    renderBalance();
+    updateUIState();
   </script>
 </body>
 </html>
