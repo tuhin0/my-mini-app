@@ -1,1 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earn Money Community</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 18px;
+      font-family: Arial, sans-serif;
+      background-color: #0e141b;
+      color: #ffffff;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .header h2 {
+      margin: 0;
+      font-size: 20px;
+      color: #ffffff;
+    }
+    .card {
+      background: #17202a;
+      border: 1px solid #263342;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .balance-card {
+      background: linear-gradient(135deg, #2b4c7e, #56377a);
+      text-align: center;
+    }
+    .balance {
+      font-size: 30px;
+      font-weight: bold;
+      margin: 8px 0;
+    }
+    .methods {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .method-btn {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid #35475c;
+      background: #10171f;
+      color: #cfd8e3;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .method-btn.active {
+      border-color: #29b6f6;
+      background: rgba(41, 182, 246, 0.18);
+      color: #ffffff;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #2e3d4f;
+      background: #10171f;
+      color: #ffffff;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: #18b8e8;
+      color: #081018;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .muted {
+      color: #9fb0c2;
+      font-size: 13px;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #4dd0e1;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>Earn Money Community</h2>
+  </div>
+
+  <div class="card balance-card">
+    <div class="muted" id="greeting">YOUR BALANCE</div>
+    <div class="balance" id="points-display">1,250 POINTS</div>
+    <button class="submit-btn" onclick="claimDaily()">+50 Points (Daily Check-in)</button>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Withdraw Points</h3>
+    <div class="muted">Withdrawal Method Selector</div>
+    <div class="methods">
+      <button type="button" class="method-btn active" onclick="selectMethod('bKash', this)">bKash</button>
+      <button type="button" class="method-btn" onclick="selectMethod('Nagad', this)">Nagad</button>
+      <button type="button" class="method-btn" onclick="selectMethod('Bank Transfer', this)">Bank</button>
+    </div>
+
+    <label class="muted">Account Number</label>
+    <input type="text" id="account-number" placeholder="01XXXXXXXXX or Bank Account" />
+
+    <label class="muted">Amount (Points) — Min 500 Points</label>
+    <input type="number" id="withdraw-amount" placeholder="Min 500 Points" />
+
+    <button type="button" class="submit-btn" onclick="submitWithdraw()">WITHDRAW POINTS</button>
+    <div class="status-msg" id="status-msg"></div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    let selectedMethod = "bKash";
+    let points = Number(localStorage.getItem("tg_points") || 1250);
+
+    function renderPoints() {
+      document.getElementById("points-display").innerText = `${points.toLocaleString()} POINTS`;
+      localStorage.setItem("tg_points", points);
+    }
+    renderPoints();
+
+    function claimDaily() {
+      points += 50;
+      renderPoints();
+      document.getElementById("status-msg").innerText = "Daily +50 points added (local demo).";
+    }
+
+    function selectMethod(method, btn) {
+      selectedMethod = method;
+      document.querySelectorAll(".method-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function submitWithdraw() {
+      const acc = document.getElementById("account-number").value.trim();
+      const amt = Number(document.getElementById("withdraw-amount").value);
+      const statusEl = document.getElementById("status-msg");
+
+      if (!acc) {
+        statusEl.innerText = "Please enter your account number.";
+        return;
+      }
+      if (amt < 500 || amt > points) {
+        statusEl.innerText = "Enter a valid amount (min 500, within your balance).";
+        return;
+      }
+
+      points -= amt;
+      renderPoints();
+      statusEl.innerText = `Request recorded: ${amt} PTS via ${selectedMethod} (${acc}). Connect a backend to process real requests.`;
+    }
+  </script>
+</body>
+</html>
 
