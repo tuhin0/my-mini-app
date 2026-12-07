@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>আর্ন মানি কমিউনিটি</title>
+  <title>Earn Money Community</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     body {
@@ -98,7 +98,7 @@
       display: none;
     }
     .bkash-highlight {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: bold;
       color: #ff4081;
       margin: 6px 0;
@@ -121,22 +121,136 @@
   </div>
 
   <div class="card balance-card">
-    <div class="muted" id="greeting">আপনার ব্যালেন্স</div>
-    <div class="balance" id="balance-display">1,000 TK</div>
-    <div id="account-status-badge" class="active-badge" style="display:none;">অ্যাকাউন্ট সক্রিয় আছে</div>
+    <div class="muted" id="greeting">YOUR BALANCE</div>
+    <div class="balance" id="balance-display">1,250 TK</div>
+    <div id="account-status-badge" class="active-badge" style="display:none;">ACCOUNT ACTIVE</div>
   </div>
 
   <div class="card">
-    <h3 style="margin-top:0;">টাকা উত্তোলন করুন</h3>
-    <div class="muted">উইথড্র মেথড নির্বাচন করুন</div>
+    <h3 style="margin-top:0;">Withdraw TK</h3>
+    <div class="muted">Withdrawal Method Selector</div>
     <div class="methods">
-      <button type="button" class="method-btn active" onclick="selectMethod('বিকাশ', this)">বিকাশ</button>
-      <button type="button" class="method-btn" onclick="selectMethod('নগদ', 
-this)">নগদ</button>
+      <button type="button" class="method-btn active" onclick="selectMethod('bKash', this)">bKash</button>
+      <button type="button" class="method-btn" onclick="selectMethod('Nagad', this)">Nagad</button>
     </div>
 
-    <label class="muted">অ্যাকাউন্ট নম্বর</label>
+    <label class="muted">Account Number</label>
     <input type="text" id="account-number" placeholder="01XXXXXXXXX" oninput="onAccountInput()" />
 
-    <!-- ধাপ ১: অ্যাকাউন্ট অ্যাক্টিভেশন বক্স -->
-    <div class="activation-box" id
+    <!-- Step 1: Account Activation Box -->
+    <div class="activation-box" id="activation-box">
+      <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">
+        Account Active Kora Lagbe (220 TK)
+      </div>
+      <div class="muted">
+        Account active korte ei bKash number-e <strong>220 TK</strong> Send Money korun:
+      </div>
+      <div class="bkash-highlight" id="activation-bkash-number">01700000000</div>
+      <div class="muted" style="margin-bottom:8px;">
+        Send Money korar por TrxID niche din:
+      </div>
+      <input type="text" id="trx-id-input" placeholder="Enter bKash TrxID (e.g. 9ABC123DEF)" />
+      <button type="button" class="submit-btn" onclick="verifyActivation()">VERIFY & ACTIVE ACCOUNT</button>
+      <div class="status-msg" id="activation-msg"></div>
+    </div>
+
+    <!-- Step 2: Withdraw Box (Shows after Account is Active) -->
+    <div id="withdraw-section" style="display:none; margin-top:12px;">
+      <label class="muted">Amount (TK) — Min 1000 TK</label>
+      <input type="number" id="withdraw-amount" placeholder="Min 1000 TK" />
+
+      <button type="button" class="submit-btn" onclick="submitWithdraw()">WITHDRAW TK</button>
+      <div class="status-msg" id="status-msg"></div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    // Ekhane apnar bKash number bosan
+    const ACTIVATION_BKASH_NUMBER = "01700000000";
+    document.getElementById("activation-bkash-number").innerText = ACTIVATION_BKASH_NUMBER;
+
+    let selectedMethod = "bKash";
+    let balance = Number(localStorage.getItem("tg_balance_tk") || localStorage.getItem("tg_points") || 1250);
+    let isAccountActive = localStorage.getItem("tg_account_active") === "true";
+
+    function renderBalance() {
+      document.getElementById("balance-display").innerText = `${balance.toLocaleString()} TK`;
+      localStorage.setItem("tg_balance_tk", balance);
+    }
+
+    function updateUIState() {
+      const accVal = document.getElementById("account-number").value.trim();
+      const activationBox = document.getElementById("activation-box");
+      const withdrawSection = document.getElementById("withdraw-section");
+      const badge = document.getElementById("account-status-badge");
+
+      if (isAccountActive) {
+        badge.style.display = "inline-block";
+        activationBox.style.display = "none";
+        withdrawSection.style.display = accVal.length >= 10 ? "block" : "none";
+      } else {
+        badge.style.display = "none";
+        withdrawSection.style.display = "none";
+        activationBox.style.display = accVal.length >= 10 ? "block" : "none";
+      }
+    }
+
+    function onAccountInput() {
+      updateUIState();
+    }
+
+    function selectMethod(method, btn) {
+      selectedMethod = method;
+      document.querySelectorAll(".method-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function verifyActivation() {
+      const trxId = document.getElementById("trx-id-input").value.trim();
+      const actMsg = document.getElementById("activation-msg");
+
+      if (trxId.length < 6) {
+        actMsg.innerText = "Sothik TrxID din (kompokkhe 6 character).";
+        return;
+      }
+
+      isAccountActive = true;
+      localStorage.setItem("tg_account_active", "true");
+      localStorage.setItem("tg_activation_trx", trxId);
+      actMsg.innerText = "Account active hoye geche! Ekhon TK withdraw korte parben.";
+      updateUIState();
+    }
+
+    function submitWithdraw() {
+      const acc = document.getElementById("account-number").value.trim();
+      const amt = Number(document.getElementById("withdraw-amount").value);
+      const statusEl = document.getElementById("status-msg");
+
+      if (!isAccountActive) {
+        statusEl.innerText = "Age 220 TK Send Money kore TrxID diye account active korun.";
+        updateUIState();
+        return;
+      }
+      if (!acc) {
+        statusEl.innerText = "Please enter your account number.";
+        return;
+      }
+      if (amt < 1000 || amt > balance) {
+        statusEl.innerText = "Enter a valid amount (min 1000 TK, within your balance).";
+        return;
+      }
+
+      balance -= amt;
+      renderBalance();
+      statusEl.innerText = `Request recorded: ${amt} TK via ${selectedMethod} (${acc}). Connect a backend to process real requests.`;
+    }
+
+    renderBalance();
+    updateUIState();
+  </script>
+</body>
+</html>
