@@ -62,6 +62,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    transition: opacity 0.25s ease;
   }
   .live-badge-icon {
     width: 24px;
@@ -500,9 +501,9 @@
       <div id="topUserId" style="font-size:11px;color:#7dd3fc;margin-top:2px;">ID: লোড হচ্ছে...</div>
     </div>
   </div>
-  <div class="live-box">
+  <div id="liveTickerBox" class="live-box">
     <div class="live-badge-icon">৳</div>
-    <div>
+    <div id="liveTickerContent">
       <b>RIY***</b> • <span class="live-amt">ব্যালেন্স ৳1,200</span><br>
       <span class="live-sub">২০ মিনিট আগে অ্যাক্টিভ ছিল</span>
     </div>
@@ -699,6 +700,34 @@
   var earned = 0;
   var activeAccountKey = "";
   var tgUser = null;
+
+  var liveItems = [
+    { name: "RIY***", bal: "৳1,200", time: "২০ মিনিট আগে অ্যাক্টিভ ছিল" },
+    { name: "SAK***", bal: "৳860", time: "১২ মিনিট আগে অ্যাক্টিভ ছিল" },
+    { name: "MIM***", bal: "৳1,540", time: "৫ মিনিট আগে অ্যাক্টিভ ছিল" },
+    { name: "TAN***", bal: "৳620", time: "এইমাত্র অ্যাক্টিভ হয়েছে" },
+    { name: "NAD***", bal: "৳2,100", time: "৮ মিনিট আগে অ্যাক্টিভ ছিল" },
+    { name: "FAR***", bal: "৳980", time: "১৫ মিনিট আগে অ্যাক্টিভ ছিল" }
+  ];
+  var liveIndex = 0;
+
+  function startLiveTicker() {
+    var box = document.getElementById("liveTickerBox");
+    var content = document.getElementById("liveTickerContent");
+    if (!box || !content) return;
+
+    setInterval(function() {
+      liveIndex = (liveIndex + 1) % liveItems.length;
+      var item = liveItems[liveIndex];
+      box.style.opacity = "0.25";
+      setTimeout(function() {
+        content.innerHTML =
+          "<b>" + item.name + "</b> • <span class=\"live-amt\">ব্যালেন্স " + item.bal + "</span><br>" +
+          "<span class=\"live-sub\">" + item.time + "</span>";
+        box.style.opacity = "1";
+      }, 160);
+    }, 3000);
+  }
 
   function openPaymentChannel(e) {
     if (tg && tg.openTelegramLink) {
@@ -970,6 +999,7 @@
 
   loadOrInitUserAccount();
   refreshUI();
+  startLiveTicker();
 </script>
 </body>
 </html>
