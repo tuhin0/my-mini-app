@@ -272,6 +272,120 @@
     border-radius: 15px;
     margin-top: 12px;
   }
+
+  /* উইথড্র ব্যালেন্স ও অ্যাক্টিভেশন কার্ড */
+  .withdraw-balance-banner {
+    background: linear-gradient(135deg, #1d70e8 0%, #2563eb 55%, #3b82f6 100%);
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    border-radius: 18px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    margin-bottom: 12px;
+  }
+  .withdraw-bal-amt {
+    font-size: 34px;
+    font-weight: bold;
+    margin: 6px 0 14px 0;
+  }
+  .withdraw-meta-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .withdraw-min-pill {
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+  .activate-action-btn {
+    border: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+  }
+  .activate-action-btn:active {
+    transform: scale(0.97);
+  }
+  .activate-action-btn.needs-active {
+    background-color: #ef4444;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.45);
+  }
+  .activate-action-btn.is-active {
+    background-color: #16a34a;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.4);
+  }
+
+  /* অ্যাক্টিভেশন প্রম্পট বক্স */
+  #activatePromptModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.78);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .activate-modal-card {
+    width: 100%;
+    max-width: 380px;
+    background-color: #ffffff;
+    color: #0f172a;
+    border-radius: 18px;
+    padding: 20px 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    text-align: center;
+  }
+  .activate-modal-badge {
+    display: inline-block;
+    background-color: #fee2e2;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .activate-modal-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background-color: #ef4444;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .activate-cancel-btn {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background-color: #f8fafc;
+    color: #334155;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+
   input, select {
     width: 100%;
     padding: 10px;
@@ -639,6 +753,17 @@
 
 <!-- উইথড্র পেজ -->
 <div id="page-withdraw" class="page" style="display:none;">
+  <div class="withdraw-balance-banner">
+    <div style="font-size:13px;color:#e0f2fe;">আপনার ব্যালেন্স</div>
+    <div id="withdrawBalDisplay" class="withdraw-bal-amt">৳0.00</div>
+    <div class="withdraw-meta-row">
+      <span class="withdraw-min-pill">মিনিমাম: ৳500.00</span>
+      <button id="statusActivateBtn" class="activate-action-btn needs-active" type="button" onclick="openActivatePrompt()">
+        একটিভ করুন
+      </button>
+    </div>
+  </div>
+
   <div class="box-card">
     <h3>উইথড্র রিকোয়েস্ট</h3>
     <label>পেমেন্ট মেথড</label>
@@ -661,6 +786,24 @@
     <p>নাম: <b id="profName">নতুন ইউজার</b></p>
     <p>আইডি নম্বর: <b id="profUserId">-</b></p>
     <p>ব্যালেন্স: <b id="profBal">৳0.00</b></p>
+    <p>অ্যাকাউন্ট স্ট্যাটাস: <b id="profStatusTxt" style="color:#f87171;">একটিভ করুন</b></p>
+  </div>
+</div>
+
+<!-- অ্যাক্টিভেশন প্রম্পট বক্স -->
+<div id="activatePromptModal">
+  <div class="activate-modal-card">
+    <div class="activate-modal-badge">অ্যাকাউন্ট অ্যাক্টিভেশন প্রয়োজন</div>
+    <h3 style="margin:0 0 8px 0;font-size:18px;color:#0f172a;">অ্যাকাউন্ট একটিভ করুন</h3>
+    <p style="margin:0 0 12px 0;font-size:13px;color:#475569;line-height:1.55;">
+      উইথড্র সুবিধা চালু করতে আপনার অ্যাকাউন্ট একটিভ করুন। নিচের বাটনে চাপ দিয়ে একটিভেশন নিশ্চিত করুন।
+    </p>
+    <button class="activate-modal-btn" type="button" onclick="confirmAccountActivation()">
+      একটিভ করুন
+    </button>
+    <button class="activate-cancel-btn" type="button" onclick="closeActivatePrompt()">
+      পরে করব
+    </button>
   </div>
 </div>
 
@@ -698,6 +841,7 @@
   var bal = 0;
   var count = 0;
   var earned = 0;
+  var isAccountActivated = false;
   var activeAccountKey = "";
   var tgUser = null;
 
@@ -772,7 +916,8 @@
       userId: userIdNumber,
       bal: bal,
       count: count,
-      earned: earned
+      earned: earned,
+      activated: isAccountActivated
     };
     writeStorage(key, JSON.stringify(payload));
     if (isNewUser) {
@@ -792,6 +937,7 @@
         bal = typeof parsed.bal === "number" ? parsed.bal : 0;
         count = typeof parsed.count === "number" ? parsed.count : 0;
         earned = typeof parsed.earned === "number" ? parsed.earned : 0;
+        isAccountActivated = Boolean(parsed.activated);
         return;
       } catch (e) {}
     }
@@ -800,6 +946,7 @@
     bal = 0;
     count = 0;
     earned = 0;
+    isAccountActivated = false;
     saveUserAccount(true);
   }
 
@@ -844,10 +991,60 @@
     }
   }
 
+  function updateActivationUI() {
+    var btn = document.getElementById("statusActivateBtn");
+    var profStatus = document.getElementById("profStatusTxt");
+    if (!btn) return;
+
+    if (isAccountActivated) {
+      btn.className = "activate-action-btn is-active";
+      btn.innerText = "✓ একটিভ";
+      if (profStatus) {
+        profStatus.innerText = "✓ একটিভ";
+        profStatus.style.color = "#4ade80";
+      }
+    } else {
+      btn.className = "activate-action-btn needs-active";
+      btn.innerText = "একটিভ করুন";
+      if (profStatus) {
+        profStatus.innerText = "একটিভ করুন";
+        profStatus.style.color = "#f87171";
+      }
+    }
+  }
+
+  function openActivatePrompt() {
+    if (isAccountActivated) {
+      showToast("✅ আপনার অ্যাকাউন্ট ইতিমধ্যে একটিভ আছে।");
+      return;
+    }
+    var modal = document.getElementById("activatePromptModal");
+    if (modal) {
+      modal.style.display = "flex";
+    }
+  }
+
+  function closeActivatePrompt() {
+    var modal = document.getElementById("activatePromptModal");
+    if (modal) {
+      modal.style.display = "none";
+    }
+  }
+
+  function confirmAccountActivation() {
+    isAccountActivated = true;
+    saveUserAccount(false);
+    updateActivationUI();
+    closeActivatePrompt();
+    showToast("✅ আপনার অ্যাকাউন্ট একটিভ হয়েছে!");
+  }
+
   function refreshUI() {
     var txt = formatMoney(bal);
     document.getElementById("topBal").innerText = txt;
     document.getElementById("profBal").innerText = txt;
+    var wBal = document.getElementById("withdrawBalDisplay");
+    if (wBal) wBal.innerText = txt;
     document.getElementById("topUserId").innerText = "ID: " + userIdNumber;
     document.getElementById("profUserId").innerText = userIdNumber;
     document.getElementById("seenCount").innerText = count + " টি";
@@ -866,6 +1063,8 @@
     } else {
       startBtn.disabled = false;
     }
+
+    updateActivationUI();
   }
 
   function showPage(name) {
@@ -957,6 +1156,12 @@
   }
 
   function doWithdraw() {
+    if (!isAccountActivated) {
+      showToast("⚠️ উইথড্র করার আগে 'একটিভ করুন' বাটনে চাপ দিন।");
+      openActivatePrompt();
+      return;
+    }
+
     var method = document.getElementById("wMethod").value;
     var acc = document.getElementById("wAcc").value.trim();
     var amt = parseFloat(document.getElementById("wAmt").value);
