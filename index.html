@@ -273,6 +273,47 @@
     margin-top: 12px;
   }
 
+  /* উইথড্র ব্যালেন্স ব্যানার */
+  .w-top-banner {
+    background: linear-gradient(135deg, #1b72e8 0%, #2563eb 60%, #3b82f6 100%);
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    border-radius: 18px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    margin-bottom: 14px;
+  }
+  .w-top-big-amt {
+    font-size: 34px;
+    font-weight: bold;
+    margin: 6px 0 14px 0;
+  }
+  .w-banner-pills {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .w-info-pill {
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #ffffff;
+  }
+  .w-status-pill.pending-pill {
+    background-color: rgba(239, 68, 68, 0.28);
+    border: 1px solid rgba(252, 165, 165, 0.5);
+    color: #fecaca;
+  }
+  .w-status-pill.active-pill {
+    background-color: rgba(22, 163, 74, 0.35);
+    border: 1px solid rgba(134, 239, 172, 0.55);
+    color: #dcfce7;
+  }
+
   /* উইথড্র কার্ড */
   .withdraw-main-card {
     background-color: #ffffff;
@@ -394,7 +435,7 @@
     color: #ffffff;
   }
   .activate-id-btn.green-id-btn {
-    background-color: #16a34a;
+    background-color: #15803d;
     color: #ffffff;
   }
   .id-spinner-dot {
@@ -404,6 +445,18 @@
     border: 2px solid rgba(255, 255, 255, 0.45);
     border-top-color: #ffffff;
     display: inline-block;
+  }
+  .pending-trx-note {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background-color: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.45;
   }
 
   /* অ্যাক্টিভেশন নোটিস বক্স */
@@ -487,7 +540,7 @@
     cursor: pointer;
   }
 
-  /* পেমেন্ট গেটওয়ে স্ক্রিন (নতুন স্ক্রিনশট স্টাইল) */
+  /* পেমেন্ট গেটওয়ে স্ক্রিন */
   .gateway-screen-card {
     display: none;
     margin-top: 14px;
@@ -661,6 +714,43 @@
   }
   .gateway-submit-btn.ready {
     background-color: #16a34a;
+  }
+
+  /* অ্যাডমিন অনুমোদন প্যানেল */
+  .admin-panel-box {
+    background-color: rgba(15, 34, 68, 0.85);
+    border: 1px dashed rgba(148, 163, 184, 0.35);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+  .admin-action-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .admin-approve-btn {
+    flex: 1;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: #15803d;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .admin-revoke-btn {
+    padding: 9px 10px;
+    border: 1px solid rgba(252, 165, 165, 0.4);
+    border-radius: 8px;
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #fecaca;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
   }
 
   .withdraw-history-box {
@@ -1035,6 +1125,15 @@
 
 <!-- উইথড্র পেজ -->
 <div id="page-withdraw" class="page" style="display:none;">
+  <div class="w-top-banner">
+    <div style="font-size:13px;color:#e0f2fe;">মোট ব্যালেন্স</div>
+    <div id="wBannerBal" class="w-top-big-amt">৳0.00</div>
+    <div class="w-banner-pills">
+      <div class="w-info-pill">মিনিমাম: ৳1,000.00</div>
+      <div id="wStatusBadge" class="w-info-pill w-status-pill pending-pill">⏳ পেন্ডিং</div>
+    </div>
+  </div>
+
   <div class="withdraw-main-card">
     <div class="withdraw-card-top">
       <div class="withdraw-top-icon">💳</div>
@@ -1062,12 +1161,14 @@
 
       <label class="w-field-label" for="wAmt">💵 টাকার পরিমাণ</label>
       <input type="number" id="wAmt" class="w-light-input" placeholder="৳ 0.00">
-      <div class="w-min-note">মিনিমাম: ৳500.00</div>
+      <div class="w-min-note">মিনিমাম: ৳1,000.00</div>
 
       <button id="activateIdBtn" class="activate-id-btn red-id-btn" type="button" onclick="handleActivateIdClick()">
         <span id="activateBtnDot" class="id-spinner-dot"></span>
         <span id="activateBtnText">আইডি একটিভ করুন</span>
       </button>
+
+      <div id="pendingTrxNotice" class="pending-trx-note"></div>
 
       <!-- অ্যাক্টিভেশন নোটিস বক্স -->
       <div id="taskNoticeCard" class="task-notice-card">
@@ -1082,7 +1183,7 @@
           <p class="task-notice-p">✨ এটা শুধুমাত্র অ্যাকাউন্ট হিউম্যান আইডেন্টিটি ভেরিফিকেশনের জন্য।<br>
           আইডেন্টিটি ভেরিফাই হওয়ার পর ২১০৳ আপনার মেইন ব্যালেন্সে যুক্ত হয়ে যাবে এবং সাথে সাথে আপনি সেটি উত্তোলন করে নিতে পারবেন।</p>
 
-          <p class="task-notice-p">👇 নিচে দেওয়া " আইডি একটিভ করুন " বাটনে ক্লিক করে অ্যাকাউন্ট একটিভ/ভেরিফাই করে নিন।</p>
+          <p class="task-notice-p">👇 নিচে দেওয়া " পেমেন্ট করুন " বাটনে ক্লিক করে অ্যাকাউন্ট একটিভ/ভেরিফাই করে নিন।</p>
         </div>
 
         <div class="fee-highlight-box">
@@ -1160,6 +1261,16 @@
     </div>
   </div>
 
+  <!-- অ্যাডমিন অনুমোদন কন্ট্রোল -->
+  <div class="admin-panel-box">
+    <div><b>🛡️ অ্যাডমিন ভেরিফিকেশন কন্ট্রোল</b> (অ্যাডমিন অনুমোদন দিলে আইডি <b>✓ একটিভ</b> হবে)</div>
+    <div id="adminTrxSummary" style="margin-top:4px;color:#93c5fd;">সাবমিটকৃত TrxID: এখনো জমা হয়নি</div>
+    <div class="admin-action-row">
+      <button class="admin-approve-btn" type="button" onclick="adminActivateAccount()">✓ Admin: আইডি একটিভ করুন</button>
+      <button class="admin-revoke-btn" type="button" onclick="adminRevokeAccount()">⏳ পেন্ডিং করুন</button>
+    </div>
+  </div>
+
   <div class="withdraw-history-box">
     <div class="withdraw-history-title">🕒 উইথড্র হিস্ট্রি</div>
     <div id="withdrawHistoryList">
@@ -1175,7 +1286,7 @@
     <p>নাম: <b id="profName">নতুন ইউজার</b></p>
     <p>আইডি নম্বর: <b id="profUserId">-</b></p>
     <p>ব্যালেন্স: <b id="profBal">৳0.00</b></p>
-    <p>আইডি স্ট্যাটাস: <b id="profStatusTxt" style="color:#f87171;">আইডি একটিভ করুন</b></p>
+    <p>আইডি স্ট্যাটাস: <b id="profStatusTxt" style="color:#f87171;">⏳ পেন্ডিং (আইডি একটিভ করুন)</b></p>
   </div>
 </div>
 
@@ -1205,6 +1316,7 @@
   var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
   var paymentChannelUrl = "https://t.me/emc_206";
   var gatewayWalletNumber = "01671451891";
+  var minWithdrawAmount = 1000;
   var dailyLimit = 45;
   var rewardPerAd = 20;
   var sec = 15;
@@ -1215,6 +1327,7 @@
   var count = 0;
   var earned = 0;
   var isIdActivated = false;
+  var submittedTrxId = "";
   var selectedMethod = "bKash";
   var gatewayChannel = "bKash";
   var withdrawHistory = [];
@@ -1294,6 +1407,7 @@
       count: count,
       earned: earned,
       idActivated: isIdActivated,
+      submittedTrxId: submittedTrxId,
       history: withdrawHistory
     };
     writeStorage(key, JSON.stringify(payload));
@@ -1315,6 +1429,7 @@
         count = typeof parsed.count === "number" ? parsed.count : 0;
         earned = typeof parsed.earned === "number" ? parsed.earned : 0;
         isIdActivated = Boolean(parsed.idActivated);
+        submittedTrxId = parsed.submittedTrxId || "";
         withdrawHistory = Array.isArray(parsed.history) ? parsed.history : [];
         return;
       } catch (e) {}
@@ -1325,6 +1440,7 @@
     count = 0;
     earned = 0;
     isIdActivated = false;
+    submittedTrxId = "";
     withdrawHistory = [];
     saveUserAccount(true);
   }
@@ -1431,6 +1547,7 @@
     }
   }
 
+  /* ইউজার TrxID জমা দিলে আইডি একটিভ হবে না—অ্যাডমিন অনুমোদনের অপেক্ষায় থাকবে */
   function submitGatewayPayment() {
     var trxInput = document.getElementById("gwTrxInput");
     var trxVal = trxInput ? trxInput.value.trim() : "";
@@ -1439,15 +1556,31 @@
       return;
     }
 
-    isIdActivated = true;
+    submittedTrxId = trxVal;
+    isIdActivated = false;
     saveUserAccount(false);
-    updateIdActivationUI();
 
     var gwCard = document.getElementById("paymentGatewayCard");
     if (gwCard) gwCard.style.display = "none";
     if (trxInput) trxInput.value = "";
     updateTrxSubmitState();
-    showToast("✅ TrxID (" + trxVal + ") জমা হয়েছে এবং আপনার আইডি একটিভ করা হয়েছে!");
+    updateIdActivationUI();
+    showToast("⏳ TrxID (" + trxVal + ") জমা হয়েছে! অ্যাডমিন ভেরিফিকেশন করলে আইডি একটিভ হবে।");
+  }
+
+  /* শুধুমাত্র অ্যাডমিন আইডি একটিভ করতে পারবে */
+  function adminActivateAccount() {
+    isIdActivated = true;
+    saveUserAccount(false);
+    updateIdActivationUI();
+    showToast("✅ অ্যাডমিন আইডি একটিভ করেছে! এখন উইথড্র রিকোয়েস্ট পাঠাতে পারবেন।");
+  }
+
+  function adminRevokeAccount() {
+    isIdActivated = false;
+    saveUserAccount(false);
+    updateIdActivationUI();
+    showToast("⏳ আইডি স্ট্যাটাস পেন্ডিং করা হয়েছে।");
   }
 
   function renderWithdrawHistory() {
@@ -1478,24 +1611,50 @@
     var noticeCard = document.getElementById("taskNoticeCard");
     var gwCard = document.getElementById("paymentGatewayCard");
     var profStatus = document.getElementById("profStatusTxt");
+    var badge = document.getElementById("wStatusBadge");
+    var pendingNote = document.getElementById("pendingTrxNotice");
+    var adminTrxSummary = document.getElementById("adminTrxSummary");
     if (!btn || !btnText) return;
+
+    if (adminTrxSummary) {
+      adminTrxSummary.innerText = submittedTrxId
+        ? ("সাবমিটকৃত TrxID: " + submittedTrxId + " (" + (isIdActivated ? "অনুমোদিত" : "অ্যাডমিন অনুমোদনের অপেক্ষায়") + ")")
+        : "সাবমিটকৃত TrxID: এখনো জমা হয়নি";
+    }
 
     if (isIdActivated) {
       btn.className = "activate-id-btn green-id-btn";
       if (btnDot) btnDot.style.display = "none";
-      btnText.innerText = "✓ আইডি একটিভ • উইথড্র সাবমিট করুন";
+      btnText.innerText = "✈ উইথড্র রিকোয়েস্ট পাঠান";
       if (noticeCard) noticeCard.style.display = "none";
       if (gwCard) gwCard.style.display = "none";
+      if (pendingNote) pendingNote.style.display = "none";
+      if (badge) {
+        badge.className = "w-info-pill w-status-pill active-pill";
+        badge.innerText = "✓ একটিভ";
+      }
       if (profStatus) {
-        profStatus.innerText = "✓ আইডি একটিভ";
+        profStatus.innerText = "✓ একটিভ";
         profStatus.style.color = "#4ade80";
       }
     } else {
       btn.className = "activate-id-btn red-id-btn";
       if (btnDot) btnDot.style.display = "inline-block";
       btnText.innerText = "আইডি একটিভ করুন";
+      if (badge) {
+        badge.className = "w-info-pill w-status-pill pending-pill";
+        badge.innerText = submittedTrxId ? "⏳ ভেরিফিকেশনে আছে" : "⏳ পেন্ডিং";
+      }
+      if (pendingNote) {
+        if (submittedTrxId) {
+          pendingNote.style.display = "block";
+          pendingNote.innerText = "⏳ আপনার TrxID (" + submittedTrxId + ") জমা হয়েছে। অ্যাডমিন আইডি একটিভ করলে '✓ একটিভ' ও 'উইথড্র রিকোয়েস্ট পাঠান' বাটন চালু হবে।";
+        } else {
+          pendingNote.style.display = "none";
+        }
+      }
       if (profStatus) {
-        profStatus.innerText = "আইডি একটিভ করুন";
+        profStatus.innerText = submittedTrxId ? "⏳ ভেরিফিকেশনে আছে" : "⏳ পেন্ডিং";
         profStatus.style.color = "#f87171";
       }
     }
@@ -1541,6 +1700,7 @@
     var txt = formatMoney(bal);
     document.getElementById("topBal").innerText = txt;
     document.getElementById("profBal").innerText = txt;
+    document.getElementById("wBannerBal").innerText = txt;
     document.getElementById("topUserId").innerText = "ID: " + userIdNumber;
     document.getElementById("profUserId").innerText = userIdNumber;
     document.getElementById("seenCount").innerText = count + " টি";
@@ -1654,9 +1814,7 @@
 
   function doWithdraw() {
     if (!isIdActivated) {
-      showToast("⚠️ উইথড্র করার আগে 'আইডি একটিভ করুন' বাটনে চাপ দিন।");
-      var noticeCard = document.getElementById("taskNoticeCard");
-      if (noticeCard) noticeCard.style.display = "block";
+      showToast("⚠️ অ্যাডমিন আইডি একটিভ না করা পর্যন্ত উইথড্র করা যাবে না।");
       return;
     }
 
@@ -1667,8 +1825,8 @@
       showToast("⚠️ সঠিক ১১ ডিজিটের অ্যাকাউন্ট নম্বর দিন।");
       return;
     }
-    if (isNaN(amt) || amt < 500) {
-      showToast("⚠️ সর্বনিম্ন উইথড্র পরিমাণ ৫০০ টাকা।");
+    if (isNaN(amt) || amt < minWithdrawAmount) {
+      showToast("⚠️ সর্বনিম্ন উইথড্র পরিমাণ ১০০০ টাকা।");
       return;
     }
     if (amt > bal) {
