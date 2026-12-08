@@ -72,6 +72,23 @@
     background: #eab308;
     color: #0f172a;
   }
+
+  /* হালকা গ্রিন নোটিফিকেশন বক্স */
+  #greenToast {
+    display: none;
+    max-width: 420px;
+    margin: 0 auto 14px;
+    padding: 13px 16px;
+    background: #dcfce7;
+    color: #14532d;
+    border: 1px solid #86efac;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
+  }
+
   #adOverlay {
     display: none;
     position: fixed;
@@ -94,8 +111,8 @@
     color: #facc15;
     padding: 8px 14px;
     border-radius: 999px;
-    font-weight: bold;
     font-size: 14px;
+    font-weight: bold;
   }
   #closeBtn {
     display: none;
@@ -110,15 +127,45 @@
     cursor: pointer;
   }
   .ad-box {
-    margin-top: 80px;
-    padding: 28px 18px;
+    margin-top: 40px;
+    padding: 22px 18px;
     background: #131c31;
     border: 1px dashed #38bdf8;
     border-radius: 16px;
   }
+  .ad-tag {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .ad-banner {
+    margin-top: 14px;
+    padding: 16px;
+    background: #0b1120;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+  }
+  .ad-link-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: #2563eb;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+  }
 </style>
 </head>
 <body>
+
+<div id="greenToast"></div>
 
 <div class="card" id="homeCard">
   <h2>Earn Money Community</h2>
@@ -155,82 +202,4 @@
   </div>
 </div>
 
-<div id="adOverlay">
-  <div class="top-bar">
-    <div id="timerBox">⏳ ১৫ সেকেন্ড বাকি</div>
-    <button id="closeBtn" type="button" onclick="finishAd()">✕</button>
-  </div>
-  <div class="ad-box">
-    <h3>বিজ্ঞাপন চলছে...</h3>
-    <p style="color:#94a3b8;font-size:14px;">১৫ সেকেন্ড শেষ হলে উপরের লাল <b>✕</b> বাটনে চাপলে অ্যাকাউন্টে ১০.০০ BDT যোগ হবে এবং হোম পেজে ফিরবেন।</p>
-    <div style="margin-top:16px;padding:14px;background:#0b1120;border-radius:10px;">
-      🔥 Earn Money Community Partner Ad 🔥
-    </div>
-  </div>
-</div>
-
-<script>
-  try {
-    if (window.Telegram && window.Telegram.WebApp) {
-      window.Telegram.WebApp.expand();
-      var tgUser = window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
-      if (tgUser && tgUser.first_name) {
-        document.getElementById("userText").innerText = "স্বাগতম, " + tgUser.first_name;
-      }
-    }
-  } catch (e) {}
-
-  var balance = 0;
-  var secLeft = 15;
-  var timerId = null;
-
-  function startAd() {
-    clearInterval(timerId);
-    secLeft = 15;
-    document.getElementById("closeBtn").style.display = "none";
-    document.getElementById("timerBox").innerText = "⏳ " + secLeft + " সেকেন্ড বাকি";
-    document.getElementById("adOverlay").style.display = "block";
-
-    timerId = setInterval(function() {
-      secLeft = secLeft - 1;
-      if (secLeft > 0) {
-        document.getElementById("timerBox").innerText = "⏳ " + secLeft + " সেকেন্ড বাকি";
-      } else {
-        clearInterval(timerId);
-        document.getElementById("timerBox").innerText = "✅ সম্পন্ন! ✕ চাপুন";
-        document.getElementById("closeBtn").style.display = "inline-block";
-      }
-    }, 1000);
-  }
-
-  function finishAd() {
-    clearInterval(timerId);
-    balance = balance + 10;
-    document.getElementById("balanceText").innerText = balance.toFixed(2) + " BDT";
-    document.getElementById("adOverlay").style.display = "none";
-    document.getElementById("closeBtn").style.display = "none";
-    window.scrollTo(0, 0);
-    alert("অভিনন্দন! আপনার অ্যাকাউন্টে ১০.০০ BDT জমা হয়েছে।");
-  }
-
-  function submitWithdraw() {
-    var acc = document.getElementById("account").value.trim();
-    var amt = parseFloat(document.getElementById("amount").value);
-    if (!acc || isNaN(amt) || amt < 500) {
-      alert("সঠিক নম্বর এবং সর্বনিম্ন ৫০০ BDT লিখুন।");
-      return;
-    }
-    if (amt > balance) {
-      alert("পর্যাপ্ত ব্যালেন্স নেই!");
-      return;
-    }
-    balance = balance - amt;
-    document.getElementById("balanceText").innerText = balance.toFixed(2) + " BDT";
-    document.getElementById("account").value = "";
-    document.getElementById("amount").value = "";
-    alert("উইথড্র রিকোয়েস্ট সফলভাবে জমা হয়েছে!");
-  }
-</script>
-
-</body>
-</html>
+<div id="
