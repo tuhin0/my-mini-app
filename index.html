@@ -7,7 +7,7 @@
 <style>
   body {
     margin: 0;
-    padding: 15px 15px 84px 15px;
+    padding: 15px 15px 86px 15px;
     font-family: Arial, sans-serif;
     background-color: #0b1933;
     color: #ffffff;
@@ -268,6 +268,7 @@
     border-radius: 8px;
     font-weight: bold;
   }
+
   .bottom-bar {
     position: fixed;
     bottom: 0;
@@ -287,6 +288,10 @@
     font-size: 12px;
     cursor: pointer;
   }
+  .b-btn.active-tab {
+    color: #38bdf8;
+    font-weight: bold;
+  }
 </style>
 </head>
 <body>
@@ -304,6 +309,7 @@
   </div>
 </div>
 
+<!-- আয় করুন পেজ -->
 <div id="page-earn" class="page">
   <div class="ad-card">
     <div>প্রতি বিজ্ঞাপনে নিশ্চিত আয়</div>
@@ -327,6 +333,7 @@
   <p style="text-align:center;color:#94a3b8;margin-top:20px;">এখন কোনো টাস্ক নেই</p>
 </div>
 
+<!-- হোম পেজ -->
 <div id="page-home" class="page" style="display:none;">
   <div class="box-card">
     <h3>Earn Money Community</h3>
@@ -335,6 +342,7 @@
   </div>
 </div>
 
+<!-- সাপোর্ট পেজ -->
 <div id="page-support" class="page" style="display:none;">
   <a class="support-white-card" href="https://t.me/PAYMENT_ADMIN_C_TASK" target="_blank">
     <div class="support-left">
@@ -389,6 +397,7 @@
   </a>
 </div>
 
+<!-- উইথড্র পেজ -->
 <div id="page-withdraw" class="page" style="display:none;">
   <div class="box-card">
     <h3>উইথড্র রিকোয়েস্ট</h3>
@@ -405,6 +414,7 @@
   </div>
 </div>
 
+<!-- প্রোফাইল পেজ -->
 <div id="page-profile" class="page" style="display:none;">
   <div class="box-card">
     <h3>প্রোফাইল</h3>
@@ -413,6 +423,7 @@
   </div>
 </div>
 
+<!-- ১৫ সেকেন্ডের বিজ্ঞাপন ওভারলে -->
 <div id="adOverlay">
   <div class="ad-top">
     <div id="timerTxt">⏳ ১৫ সেকেন্ড বাকি</div>
@@ -427,7 +438,77 @@
 </div>
 
 <div class="bottom-bar">
-  <button class="b-btn" type="button" onclick="showPage('home')">🏠<br>হোম</button>
-  <button class="b-btn" type="button" onclick="showPage('earn')">☰<br>আয় করুন</button>
-  <button class="b-btn" type="button" onclick="showPage('support')">?<br>সাপোর্ট</button>
-  <button class="b-btn" type="button" onclick="showPage('withdraw')">💳<br>উইথড্র</
+  <button id="btn-home" class="b-btn" type="button" onclick="showPage('home')">🏠<br>হোম</button>
+  <button id="btn-earn" class="b-btn active-tab" type="button" onclick="showPage('earn')">☰<br>আয় করুন</button>
+  <button id="btn-support" class="b-btn" type="button" onclick="showPage('support')">?<br>সাপোর্ট</button>
+  <button id="btn-withdraw" class="b-btn" type="button" onclick="showPage('withdraw')">💳<br>উইথড্র</button>
+  <button id="btn-profile" class="b-btn" type="button" onclick="showPage('profile')">👤<br>প্রোফাইল</button>
+</div>
+
+<script>
+  var bal = 2500;
+  var count = 0;
+  var earned = 0;
+  var sec = 15;
+  var tmr = null;
+
+  function showToast(msg) {
+    var el = document.getElementById("greenToast");
+    el.innerText = msg;
+    el.style.display = "block";
+    setTimeout(function() {
+      el.style.display = "none";
+    }, 3500);
+  }
+
+  function refreshUI() {
+    var txt = "৳" + bal.toFixed(2);
+    document.getElementById("topBal").innerText = txt;
+    document.getElementById("homeBal").innerText = txt;
+    document.getElementById("profBal").innerText = txt;
+    document.getElementById("seenCount").innerText = count + " টি";
+    document.getElementById("seenEarn").innerText = "৳ " + earned.toFixed(2);
+    document.getElementById("limitTxt").innerText = (45 - count) + " টি বাকি | আজ " + count + "/45";
+  }
+
+  function showPage(name) {
+    var allPages = ["home", "earn", "support", "withdraw", "profile"];
+    for (var i = 0; i < allPages.length; i++) {
+      var p = document.getElementById("page-" + allPages[i]);
+      var b = document.getElementById("btn-" + allPages[i]);
+      if (p) {
+        p.style.display = (allPages[i] === name) ? "block" : "none";
+      }
+      if (b) {
+        if (allPages[i] === name) {
+          b.classList.add("active-tab");
+        } else {
+          b.classList.remove("active-tab");
+        }
+      }
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function openAd() {
+    clearInterval(tmr);
+    sec = 15;
+    document.getElementById("closeBtn").style.display = "none";
+    document.getElementById("timerTxt").innerText = "⏳ " + sec + " সেকেন্ড বাকি";
+    document.getElementById("adOverlay").style.display = "block";
+
+    tmr = setInterval(function() {
+      sec = sec - 1;
+      if (sec > 0) {
+        document.getElementById("timerTxt").innerText = "⏳ " + sec + " সেকেন্ড বাকি";
+      } else {
+        clearInterval(tmr);
+        document.getElementById("timerTxt").innerText = "✅ সম্পন্ন! ✕ চাপুন";
+        document.getElementById("closeBtn").style.display = "inline-block";
+      }
+    }, 1000);
+  }
+
+  function doneAd() {
+    clearInterval(tmr);
+    bal = bal + 20;
