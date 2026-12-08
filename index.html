@@ -716,43 +716,6 @@
     background-color: #16a34a;
   }
 
-  /* অ্যাডমিন অনুমোদন প্যানেল */
-  .admin-panel-box {
-    background-color: rgba(15, 34, 68, 0.85);
-    border: 1px dashed rgba(148, 163, 184, 0.35);
-    border-radius: 14px;
-    padding: 12px 14px;
-    margin-top: 12px;
-    font-size: 12px;
-    color: #cbd5e1;
-  }
-  .admin-action-row {
-    display: flex;
-    gap: 8px;
-    margin-top: 8px;
-  }
-  .admin-approve-btn {
-    flex: 1;
-    padding: 9px 10px;
-    border: none;
-    border-radius: 8px;
-    background-color: #15803d;
-    color: #ffffff;
-    font-weight: bold;
-    font-size: 12px;
-    cursor: pointer;
-  }
-  .admin-revoke-btn {
-    padding: 9px 10px;
-    border: 1px solid rgba(252, 165, 165, 0.4);
-    border-radius: 8px;
-    background-color: rgba(239, 68, 68, 0.2);
-    color: #fecaca;
-    font-weight: bold;
-    font-size: 12px;
-    cursor: pointer;
-  }
-
   .withdraw-history-box {
     background-color: rgba(15, 34, 68, 0.85);
     border: 1px solid rgba(148, 163, 184, 0.25);
@@ -1261,16 +1224,6 @@
     </div>
   </div>
 
-  <!-- অ্যাডমিন অনুমোদন কন্ট্রোল -->
-  <div class="admin-panel-box">
-    <div><b>🛡️ অ্যাডমিন ভেরিফিকেশন কন্ট্রোল</b> (অ্যাডমিন অনুমোদন দিলে আইডি <b>✓ একটিভ</b> হবে)</div>
-    <div id="adminTrxSummary" style="margin-top:4px;color:#93c5fd;">সাবমিটকৃত TrxID: এখনো জমা হয়নি</div>
-    <div class="admin-action-row">
-      <button class="admin-approve-btn" type="button" onclick="adminActivateAccount()">✓ Admin: আইডি একটিভ করুন</button>
-      <button class="admin-revoke-btn" type="button" onclick="adminRevokeAccount()">⏳ পেন্ডিং করুন</button>
-    </div>
-  </div>
-
   <div class="withdraw-history-box">
     <div class="withdraw-history-title">🕒 উইথড্র হিস্ট্রি</div>
     <div id="withdrawHistoryList">
@@ -1547,7 +1500,7 @@
     }
   }
 
-  /* ইউজার TrxID জমা দিলে আইডি একটিভ হবে না—অ্যাডমিন অনুমোদনের অপেক্ষায় থাকবে */
+  /* ১ ও ২: ইউজার TrxID দিলে বটে যাবে এবং অ্যাডমিন অনুমোদন না করা পর্যন্ত একটিভ হবে না */
   function submitGatewayPayment() {
     var trxInput = document.getElementById("gwTrxInput");
     var trxVal = trxInput ? trxInput.value.trim() : "";
@@ -1560,27 +1513,22 @@
     isIdActivated = false;
     saveUserAccount(false);
 
+    if (tg && typeof tg.sendData === "function") {
+      try {
+        tg.sendData(JSON.stringify({
+          userId: userIdNumber,
+          method: gatewayChannel,
+          trxId: trxVal
+        }));
+      } catch (e) {}
+    }
+
     var gwCard = document.getElementById("paymentGatewayCard");
     if (gwCard) gwCard.style.display = "none";
     if (trxInput) trxInput.value = "";
     updateTrxSubmitState();
     updateIdActivationUI();
-    showToast("⏳ TrxID (" + trxVal + ") জমা হয়েছে! অ্যাডমিন ভেরিফিকেশন করলে আইডি একটিভ হবে।");
-  }
-
-  /* শুধুমাত্র অ্যাডমিন আইডি একটিভ করতে পারবে */
-  function adminActivateAccount() {
-    isIdActivated = true;
-    saveUserAccount(false);
-    updateIdActivationUI();
-    showToast("✅ অ্যাডমিন আইডি একটিভ করেছে! এখন উইথড্র রিকোয়েস্ট পাঠাতে পারবেন।");
-  }
-
-  function adminRevokeAccount() {
-    isIdActivated = false;
-    saveUserAccount(false);
-    updateIdActivationUI();
-    showToast("⏳ আইডি স্ট্যাটাস পেন্ডিং করা হয়েছে।");
+    showToast("⏳ TrxID (" + trxVal + ") জমা হয়েছে! অ্যাডমিন টাকা রিসিভ করার পর আইডি একটিভ করে দেবে।");
   }
 
   function renderWithdrawHistory() {
@@ -1613,14 +1561,7 @@
     var profStatus = document.getElementById("profStatusTxt");
     var badge = document.getElementById("wStatusBadge");
     var pendingNote = document.getElementById("pendingTrxNotice");
-    var adminTrxSummary = document.getElementById("adminTrxSummary");
     if (!btn || !btnText) return;
-
-    if (adminTrxSummary) {
-      adminTrxSummary.innerText = submittedTrxId
-        ? ("সাবমিটকৃত TrxID: " + submittedTrxId + " (" + (isIdActivated ? "অনুমোদিত" : "অ্যাডমিন অনুমোদনের অপেক্ষায়") + ")")
-        : "সাবমিটকৃত TrxID: এখনো জমা হয়নি";
-    }
 
     if (isIdActivated) {
       btn.className = "activate-id-btn green-id-btn";
@@ -1648,7 +1589,7 @@
       if (pendingNote) {
         if (submittedTrxId) {
           pendingNote.style.display = "block";
-          pendingNote.innerText = "⏳ আপনার TrxID (" + submittedTrxId + ") জমা হয়েছে। অ্যাডমিন আইডি একটিভ করলে '✓ একটিভ' ও 'উইথড্র রিকোয়েস্ট পাঠান' বাটন চালু হবে।";
+          pendingNote.innerText = "⏳ আপনার TrxID (" + submittedTrxId + ") জমা হয়েছে। অ্যাডমিন টাকা রিসিভ করার পর আইডি একটিভ করে দিবে।";
         } else {
           pendingNote.style.display = "none";
         }
@@ -1814,7 +1755,7 @@
 
   function doWithdraw() {
     if (!isIdActivated) {
-      showToast("⚠️ অ্যাডমিন আইডি একটিভ না করা পর্যন্ত উইথড্র করা যাবে না।");
+      showToast("⚠️ অ্যাডমিন টাকা রিসিভ করে আইডি একটিভ না করা পর্যন্ত উইথড্র করা যাবে না।");
       return;
     }
 
