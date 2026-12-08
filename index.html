@@ -1,137 +1,236 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Earn Money Community</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #0b1120;
-      color: #f8fafc;
-      margin: 0;
-      padding: 16px;
-      text-align: center;
-    }
-    .card {
-      background: #131c31;
-      border-radius: 16px;
-      padding: 20px;
-      max-width: 420px;
-      margin: 16px auto;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-      border: 1px solid #1e293b;
-    }
-    .stats {
-      display: flex;
-      justify-content: space-around;
-      background: #0b1120;
-      border-radius: 12px;
-      padding: 14px;
-      margin: 16px 0;
-    }
-    .balance {
-      font-size: 24px;
-      font-weight: bold;
-      color: #22c55e;
-    }
-    .ref-count {
-      font-size: 22px;
-      font-weight: bold;
-      color: #38bdf8;
-    }
-    button {
-      background-color: #16a34a;
-      color: white;
-      border: none;
-      padding: 14px 16px;
-      font-size: 15px;
-      border-radius: 10px;
-      cursor: pointer;
-      width: 100%;
-      margin-top: 10px;
-      font-weight: bold;
-    }
-    button:hover {
-      background-color: #15803d;
-    }
-    .withdraw-box {
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid #26334d;
-      text-align: left;
-    }
-    input, select {
-      width: 100%;
-      padding: 11px;
-      margin-top: 6px;
-      margin-bottom: 12px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #0b1120;
-      color: #fff;
-      box-sizing: border-box;
-    }
-    .withdraw-btn {
-      background-color: #eab308;
-      color: #0f172a;
-    }
-    .withdraw-btn:hover {
-      background-color: #ca8a04;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earn Money Community</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  body {
+    margin: 0;
+    padding: 16px;
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: #f8fafc;
+    text-align: center;
+  }
+  .card {
+    max-width: 420px;
+    margin: 16px auto;
+    padding: 20px;
+    background: #131c31;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+  }
+  .stats {
+    display: flex;
+    justify-content: space-around;
+    background: #0b1120;
+    padding: 14px;
+    border-radius: 12px;
+    margin: 16px 0;
+  }
+  .balance {
+    font-size: 24px;
+    font-weight: bold;
+    color: #22c55e;
+  }
+  .ref {
+    font-size: 22px;
+    font-weight: bold;
+    color: #38bdf8;
+  }
+  .btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #16a34a;
+    color: #fff;
+  }
+  .withdraw-box {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #26334d;
+    text-align: left;
+  }
+  input, select {
+    width: 100%;
+    padding: 11px;
+    margin: 6px 0 12px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #0b1120;
+    color: #fff;
+    box-sizing: border-box;
+  }
+  .w-btn {
+    background: #eab308;
+    color: #0f172a;
+  }
+  #adOverlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #020617;
+    z-index: 9999;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #timerBox {
+    background: #1e293b;
+    color: #facc15;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 14px;
+  }
+  #closeBtn {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: #ef4444;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .ad-box {
+    margin-top: 80px;
+    padding: 28px 18px;
+    background: #131c31;
+    border: 1px dashed #38bdf8;
+    border-radius: 16px;
+  }
+</style>
+</head>
+<body>
 
-    /* বিজ্ঞাপন ওভারলে */
-    .ad-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.96);
-      z-index: 9999;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 20px;
-      box-sizing: border-box;
+<div class="card" id="homeCard">
+  <h2>Earn Money Community</h2>
+  <p id="userText">স্বাগতম, User</p>
+
+  <div class="stats">
+    <div>
+      <div>ব্যালেন্স</div>
+      <div class="balance" id="balanceText">0.00 BDT</div>
+    </div>
+    <div>
+      <div>মোট রেফার</div>
+      <div class="ref" id="refText">0</div>
+    </div>
+  </div>
+
+  <button class="btn" type="button" onclick="startAd()">🎬 বিজ্ঞাপন দেখুন (+10 BDT)</button>
+
+  <div class="withdraw-box">
+    <h3>💸 উইথড্র রিকোয়েস্ট</h3>
+    <label>পেমেন্ট মেথড</label>
+    <select id="method">
+      <option value="bKash">bKash</option>
+      <option value="Nagad">Nagad</option>
+    </select>
+
+    <label>অ্যাকাউন্ট নম্বর</label>
+    <input type="text" id="account" placeholder="01XXXXXXXXX">
+
+    <label>টাকার পরিমাণ (BDT)</label>
+    <input type="number" id="amount" placeholder="সর্বনিম্ন ৫০০">
+
+    <button class="btn w-btn" type="button" onclick="submitWithdraw()">উইথড্র সাবমিট করুন</button>
+  </div>
+</div>
+
+<div id="adOverlay">
+  <div class="top-bar">
+    <div id="timerBox">⏳ ১৫ সেকেন্ড বাকি</div>
+    <button id="closeBtn" type="button" onclick="finishAd()">✕</button>
+  </div>
+  <div class="ad-box">
+    <h3>বিজ্ঞাপন চলছে...</h3>
+    <p style="color:#94a3b8;font-size:14px;">১৫ সেকেন্ড শেষ হলে উপরের লাল <b>✕</b> বাটনে চাপলে অ্যাকাউন্টে ১০.০০ BDT যোগ হবে এবং হোম পেজে ফিরবেন।</p>
+    <div style="margin-top:16px;padding:14px;background:#0b1120;border-radius:10px;">
+      🔥 Earn Money Community Partner Ad 🔥
+    </div>
+  </div>
+</div>
+
+<script>
+  try {
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.expand();
+      var tgUser = window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+      if (tgUser && tgUser.first_name) {
+        document.getElementById("userText").innerText = "স্বাগতম, " + tgUser.first_name;
+      }
     }
-    .ad-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+  } catch (e) {}
+
+  var balance = 0;
+  var secLeft = 15;
+  var timerId = null;
+
+  function startAd() {
+    clearInterval(timerId);
+    secLeft = 15;
+    document.getElementById("closeBtn").style.display = "none";
+    document.getElementById("timerBox").innerText = "⏳ " + secLeft + " সেকেন্ড বাকি";
+    document.getElementById("adOverlay").style.display = "block";
+
+    timerId = setInterval(function() {
+      secLeft = secLeft - 1;
+      if (secLeft > 0) {
+        document.getElementById("timerBox").innerText = "⏳ " + secLeft + " সেকেন্ড বাকি";
+      } else {
+        clearInterval(timerId);
+        document.getElementById("timerBox").innerText = "✅ সম্পন্ন! ✕ চাপুন";
+        document.getElementById("closeBtn").style.display = "inline-block";
+      }
+    }, 1000);
+  }
+
+  function finishAd() {
+    clearInterval(timerId);
+    balance = balance + 10;
+    document.getElementById("balanceText").innerText = balance.toFixed(2) + " BDT";
+    document.getElementById("adOverlay").style.display = "none";
+    document.getElementById("closeBtn").style.display = "none";
+    window.scrollTo(0, 0);
+    alert("অভিনন্দন! আপনার অ্যাকাউন্টে ১০.০০ BDT জমা হয়েছে।");
+  }
+
+  function submitWithdraw() {
+    var acc = document.getElementById("account").value.trim();
+    var amt = parseFloat(document.getElementById("amount").value);
+    if (!acc || isNaN(amt) || amt < 500) {
+      alert("সঠিক নম্বর এবং সর্বনিম্ন ৫০০ BDT লিখুন।");
+      return;
     }
-    .timer-badge {
-      background: #1e293b;
-      color: #facc15;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: bold;
+    if (amt > balance) {
+      alert("পর্যাপ্ত ব্যালেন্স নেই!");
+      return;
     }
-    .close-btn {
-      display: none;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: #ef4444;
-      color: #ffffff;
-      font-size: 20px;
-      font-weight: bold;
-      line-height: 42px;
-      text-align: center;
-      cursor: pointer;
-      border: none;
-      padding: 0;
-      margin: 0;
-    }
-    .close-btn:hover {
-      background: #dc2626;
-    }
-    .ad-content {
-      background: #131c31;
-      border: 1px dashed #38bdf8;
-      border-radius: 16px;
-      padding: 30px 20px;
-      margin: auto 0;
-    }
-    .ad-badge {
-      display: inline-block;
-      background: #0284
+    balance = balance - amt;
+    document.getElementById("balanceText").innerText = balance.toFixed(2) + " BDT";
+    document.getElementById("account").value = "";
+    document.getElementById("amount").value = "";
+    alert("উইথড্র রিকোয়েস্ট সফলভাবে জমা হয়েছে!");
+  }
+</script>
+
+</body>
+</html>
