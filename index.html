@@ -8,27 +8,28 @@
   <style>
     body {
       font-family: Arial, sans-serif;
-      background-color: #0f172a;
+      background-color: #0b1120;
       color: #f8fafc;
       margin: 0;
       padding: 16px;
       text-align: center;
     }
     .card {
-      background: #1e293b;
-      border-radius: 14px;
+      background: #131c31;
+      border-radius: 16px;
       padding: 20px;
       max-width: 420px;
       margin: 16px auto;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      border: 1px solid #1e293b;
     }
     .stats {
       display: flex;
       justify-content: space-around;
-      background: #0f172a;
-      border-radius: 10px;
-      padding: 12px;
-      margin: 14px 0;
+      background: #0b1120;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 16px 0;
     }
     .balance {
       font-size: 24px;
@@ -44,7 +45,7 @@
       background-color: #16a34a;
       color: white;
       border: none;
-      padding: 13px 16px;
+      padding: 14px 16px;
       font-size: 15px;
       border-radius: 10px;
       cursor: pointer;
@@ -56,19 +57,19 @@
       background-color: #15803d;
     }
     .withdraw-box {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid #334155;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #26334d;
       text-align: left;
     }
     input, select {
       width: 100%;
-      padding: 10px;
+      padding: 11px;
       margin-top: 6px;
       margin-bottom: 12px;
       border-radius: 8px;
-      border: 1px solid #475569;
-      background: #0f172a;
+      border: 1px solid #334155;
+      background: #0b1120;
       color: #fff;
       box-sizing: border-box;
     }
@@ -78,6 +79,67 @@
     }
     .withdraw-btn:hover {
       background-color: #ca8a04;
+    }
+
+    /* বিজ্ঞাপন ওভারলে (Modal) */
+    .ad-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.96);
+      z-index: 9999;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .ad-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .timer-badge {
+      background: #1e293b;
+      color: #facc15;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .close-btn {
+      display: none; /* ১৫ সেকেন্ড পর দেখাবে */
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 40px;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+    .close-btn:hover {
+      background: #dc2626;
+    }
+    .ad-content {
+      background: #131c31;
+      border: 1px dashed #38bdf8;
+      border-radius: 16px;
+      padding: 30px 20px;
+      margin: auto 0;
+    }
+    .ad-badge {
+      display: inline-block;
+      background: #0284c7;
+      color: #fff;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
     }
   </style>
 </head>
@@ -97,7 +159,7 @@
       </div>
     </div>
 
-    <button onclick="watchAd()">🎬 বিজ্ঞাপন দেখুন (+10 BDT)</button>
+    <button onclick="openAdModal()">🎬 বিজ্ঞাপন দেখুন (+10 BDT)</button>
 
     <div class="withdraw-box">
       <h3>💸 উইথড্র রিকোয়েস্ট</h3>
@@ -117,16 +179,44 @@
     </div>
   </div>
 
+  <!-- ১৫ সেকেন্ডের বিজ্ঞাপন মোডাল -->
+  <div class="ad-overlay" id="adOverlay">
+    <div class="ad-top-bar">
+      <div class="timer-badge" id="timerBadge">⏳ ১৫ সেকেন্ড বাকি</div>
+      <button class="close-btn" id="closeAdBtn" onclick="claimRewardAndClose()" title="Close">✕</button>
+    </div>
+
+    <div class="ad-content">
+      <div class="ad-badge">SPONSORED AD</div>
+      <h3>বিজ্ঞাপন চলছে...</h3>
+      <p style="color: #94a3b8; font-size: 14px;">
+        ১৫ সেকেন্ড শেষ হলে উপরের <b>✕</b> বাটনে ক্লিক করলে অটোমেটিক আপনার অ্যাকাউন্টে ১০.০০ BDT জমা হবে।
+      </p>
+      <!-- চাইলে এখানে আপনার বিজ্ঞাপন ব্যানার বা iframe/স্ক্রিপ্ট যুক্ত করতে পারেন -->
+      <div style="margin-top: 18px; padding: 16px; background: #0b1120; border-radius: 10px;">
+        🔥 Earn Money Community Official Partner Ad 🔥
+      </div>
+    </div>
+
+    <div style="font-size: 12px; color: #64748b;">
+      বিজ্ঞাপন চলাকালীন অ্যাপ বন্ধ করবেন না
+    </div>
+  </div>
+
   <script>
     const tg = window.Telegram.WebApp;
     tg.expand();
 
-    // আপনার ব্যাকএন্ড সার্ভারের URL এখানে দিন (যেমন: https://your-domain.com)
     const API_URL = "https://your-backend-url.com";
-    const user = tg.initDataUnsafe?.user || { id: 123456, first_name: " };
+    const user = tg.initDataUnsafe?.user || { id: 123456, first_name: "Demo User" };
 
     document.getElementById("user-info").innerText =
       `স্বাগতম, ${user.first_name} (ID: ${user.id})`;
+
+    let countdownInterval = null;
+    let timeLeft = 15;
+    let adStartedAt = null;
+    let isClaiming = false;
 
     async function loadUserData() {
       try {
@@ -139,22 +229,66 @@
       }
     }
 
-    async function watchAd() {
+    function openAdModal() {
+      clearInterval(countdownInterval);
+      timeLeft = 15;
+      isClaiming = false;
+      adStartedAt = Date.now();
+
+      const overlay = document.getElementById("adOverlay");
+      const timerBadge = document.getElementById("timerBadge");
+      const closeBtn = document.getElementById("closeAdBtn");
+
+      closeBtn.style.display = "none";
+      timerBadge.innerText = `⏳ ${timeLeft} সেকেন্ড বাকি`;
+      overlay.style.display = "flex";
+
+      countdownInterval = setInterval(() => {
+        timeLeft -= 1;
+        if (timeLeft > 0) {
+          timerBadge.innerText = `⏳ ${timeLeft} সেকেন্ড বাকি`;
+        } else {
+          clearInterval(countdownInterval);
+          timerBadge.innerText = "✅ সম্পন্ন! ✕ চাপুন";
+          closeBtn.style.display = "block";
+        }
+      }, 1000);
+    }
+
+    async function claimRewardAndClose() {
+      if (isClaiming) return;
+      isClaiming = true;
+
+      const elapsedSeconds = adStartedAt ? (Date.now() - adStartedAt) / 1000 : 0;
+      if (elapsedSeconds < 14.5) {
+        tg.showAlert("অনুগ্রহ করে পুরো ১৫ সেকেন্ড বিজ্ঞাপন দেখুন।");
+        isClaiming = false;
+        return;
+      }
+
       try {
         const res = await fetch(`${API_URL}/api/watch-ad`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ user_id: user.id })
+          body: JSON.stringify({
+            user_id: user.id,
+            watched_seconds: Math.floor(elapsedSeconds)
+          })
         });
         const data = await res.json();
+
+        document.getElementById("adOverlay").style.display = "none";
+
         if (data.ok) {
           document.getElementById("balance").innerText = `${Number(data.balance).toFixed(2)} BDT`;
-          tg.showAlert("অভিনন্দন! আপনার ব্যালেন্সে ৫.০০ BDT যুক্ত হয়েছে।");
+          tg.showAlert("অভিনন্দন! আপনার অ্যাকাউন্টে ১০.০০ BDT জমা হয়েছে।");
         } else {
-          tg.showAlert(data.message || "সমস্যা হয়েছে!");
+          tg.showAlert(data.message || "ব্যালেন্স আপডেট করা যায়নি!");
         }
       } catch (err) {
         tg.showAlert("সার্ভারে সংযোগ করা যাচ্ছে না।");
+      } finally {
+        isClaiming = false;
       }
     }
 
@@ -163,8 +297,8 @@
       const account = document.getElementById("account").value.trim();
       const amount = parseFloat(document.getElementById("amount").value);
 
-      if (!account || isNaN(amount) || amount < 100) {
-        tg.showAlert("সঠিক নম্বর এবং সর্বনিম্ন ১০০ BDT লিখুন।");
+      if (!account || isNaN(amount) || amount < 500) {
+        tg.showAlert("সঠিক নম্বর এবং সর্বনিম্ন ৫০০ BDT লিখুন।");
         return;
       }
 
