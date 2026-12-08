@@ -6,79 +6,28 @@
 <title>Earn Money Community</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  body {
-    margin: 0;
-    padding: 16px;
-    font-family: Arial, sans-serif;
-    background: #0b1120;
-    color: #f8fafc;
-    text-align: center;
-  }
-  .card {
-    max-width: 420px;
-    margin: 16px auto;
-    padding: 20px;
-    background: #131c31;
-    border: 1px solid #1e293b;
-    border-radius: 16px;
-  }
-  .stats {
-    display: flex;
-    justify-content: space-around;
-    background: #0b1120;
-    padding: 14px;
-    border-radius: 12px;
-    margin: 16px 0;
-  }
-  .balance {
-    font-size: 24px;
-    font-weight: bold;
-    color: #22c55e;
-  }
-  .ref {
-    font-size: 22px;
-    font-weight: bold;
-    color: #38bdf8;
-  }
-  .btn {
-    width: 100%;
-    padding: 14px;
-    margin-top: 10px;
-    border: none;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    background: #16a34a;
-    color: #fff;
-  }
-  .withdraw-box {
-    margin-top: 22px;
-    padding-top: 16px;
-    border-top: 1px solid #26334d;
-    text-align: left;
-  }
-  input, select {
-    width: 100%;
-    padding: 11px;
-    margin: 6px 0 12px;
-    border-radius: 8px;
-    border: 1px solid #334155;
-    background: #0b1120;
-    color: #fff;
+  * {
     box-sizing: border-box;
   }
-  .w-btn {
-    background: #eab308;
-    color: #0f172a;
+  body {
+    margin: 0;
+    padding: 0 0 78px 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #173568 0%, #091326 65%, #050a14 100%);
+    color: #f8fafc;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 14px;
   }
 
-  /* হালকা গ্রিন নোটিফিকেশন বক্স */
+  /* হালকা গ্রিন নোটিফিকেশন */
   #greenToast {
     display: none;
-    max-width: 420px;
-    margin: 0 auto 14px;
-    padding: 13px 16px;
+    margin-bottom: 12px;
+    padding: 12px 15px;
     background: #dcfce7;
     color: #14532d;
     border: 1px solid #86efac;
@@ -86,267 +35,170 @@
     font-size: 14px;
     font-weight: bold;
     text-align: center;
-    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
   }
 
-  #adOverlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: #020617;
-    z-index: 9999;
-    padding: 20px;
-    box-sizing: border-box;
-  }
-  .top-bar {
+  /* টপ প্রোফাইল ও লাইভ ব্যানার */
+  .top-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
   }
-  #timerBox {
-    background: #1e293b;
-    color: #facc15;
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: bold;
+  .profile-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
-  #closeBtn {
-    display: none;
-    width: 42px;
-    height: 42px;
+  .avatar {
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
-    border: none;
-    background: #ef4444;
-    color: #fff;
-    font-size: 20px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-weight: bold;
-    cursor: pointer;
+    font-size: 18px;
+    border: 2px solid #60a5fa;
   }
-  .ad-box {
-    margin-top: 40px;
-    padding: 22px 18px;
-    background: #131c31;
-    border: 1px dashed #38bdf8;
-    border-radius: 16px;
-    cursor: pointer;
+  .user-name {
+    font-size: 15px;
+    font-weight: bold;
+    color: #ffffff;
   }
-  .ad-tag {
-    display: inline-block;
-    background: #0284c7;
-    color: #fff;
+  .user-bal {
+    font-size: 13px;
+    color: #93c5fd;
+    margin-top: 2px;
+  }
+  .verify-badge {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #38bdf8;
+    color: #091326;
     font-size: 12px;
     font-weight: bold;
-    padding: 4px 10px;
-    border-radius: 6px;
-    margin-bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
-  .ad-banner {
-    margin-top: 14px;
-    padding: 16px;
-    background: #0b1120;
-    border-radius: 12px;
-    border: 1px solid #1e293b;
+  .live-pill {
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    border-radius: 16px;
+    padding: 7px 11px;
+    font-size: 11px;
+    line-height: 1.35;
+    color: #d1fae5;
+    text-align: right;
+    max-width: 185px;
   }
-  .ad-link-btn {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 11px 18px;
-    background: #2563eb;
-    color: #fff;
-    border: none;
-    text-decoration: none;
-    border-radius: 8px;
+  .live-pill strong {
+    color: #6ee7b7;
+  }
+
+  /* মেইন নীল আর্নিং কার্ড */
+  .main-ad-card {
+    background: linear-gradient(160deg, #1d6fe8 0%, #1448a8 100%);
+    border-radius: 20px;
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(10, 37, 92, 0.55);
+    border: 1px solid rgba(147, 197, 253, 0.3);
+  }
+  .sub-label {
     font-size: 14px;
+    color: #dbeafe;
+    margin-bottom: 6px;
+  }
+  .big-reward {
+    font-size: 36px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 16px;
+  }
+  .mini-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .mini-box {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 12px 8px;
+  }
+  .mini-title {
+    font-size: 13px;
+    color: #e0f2fe;
+    margin-bottom: 6px;
+  }
+  .mini-val {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffffff;
+  }
+  .start-ad-btn {
+    width: 100%;
+    background: #ffffff;
+    color: #0f3d91;
+    border: none;
+    border-radius: 14px;
+    padding: 15px 12px;
+    font-size: 15px;
     font-weight: bold;
     cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   }
-</style>
-</head>
-<body>
-
-<div id="greenToast"></div>
-
-<div class="card" id="homeCard">
-  <h2>Earn Money Community</h2>
-  <p id="userText">স্বাগতম, User</p>
-
-  <div class="stats">
-    <div>
-      <div>ব্যালেন্স</div>
-      <div class="balance" id="balanceText">0.00 BDT</div>
-    </div>
-    <div>
-      <div>মোট রেফার</div>
-      <div class="ref" id="refText">0</div>
-    </div>
-  </div>
-
-  <button class="btn" type="button" onclick="startAd()">🎬 বিজ্ঞাপন দেখুন (+10 BDT)</button>
-
-  <div class="withdraw-box">
-    <h3>💸 উইথড্র রিকোয়েস্ট</h3>
-    <label>পেমেন্ট মেথড</label>
-    <select id="method">
-      <option value="bKash">bKash</option>
-      <option value="Nagad">Nagad</option>
-    </select>
-
-    <label>অ্যাকাউন্ট নম্বর</label>
-    <input type="text" id="account" placeholder="01XXXXXXXXX">
-
-    <label>টাকার পরিমাণ (BDT)</label>
-    <input type="number" id="amount" placeholder="সর্বনিম্ন ৫০০">
-
-    <button class="btn w-btn" type="button" onclick="submitWithdraw()">উইথড্র সাবমিট করুন</button>
-  </div>
-</div>
-
-<div id="adOverlay">
-  <div class="top-bar">
-    <div id="timerBox">⏳ ১৫ সেকেন্ড বাকি</div>
-    <button id="closeBtn" type="button" onclick="finishAd()">✕</button>
-  </div>
-
-  <div class="ad-box" id="adContainer" onclick="openCurrentAdLink()">
-    <div class="ad-tag">SPONSORED AD</div>
-    <h3 id="adTitle">বিজ্ঞাপন লোড হচ্ছে...</h3>
-    <p id="adDesc" style="color:#94a3b8;font-size:14px;"></p>
-
-    <div class="ad-banner">
-      <div id="adHighlight" style="font-size:16px;font-weight:bold;color:#38bdf8;"></div>
-      <button id="adLinkBtn" class="ad-link-btn" type="button" onclick="event.stopPropagation(); openCurrentAdLink();">
-        🔗 অফার দেখুন
-      </button>
-    </div>
-
-    <p style="color:#64748b;font-size:12px;margin-top:16px;">
-      ১৫ সেকেন্ড শেষ হলে উপরের লাল <b>✕</b> বাটনে চাপলে অ্যাকাউন্টে ১০.০০ BDT যোগ হবে এবং হোম পেজে ফিরবেন।
-    </p>
-  </div>
-</div>
-
-<script>
-  try {
-    if (window.Telegram && window.Telegram.WebApp) {
-      window.Telegram.WebApp.expand();
-      var tgUser = window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
-      if (tgUser && tgUser.first_name) {
-        document.getElementById("userText").innerText = "স্বাগতম, " + tgUser.first_name;
-      }
-    }
-  } catch (e) {}
-
-  // প্রতিটি বিজ্ঞাপনের url আপনার পছন্দের লিংক দিয়ে বদলে নিতে পারেন
-  var adsList = [
-    {
-      title: "🔥 Mega Community Partner Offer",
-      desc: "আমাদের পার্টনার ক্যাম্পেইন ও বিশেষ আপডেট দেখুন।",
-      highlight: "⚡ Earn Money Community Official Sponsor",
-      url: "https://t.me/telegram"
-    },
-    {
-      title: "💎 Daily Task & Bonus Campaign",
-      desc: "নিয়মিত টাস্ক ও কমিউনিটি ইভেন্টে যুক্ত থাকুন।",
-      highlight: "🎁 Special Bonus & Community Updates",
-      url: "https://t.me/durov"
-    },
-    {
-      title: "🚀 Official Channel Spotlight",
-      desc: "নতুন পেমেন্ট প্রুফ ও নোটিফিকেশন সবার আগে দেখুন।",
-      highlight: "📢 Join Official Channel for Updates",
-      url: "https://t.me/telegram"
-    }
-  ];
-
-  var balance = 0;
-  var secLeft = 15;
-  var timerId = null;
-  var adIndex = 0;
-  var activeAdUrl = adsList[0].url;
-  var toastTimer = null;
-
-  function showGreenNotice(message) {
-    var toast = document.getElementById("greenToast");
-    toast.innerText = message;
-    toast.style.display = "block";
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function() {
-      toast.style.display = "none";
-    }, 3500);
+  .start-ad-btn:active {
+    transform: scale(0.99);
+  }
+  .empty-note {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 15px;
+    margin: 26px 0 12px;
   }
 
-  function loadNextAd() {
-    var currentAd = adsList[adIndex % adsList.length];
-    activeAdUrl = currentAd.url;
-    document.getElementById("adTitle").innerText = currentAd.title;
-    document.getElementById("adDesc").innerText = currentAd.desc;
-    document.getElementById("adHighlight").innerText = currentAd.highlight;
-    adIndex = adIndex + 1;
+  /* অন্যান্য ট্যাব কার্ড */
+  .section-card {
+    background: rgba(15, 28, 56, 0.92);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 18px;
+    padding: 18px;
+    margin-top: 10px;
   }
-
-  function openCurrentAdLink() {
-    if (!activeAdUrl) return;
-    try {
-      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
-        window.Telegram.WebApp.openLink(activeAdUrl);
-        return;
-      }
-    } catch (e) {}
-    window.open(activeAdUrl, "_blank", "noopener,noreferrer");
+  .section-card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 18px;
   }
-
-  function startAd() {
-    clearInterval(timerId);
-    loadNextAd();
-    secLeft = 15;
-    document.getElementById("closeBtn").style.display = "none";
-    document.getElementById("timerBox").innerText = "⏳ " + secLeft + " সেকেন্ড বাকি";
-    document.getElementById("adOverlay").style.display = "block";
-
-    timerId = setInterval(function() {
-      secLeft = secLeft - 1;
-      if (secLeft > 0) {
-        document.getElementById("timerBox").innerText = "⏳ " + secLeft + " সেকেন্ড বাকি";
-      } else {
-        clearInterval(timerId);
-        document.getElementById("timerBox").innerText = "✅ সম্পন্ন! ✕ চাপুন";
-        document.getElementById("closeBtn").style.display = "inline-block";
-      }
-    }, 1000);
+  label {
+    display: block;
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-bottom: 5px;
+    text-align: left;
   }
-
-  function finishAd() {
-    clearInterval(timerId);
-    balance = balance + 10;
-    document.getElementById("balanceText").innerText = balance.toFixed(2) + " BDT";
-    document.getElementById("adOverlay").style.display = "none";
-    document.getElementById("closeBtn").style.display = "none";
-    window.scrollTo(0, 0);
-    showGreenNotice("অভিনন্দন! আপনার অ্যাকাউন্টে ১০.০০ BDT জমা হয়েছে।");
+  input, select {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #091326;
+    color: #ffffff;
+    margin-bottom: 12px;
+    font-size: 14px;
   }
-
-  function submitWithdraw() {
-    var acc = document.getElementById("account").value.trim();
-    var amt = parseFloat(document.getElementById("amount").value);
-    if (!acc || isNaN(amt) || amt < 500) {
-      showGreenNotice("সঠিক নম্বর এবং সর্বনিম্ন ৫০০ BDT লিখুন।");
-      return;
-    }
-    if (amt > balance) {
-      showGreenNotice("পর্যাপ্ত ব্যালেন্স নেই!");
-      return;
-    }
-    balance = balance - amt;
-    document.getElementById("balanceText").innerText = balance.toFixed(2) + " BDT";
-    document.getElementById("account").value = "";
-    document.getElementById("amount").value = "";
-    showGreenNotice("উইথড্র রিকোয়েস্ট সফলভাবে জমা হয়েছে!");
-  }
-</script>
-
-</body>
-</html>
+  .action-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 15px;
+    
