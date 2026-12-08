@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,250 +7,194 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     body {
-      margin: 0;
-      padding: 18px;
       font-family: Arial, sans-serif;
-      background-color: #0e141b;
-      color: #ffffff;
-    }
-    .header {
-      text-align: center;
-      margin-bottom: 14px;
-    }
-    .header h2 {
+      background-color: #0f172a;
+      color: #f8fafc;
       margin: 0;
-      font-size: 20px;
-      color: #ffffff;
+      padding: 16px;
+      text-align: center;
     }
     .card {
-      background: #17202a;
-      border: 1px solid #263342;
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 16px;
+      background: #1e293b;
+      border-radius: 14px;
+      padding: 20px;
+      max-width: 420px;
+      margin: 16px auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
-    .balance-card {
-      background: linear-gradient(135deg, #2b4c7e, #56377a);
-      text-align: center;
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 14px 0;
     }
     .balance {
-      font-size: 30px;
+      font-size: 24px;
       font-weight: bold;
-      margin: 8px 0 4px;
+      color: #22c55e;
     }
-    .methods {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin: 10px 0 14px;
-    }
-    .method-btn {
-      padding: 11px 8px;
-      border-radius: 10px;
-      border: 1px solid #35475c;
-      background: #10171f;
-      color: #cfd8e3;
+    .ref-count {
+      font-size: 22px;
       font-weight: bold;
-      cursor: pointer;
+      color: #38bdf8;
     }
-    .method-btn.active {
-      border-color: #29b6f6;
-      background: rgba(41, 182, 246, 0.18);
-      color: #ffffff;
-    }
-    input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid #2e3d4f;
-      background: #10171f;
-      color: #ffffff;
-      font-size: 15px;
-      margin-bottom: 12px;
-    }
-    .submit-btn {
-      width: 100%;
-      padding: 13px;
+    button {
+      background-color: #16a34a;
+      color: white;
       border: none;
-      border-radius: 10px;
-      background: #18b8e8;
-      color: #081018;
+      padding: 13px 16px;
       font-size: 15px;
-      font-weight: bold;
+      border-radius: 10px;
       cursor: pointer;
-    }
-    .muted {
-      color: #9fb0c2;
-      font-size: 13px;
-    }
-    .status-msg {
+      width: 100%;
       margin-top: 10px;
-      font-size: 13px;
-      color: #4dd0e1;
-    }
-    .activation-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #10171f;
-      border: 1px solid #29b6f6;
-      display: none;
-    }
-    .bkash-highlight {
-      font-size: 16px;
       font-weight: bold;
-      color: #ff4081;
-      margin: 6px 0;
     }
-    .active-badge {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(77, 208, 225, 0.16);
-      color: #4dd0e1;
-      font-size: 12px;
-      font-weight: bold;
+    button:hover {
+      background-color: #15803d;
+    }
+    .withdraw-box {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #334155;
+      text-align: left;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      box-sizing: border-box;
+    }
+    .withdraw-btn {
+      background-color: #eab308;
+      color: #0f172a;
+    }
+    .withdraw-btn:hover {
+      background-color: #ca8a04;
     }
   </style>
 </head>
 <body>
-  <div class="header">
-    <h2>Earn Money Community</h2>
-  </div>
-
-  <div class="card balance-card">
-    <div class="muted" id="greeting">YOUR BALANCE</div>
-    <div class="balance" id="balance-display">1,250 TK</div>
-    <div id="account-status-badge" class="active-badge" style="display:none;">ACCOUNT ACTIVE</div>
-  </div>
-
   <div class="card">
-    <h3 style="margin-top:0;">Withdraw TK</h3>
-    <div class="muted">Withdrawal Method Selector</div>
-    <div class="methods">
-      <button type="button" class="method-btn active" onclick="selectMethod('bKash', this)">bKash</button>
-      <button type="button" class="method-btn" onclick="selectMethod('Nagad', this)">Nagad</button>
+    <h2>Earn Money Community</h2>
+    <p id="user-info">লোড হচ্ছে...</p>
+
+    <div class="stats">
+      <div>
+        <div>ব্যালেন্স</div>
+        <div class="balance" id="balance">0.00 BDT</div>
+      </div>
+      <div>
+        <div>মোট রেফার</div>
+        <div class="ref-count" id="referrals">0</div>
+      </div>
     </div>
 
-    <label class="muted">Account Number</label>
-    <input type="text" id="account-number" placeholder="01XXXXXXXXX" oninput="onAccountInput()" />
+    <button onclick="watchAd()">🎬 বিজ্ঞাপন দেখুন (+5.00 BDT)</button>
 
-    <!-- Step 1: Account Activation Box -->
-    <div class="activation-box" id="activation-box">
-      <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">
-        অ্যাকাউন্ট অ্যাক্টভ করুন
-      </div>
-      <div class="muted">
-        অ্যাকাউন্ট অ্যাক্টভ করতে <strong>২২০ টাকা</strong> সেন্ড মানি করুন:
-      </div>
-      <div class="bkash-highlight" id="activation-bkash-number"> 01671451891 </div>
-      <div class="muted" style="margin-bottom:8px;">
-        TrxID দিন:
-      </div>
-      <input type="text" id="trx-id-input" placeholder="Enter bKash TrxID (e.g. 9ABC123DEF)" />
-      <button type="button" class="submit-btn" onclick="verifyActivation()">VERIFY & ACTIVE ACCOUNT</button>
-      <div class="status-msg" id="activation-msg"></div>
-    </div>
+    <div class="withdraw-box">
+      <h3>💸 উইথড্র রিকোয়েস্ট</h3>
+      <label>পেমেন্ট মেথড</label>
+      <select id="method">
+        <option value="bKash">bKash</option>
+        <option value="Nagad">Nagad</option>
+      </select>
 
-    <!-- Step 2: Withdraw Box (Shows after Account is Active) -->
-    <div id="withdraw-section" style="display:none; margin-top:12px;">
-      <label class="muted">Amount (TK) — Min 1000 TK</label>
-      <input type="number" id="withdraw-amount" placeholder="Min 1000 TK" />
+      <label>অ্যাকাউন্ট নম্বর</label>
+      <input type="text" id="account" placeholder="01XXXXXXXXX" />
 
-      <button type="button" class="submit-btn" onclick="submitWithdraw()">WITHDRAW TK</button>
-      <div class="status-msg" id="status-msg"></div>
+      <label>টাকার পরিমাণ (BDT)</label>
+      <input type="number" id="amount" placeholder="সর্বনিম্ন ১০০" min="1" />
+
+      <button class="withdraw-btn" onclick="requestWithdraw()">উইথড্র সাবমিট করুন</button>
     </div>
   </div>
 
   <script>
     const tg = window.Telegram.WebApp;
-    tg.ready();
     tg.expand();
 
-    // Ekhane apnar bKash number bosan
-    const ACTIVATION_BKASH_NUMBER = "01671451891";
-    document.getElementById("activation-bkash-number").innerText = ACTIVATION_BKASH_NUMBER;
+    // আপনার ব্যাকএন্ড সার্ভারের URL এখানে দিন (যেমন: https://your-domain.com)
+    const API_URL = "https://your-backend-url.com";
+    const user = tg.initDataUnsafe?.user || { id: 123456, first_name: "Demo User" };
 
-    let selectedMethod = "bKash";
-    let balance = Number(localStorage.getItem("tg_balance_tk") || localStorage.getItem("tg_points") || 1250);
-    let isAccountActive = localStorage.getItem("tg_account_active") === "true";
+    document.getElementById("user-info").innerText =
+      `স্বাগতম, ${user.first_name} (ID: ${user.id})`;
 
-    function renderBalance() {
-      document.getElementById("balance-display").innerText = `${balance.toLocaleString()} TK`;
-      localStorage.setItem("tg_balance_tk", balance);
-    }
-
-    function updateUIState() {
-      const accVal = document.getElementById("account-number").value.trim();
-      const activationBox = document.getElementById("activation-box");
-      const withdrawSection = document.getElementById("withdraw-section");
-      const badge = document.getElementById("account-status-badge");
-
-      if (isAccountActive) {
-        badge.style.display = "inline-block";
-        activationBox.style.display = "none";
-        withdrawSection.style.display = accVal.length >= 10 ? "block" : "none";
-      } else {
-        badge.style.display = "none";
-        withdrawSection.style.display = "none";
-        activationBox.style.display = accVal.length >= 10 ? "block" : "none";
+    async function loadUserData() {
+      try {
+        const res = await fetch(`${API_URL}/api/user/${user.id}`);
+        const data = await res.json();
+        document.getElementById("balance").innerText = `${Number(data.balance).toFixed(2)} BDT`;
+        document.getElementById("referrals").innerText = data.referrals;
+      } catch (err) {
+        console.error(err);
       }
     }
 
-    function onAccountInput() {
-      updateUIState();
+    async function watchAd() {
+      try {
+        const res = await fetch(`${API_URL}/api/watch-ad`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: user.id })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          document.getElementById("balance").innerText = `${Number(data.balance).toFixed(2)} BDT`;
+          tg.showAlert("অভিনন্দন! আপনার ব্যালেন্সে ৫.০০ BDT যুক্ত হয়েছে।");
+        } else {
+          tg.showAlert(data.message || "সমস্যা হয়েছে!");
+        }
+      } catch (err) {
+        tg.showAlert("সার্ভারে সংযোগ করা যাচ্ছে না।");
+      }
     }
 
-    function selectMethod(method, btn) {
-      selectedMethod = method;
-      document.querySelectorAll(".method-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-    }
+    async function requestWithdraw() {
+      const method = document.getElementById("method").value;
+      const account = document.getElementById("account").value.trim();
+      const amount = parseFloat(document.getElementById("amount").value);
 
-    function verifyActivation() {
-      const trxId = document.getElementById("trx-id-input").value.trim();
-      const actMsg = document.getElementById("activation-msg");
-
-      if (trxId.length < 6) {
-        actMsg.innerText = "সঠিক TrxID দিন (10 character).";
+      if (!account || isNaN(amount) || amount < 100) {
+        tg.showAlert("সঠিক নম্বর এবং সর্বনিম্ন ১০০ BDT লিখুন।");
         return;
       }
 
-      isAccountActive = true;
-      localStorage.setItem("tg_account_active", "true");
-      localStorage.setItem("tg_activation_trx", trxId);
-      actMsg.innerText = "Account active hoye geche! Ekhon TK withdraw korte parben.";
-      updateUIState();
+      try {
+        const res = await fetch(`${API_URL}/api/withdraw`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_id: user.id,
+            first_name: user.first_name,
+            method,
+            account,
+            amount
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          document.getElementById("balance").innerText = `${Number(data.balance).toFixed(2)} BDT`;
+          document.getElementById("account").value = "";
+          document.getElementById("amount").value = "";
+          tg.showAlert("আপনার উইথড্র রিকোয়েস্ট সফলভাবে জমা হয়েছে!");
+        } else {
+          tg.showAlert(data.message || "উইথড্র করা সম্ভব হয়নি।");
+        }
+      } catch (err) {
+        tg.showAlert("সার্ভারে সংযোগ করা যাচ্ছে না।");
+      }
     }
 
-    function submitWithdraw() {
-      const acc = document.getElementById("account-number").value.trim();
-      const amt = Number(document.getElementById("withdraw-amount").value);
-      const statusEl = document.getElementById("status-msg");
-
-      if (!isAccountActive) {
-        statusEl.innerText = "Age 220 TK Send Money kore TrxID diye account active korun.";
-        updateUIState();
-        return;
-      }
-      if (!acc) {
-        statusEl.innerText = "Please enter your account number.";
-        return;
-      }
-      if (amt < 1000 || amt > balance) {
-        statusEl.innerText = "Enter a valid amount (min 1000 TK, within your balance).";
-        return;
-      }
-
-      balance -= amt;
-      renderBalance();
-      statusEl.innerText = `Request recorded: ${amt} TK via ${selectedMethod} (${acc}). Connect a backend to process real requests.`;
-    }
-
-    renderBalance();
-    updateUIState();
+    loadUserData();
   </script>
 </body>
 </html>
