@@ -336,6 +336,19 @@
     box-sizing: border-box;
   }
   .w-min-note { font-size: 12px; color: #64748b; margin: -6px 0 14px 2px; font-weight: bold; }
+
+  .below-min-bal-box {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.5;
+  }
+
   .activate-id-btn {
     width: 100%;
     padding: 14px 16px;
@@ -909,7 +922,7 @@
     <div style="font-size:13px;color:#e0f2fe;">মোট ব্যালেন্স</div>
     <div id="wBannerBal" class="w-top-big-amt">৳0.00</div>
     <div class="w-banner-pills">
-      <div class="w-info-pill">মিনিমাম: ৳1,000.00</div>
+      <div class="w-info-pill">মিনিমাম: ৳200.00</div>
       <div id="wStatusBadge" class="w-info-pill w-status-pill pending-pill">⏳ পেন্ডিং</div>
     </div>
   </div>
@@ -941,85 +954,91 @@
 
       <label class="w-field-label" for="wAmt">💵 টাকার পরিমাণ</label>
       <input type="number" id="wAmt" class="w-light-input" placeholder="৳ 0.00">
-      <div class="w-min-note">মিনিমাম: ৳1,000.00</div>
+      <div class="w-min-note">মিনিমাম: ৳200.00</div>
 
-      <button id="activateIdBtn" class="activate-id-btn red-id-btn" type="button" onclick="handleActivateIdClick()">
-        <span id="activateBtnDot" class="id-spinner-dot"></span>
-        <span id="activateBtnText">আইডি একটিভ করুন</span>
-      </button>
-
-      <div id="pendingTrxNotice" class="pending-trx-note"></div>
-      <a id="sendTrxToAdminBtn" class="send-trx-tg-btn" href="#" target="_blank">✈ Admin কে TrxID পাঠান</a>
-
-      <div id="taskNoticeCard" class="task-notice-card">
-        <div class="task-notice-body">
-          <div class="task-notice-heading">✨ Earn Money Community Notice ✨</div>
-          <p class="task-notice-p">💸 Withdraw করতে হলে অ্যাকাউন্ট হিউম্যান ভেরিফিকেশন করা বাধ্যতামূলক।</p>
-          <p class="task-notice-p">💳 আইডি ভেরিফিকেশন/এক্টিভ ফি : ২১০ টাকা<br>
-          ২১০ টাকার কম বা বেশি পাঠাবেন না এতে আপনার অ্যাকাউন্ট একটিভ হবে না এবং আপনার দেওয়া টাকাও ফেরত পাবেন না।</p>
-          <p class="task-notice-p">✨ এটা শুধুমাত্র অ্যাকাউন্ট হিউম্যান আইডেন্টিটি ভেরিফিকেশনের জন্য।<br>
-          আইডেন্টিটি ভেরিফাই হওয়ার পর ২১০৳ আপনার মেইন ব্যালেন্সে যুক্ত হয়ে যাবে এবং সাথে সাথে আপনি সেটি উত্তোলন করে নিতে পারবেন।</p>
-          <p class="task-notice-p">👇 নিচে দেওয়া " পেমেন্ট করুন " বাটনে ক্লিক করে অ্যাকাউন্ট একটিভ/ভেরিফাই করে নিন।</p>
-        </div>
-        <div class="fee-highlight-box">
-          <div class="fee-amt-big">৳210.00</div>
-          <div class="fee-amt-sub">এক্টিভেশন ফি (ফেরত যোগ্য)</div>
-        </div>
-        <button class="pay-now-red-btn" type="button" onclick="openPaymentGateway()">
-          <span>💳</span>
-          <span>পেমেন্ট করুন</span>
-        </button>
-        <button class="cancel-light-btn" type="button" onclick="closeTaskNotice()">
-          বাতিল
-        </button>
+      <div id="belowMinBalBox" class="below-min-bal-box">
+        ⚠️ ব্যালেন্স ৳200.00 হলে উইথড্র ও "আইডি একটিভ করুন" অপশন আসবে।
       </div>
 
-      <div id="paymentGatewayCard" class="gateway-screen-card">
-        <div class="gateway-header-green">
-          <div id="gatewayOrderId" class="gateway-order-id">অর্ডার আইডি: 57138923695356</div>
-          <div class="gateway-amt-txt">৳ 210.00</div>
-        </div>
-        <div class="gateway-body">
-          <div class="gateway-channel-box">
-            <div class="gateway-channel-top">
-              <span style="font-size:13px;font-weight:bold;color:#0f172a;">পেমেন্ট চ্যানেল</span>
-              <span class="gateway-lang-pill">বাং | EN</span>
-            </div>
-            <div class="gateway-channel-row">
-              <button id="gwCh-bKash" class="gateway-ch-btn active-ch" type="button" onclick="selectGatewayChannel('bKash')">
-                <span class="gateway-radio-dot"></span>
-                <span style="color:#e2136e;font-weight:bold;">bKash</span>
-              </button>
-              <button id="gwCh-Nagad" class="gateway-ch-btn" type="button" onclick="selectGatewayChannel('Nagad')">
-                <span class="gateway-radio-dot"></span>
-                <span style="color:#ea580c;font-weight:bold;">Nagad</span>
-              </button>
-            </div>
+      <div id="activationSectionWrap" style="display:none;">
+        <button id="activateIdBtn" class="activate-id-btn red-id-btn" type="button" onclick="handleActivateIdClick()">
+          <span id="activateBtnDot" class="id-spinner-dot"></span>
+          <span id="activateBtnText">আইডি একটিভ করুন</span>
+        </button>
+
+        <div id="pendingTrxNotice" class="pending-trx-note"></div>
+        <a id="sendTrxToAdminBtn" class="send-trx-tg-btn" href="#" target="_blank">✈ Admin কে TrxID পাঠান</a>
+
+        <div id="taskNoticeCard" class="task-notice-card">
+          <div class="task-notice-body">
+            <div class="task-notice-heading">✨ Earn Money Community Notice ✨</div>
+            <p class="task-notice-p">💸 Withdraw করতে হলে অ্যাকাউন্ট হিউম্যান ভেরিফিকেশন করা বাধ্যতামূলক।</p>
+            <p class="task-notice-p">💳 আইডি ভেরিফিকেশন/এক্টিভ ফি : ২১০ টাকা<br>
+            ২১০ টাকার কম বা বেশি পাঠাবেন না এতে আপনার অ্যাকাউন্ট একটিভ হবে না এবং আপনার দেওয়া টাকাও ফেরত পাবেন না।</p>
+            <p class="task-notice-p">✨ এটা শুধুমাত্র অ্যাকাউন্ট হিউম্যান আইডেন্টিটি ভেরিফিকেশনের জন্য।<br>
+            আইডেন্টিটি ভেরিফাই হওয়ার পর ২১০৳ আপনার মেইন ব্যালেন্সে যুক্ত হয়ে যাবে এবং সাথে সাথে আপনি সেটি উত্তোলন করে নিতে পারবেন।</p>
+            <p class="task-notice-p">👇 নিচে দেওয়া " পেমেন্ট করুন " বাটনে ক্লিক করে অ্যাকাউন্ট একটিভ/ভেরিফাই করে নিন।</p>
           </div>
-          <div class="gateway-steps-card">
-            <div class="gateway-step-head">শুধু ২টি ধাপে, পেমেন্ট সম্পন্ন করুন।</div>
-            <div style="font-size:13px;color:#1e293b;margin-bottom:8px;">
-              <span class="gateway-step-num">1</span>
-              <span id="gwChannelRuleTxt">এই bKash নাম্বারে শুধুমাত্র Send money গ্রহণ করা হয়</span>
-            </div>
-            <div class="gateway-wallet-box">
-              <div>
-                <div style="font-size:11px;color:#64748b;font-weight:bold;">Wallet No*</div>
-                <div id="gatewayWalletNumber" class="gateway-wallet-num">01671451891</div>
+          <div class="fee-highlight-box">
+            <div class="fee-amt-big">৳210.00</div>
+            <div class="fee-amt-sub">এক্টিভেশন ফি (ফেরত যোগ্য)</div>
+          </div>
+          <button class="pay-now-red-btn" type="button" onclick="openPaymentGateway()">
+            <span>💳</span>
+            <span>পেমেন্ট করুন</span>
+          </button>
+          <button class="cancel-light-btn" type="button" onclick="closeTaskNotice()">
+            বাতিল
+          </button>
+        </div>
+
+        <div id="paymentGatewayCard" class="gateway-screen-card">
+          <div class="gateway-header-green">
+            <div id="gatewayOrderId" class="gateway-order-id">অর্ডার আইডি: 57138923695356</div>
+            <div class="gateway-amt-txt">৳ 210.00</div>
+          </div>
+          <div class="gateway-body">
+            <div class="gateway-channel-box">
+              <div class="gateway-channel-top">
+                <span style="font-size:13px;font-weight:bold;color:#0f172a;">পেমেন্ট চ্যানেল</span>
+                <span class="gateway-lang-pill">বাং | EN</span>
               </div>
-              <button class="gateway-copy-btn" type="button" onclick="copyGatewayWallet()">কপি</button>
+              <div class="gateway-channel-row">
+                <button id="gwCh-bKash" class="gateway-ch-btn active-ch" type="button" onclick="selectGatewayChannel('bKash')">
+                  <span class="gateway-radio-dot"></span>
+                  <span style="color:#e2136e;font-weight:bold;">bKash</span>
+                </button>
+                <button id="gwCh-Nagad" class="gateway-ch-btn" type="button" onclick="selectGatewayChannel('Nagad')">
+                  <span class="gateway-radio-dot"></span>
+                  <span style="color:#ea580c;font-weight:bold;">Nagad</span>
+                </button>
+              </div>
             </div>
-            <div class="gateway-sendmoney-hint">
-              👉 'Send money' দিয়ে পরিশোধ করুন
+            <div class="gateway-steps-card">
+              <div class="gateway-step-head">শুধু ২টি ধাপে, পেমেন্ট সম্পন্ন করুন।</div>
+              <div style="font-size:13px;color:#1e293b;margin-bottom:8px;">
+                <span class="gateway-step-num">1</span>
+                <span id="gwChannelRuleTxt">এই bKash নাম্বারে শুধুমাত্র Send money গ্রহণ করা হয়</span>
+              </div>
+              <div class="gateway-wallet-box">
+                <div>
+                  <div style="font-size:11px;color:#64748b;font-weight:bold;">Wallet No*</div>
+                  <div id="gatewayWalletNumber" class="gateway-wallet-num">01671451891</div>
+                </div>
+                <button class="gateway-copy-btn" type="button" onclick="copyGatewayWallet()">কপি</button>
+              </div>
+              <div class="gateway-sendmoney-hint">
+                👉 'Send money' দিয়ে পরিশোধ করুন
+              </div>
+              <div style="font-size:13px;font-weight:bold;color:#0f172a;">
+                <span class="gateway-step-num">2</span>
+                <span>TrxID নাম্বার লিখুন (প্রয়োজন)</span>
+              </div>
+              <input id="gwTrxInput" class="gateway-trx-input" type="text" placeholder="TrxID অবশ্যই প্রদান করতে হবে!" oninput="updateTrxSubmitState()">
+              <button id="gwSubmitBtn" class="gateway-submit-btn" type="button" onclick="submitGatewayPayment()">
+                জমা দিন
+              </button>
             </div>
-            <div style="font-size:13px;font-weight:bold;color:#0f172a;">
-              <span class="gateway-step-num">2</span>
-              <span>TrxID নাম্বার লিখুন (প্রয়োজন)</span>
-            </div>
-            <input id="gwTrxInput" class="gateway-trx-input" type="text" placeholder="TrxID অবশ্যই প্রদান করতে হবে!" oninput="updateTrxSubmitState()">
-            <button id="gwSubmitBtn" class="gateway-submit-btn" type="button" onclick="submitGatewayPayment()">
-              জমা দিন
-            </button>
           </div>
         </div>
       </div>
@@ -1041,7 +1060,7 @@
     <p>আইডি নম্বর: <b id="profUserId">-</b></p>
     <p>ব্যালেন্স: <b id="profBal">৳0.00</b></p>
     <p id="profStatusTap" onclick="handleSecretAdminTap()" style="cursor:pointer;user-select:none;">
-      আইডি স্ট্যাটাস: <b id="profStatusTxt" style="color:#f87171;">⏳ পেন্ডিং (আইডি একটিভ করুন)</b>
+      আইডি স্ট্যাটাস: <b id="profStatusTxt" style="color:#f87171;">⏳ পেন্ডিং</b>
     </p>
 
     <div id="adminSecretBox">
@@ -1076,11 +1095,11 @@
 
 <script>
   var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-  var ADMIN_PIN = "admin210"; // আপনার গোপন Admin PIN এখানে দিন
-  var ADMIN_USERNAME = "EarnMoneyCommunity_bot"; // আপনার Telegram bot/admin username
+  var ADMIN_PIN = "admin210";
+  var ADMIN_USERNAME = "EarnMoneyCommunity_bot";
   var paymentChannelUrl = "https://t.me/emc_206";
   var gatewayWalletNumber = "01671451891";
-  var minWithdrawAmount = 1000;
+  var minWithdrawAmount = 200;
   var dailyLimit = 45;
   var rewardPerAd = 20;
   var sec = 15;
@@ -1368,6 +1387,8 @@
   }
 
   function updateIdActivationUI() {
+    var belowBox = document.getElementById("belowMinBalBox");
+    var actWrap = document.getElementById("activationSectionWrap");
     var btn = document.getElementById("activateIdBtn");
     var btnText = document.getElementById("activateBtnText");
     var btnDot = document.getElementById("activateBtnDot");
@@ -1377,6 +1398,23 @@
     var badge = document.getElementById("wStatusBadge");
     var pendingNote = document.getElementById("pendingTrxNotice");
     var sendAdminBtn = document.getElementById("sendTrxToAdminBtn");
+
+    var hasMinBalance = bal >= minWithdrawAmount;
+
+    if (belowBox) {
+      if (!hasMinBalance && !isIdActivated) {
+        var needed = Math.max(0, minWithdrawAmount - bal);
+        belowBox.style.display = "block";
+        belowBox.innerText = "⚠️ ব্যালেন্স ৳200.00 হলে উইথড্র ও \"আইডি একটিভ করুন\" অপশন আসবে। (আরও ৳" + needed.toFixed(2) + " প্রয়োজন)";
+      } else {
+        belowBox.style.display = "none";
+      }
+    }
+
+    if (actWrap) {
+      actWrap.style.display = (hasMinBalance || isIdActivated) ? "block" : "none";
+    }
+
     if (!btn || !btnText) return;
 
     if (isIdActivated) {
@@ -1406,7 +1444,7 @@
       if (pendingNote) {
         if (submittedTrxId) {
           pendingNote.style.display = "block";
-          pendingNote.innerText = "⏳ আপনার TrxID (" + submittedTrxId + ") জমা হয়েছে। কিছু সময় অপেক্ষা করুন।";
+          pendingNote.innerText = "⏳ আপনার TrxID (" + submittedTrxId + ") জমা হয়েছে। অ্যাডমিন টাকা রিসিভ করার পর আইডি একটিভ করে দিবে।";
         } else {
           pendingNote.style.display = "none";
         }
@@ -1570,7 +1608,7 @@
       return;
     }
     if (isNaN(amt) || amt < minWithdrawAmount) {
-      showToast("⚠️ সর্বনিম্ন উইথড্র পরিমাণ ১০০০ টাকা।");
+      showToast("⚠️ সর্বনিম্ন উইথড্র পরিমাণ ২০০ টাকা।");
       return;
     }
     if (amt > bal) {
