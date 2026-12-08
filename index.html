@@ -83,6 +83,143 @@
     color: #cbd5e1;
     font-size: 10px;
   }
+
+  /* হোম পেজ স্টাইল */
+  .section-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #e2e8f0;
+    margin: 14px 0 8px 2px;
+  }
+  .home-blue-banner {
+    background: linear-gradient(135deg, #1d70e8 0%, #2563eb 55%, #3b82f6 100%);
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    border-radius: 18px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    margin-bottom: 12px;
+  }
+  .home-blue-amt {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 6px 0 14px 0;
+  }
+  .home-ghost-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .home-white-card {
+    background-color: #ffffff;
+    color: #1e293b;
+    border-radius: 18px;
+    padding: 16px 14px;
+    margin-bottom: 12px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  }
+  .channel-join-btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #0284c7, #2563eb);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  .ref-box-inner {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px 10px;
+    margin: 10px 0;
+  }
+  .ref-amt-big {
+    font-size: 28px;
+    font-weight: bold;
+    color: #0284c7;
+    margin-top: 4px;
+  }
+  .ref-link-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 8px 0 12px 0;
+  }
+  .ref-link-input {
+    flex: 1;
+    margin: 0 !important;
+    padding: 10px !important;
+    font-size: 12px !important;
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+  }
+  .copy-btn {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #0f172a;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .share-ref-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #2563eb, #3b82f6);
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .notice-card {
+    background: linear-gradient(160deg, #123d7a 0%, #0d2b59 100%);
+    border: 1px solid rgba(147, 197, 253, 0.3);
+    border-radius: 18px;
+    padding: 16px 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+  .notice-header {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+  .notice-brand-pill {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .notice-body-box {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 14px 12px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
   .ad-card {
     background: linear-gradient(135deg, #1665d8 0%, #2b6cb0 55%, #3b82f6 100%);
     border: 1px solid rgba(147, 197, 253, 0.35);
@@ -371,6 +508,54 @@
   </div>
 </div>
 
+<!-- হোম পেজ -->
+<div id="page-home" class="page" style="display:none;">
+  <div class="section-title">📺 বিজ্ঞাপন দেখুন</div>
+
+  <div class="home-blue-banner">
+    <div style="font-size:13px;color:#e0f2fe;">প্রতি বিজ্ঞাপনে নিশ্চিত আয়</div>
+    <div class="home-blue-amt">৳20.00</div>
+    <button class="home-ghost-btn" type="button" onclick="showPage('earn')">▶ বিজ্ঞাপন শুরু করুন →</button>
+  </div>
+
+  <div class="home-white-card">
+    <div style="font-size:13px;color:#334155;">নতুন আপডেট এবং পেমেন্ট প্রুফ পেতে আমাদের টেলিগ্রাম চ্যানেলে জয়েন করুন।</div>
+    <a class="channel-join-btn" href="https://t.me/EarnMoneyCommunity_bot" target="_blank">✈ 📢 পেমেন্ট চ্যানেলে যুক্ত হোন</a>
+  </div>
+
+  <div class="home-white-card" style="text-align:left;">
+    <div style="font-size:16px;font-weight:bold;color:#0f172a;margin-bottom:4px;">🎁 রেফারেল বোনাস</div>
+    <div style="font-size:13px;color:#475569;">আপনার বন্ধুদের ইনভাইট করুন এবং প্রতি রেফারে নিশ্চিত বোনাস পান!</div>
+
+    <div class="ref-box-inner" style="text-align:center;">
+      <div style="font-size:12px;color:#64748b;">প্রতি রেফারে আয়</div>
+      <div class="ref-amt-big">৳180.00</div>
+    </div>
+
+    <div style="font-size:12px;color:#475569;margin-top:10px;">আপনার রেফারেল লিংক:</div>
+    <div class="ref-link-row">
+      <input id="refLinkInput" class="ref-link-input" type="text" readonly value="">
+      <button class="copy-btn" type="button" onclick="copyRefLink()">📋</button>
+    </div>
+
+    <button class="share-ref-btn" type="button" onclick="shareRefLink()">🔗 রেফার লিংক শেয়ার করুন</button>
+  </div>
+
+  <div class="notice-card">
+    <div class="notice-header">📢 অফিশিয়াল নোটিশ</div>
+    <div class="notice-brand-pill">
+      <span style="display:inline-flex;width:22px;height:22px;border-radius:50%;background:#facc15;color:#0f172a;align-items:center;justify-content:center;font-size:12px;">৳</span>
+      <span>Earn Money Community</span>
+    </div>
+    <div class="notice-body-box">
+      ✨ আমাদের প্ল্যাটফর্মে ইনকাম করা সহজ ও বিশ্বাসযোগ্য।<br>
+      🚀 ঘরে বসেই অল্প সময় দিয়ে আয় করার দারুণ সুযোগ।<br>
+      👉 দ্রুত এবং অটো উত্তোলন প্রক্রিয়া।<br>
+      🌟 নতুনদের জন্য সহজ এবং সবার লাভজনক।
+    </div>
+  </div>
+</div>
+
 <!-- আয় করুন পেজ -->
 <div id="page-earn" class="page">
   <div class="ad-card">
@@ -395,41 +580,31 @@
   <p style="text-align:center;color:#94a3b8;margin-top:22px;font-size:14px;">এখন কোনো টাস্ক নেই</p>
 </div>
 
-<!-- হোম পেজ -->
-<div id="page-home" class="page" style="display:none;">
-  <div class="box-card">
-    <h3>Earn Money Community</h3>
-    <p>আপনার আইডি নম্বর: <b id="homeUserId">-</b></p>
-    <p>বর্তমান ব্যালেন্স: <b id="homeBal">৳0.00</b></p>
-    <p>মোট রেফার: <b id="homeRef">0</b></p>
-  </div>
-</div>
-
 <!-- সাপোর্ট পেজ -->
 <div id="page-support" class="page" style="display:none;">
-  <a class="support-white-card" href="https://t.me/PAYMENT_ADMIN_C_TASK" target="_blank">
+  <a class="support-white-card" href="https://t.me/EarnMoneyCommunity_bot" target="_blank">
     <div class="support-left">
       <div class="tg-circle">✈</div>
       <div>
         <div class="support-title">Admin কে Message করুন</div>
-        <div class="support-sub">@PAYMENT_ADMIN_C_TASK</div>
+        <div class="support-sub">@EarnMoneyCommunity_bot</div>
       </div>
     </div>
     <div class="support-arrow">→</div>
   </a>
 
-  <a class="support-white-card" href="https://t.me/ctask247" target="_blank">
+  <a class="support-white-card" href="https://t.me/EarnMoneyCommunity_bot" target="_blank">
     <div class="support-left">
       <div class="tg-circle">✈</div>
       <div>
         <div class="support-title">অফিসিয়াল চ্যানেল</div>
-        <div class="support-sub">@ctask247</div>
+        <div class="support-sub">@EarnMoneyCommunity_bot</div>
       </div>
     </div>
     <div class="support-arrow">→</div>
   </a>
 
-  <a class="tutorial-red-card" href="https://t.me/ctask247" target="_blank">
+  <a class="tutorial-red-card" href="https://t.me/EarnMoneyCommunity_bot" target="_blank">
     <div class="support-left">
       <div class="yt-box">▶</div>
       <div>
@@ -454,7 +629,7 @@
     <p style="margin-bottom:0;font-weight:bold;color:#0f172a;">⚡ এখনই জয়েন করুন এবং আপডেটেড থাকুন!</p>
   </div>
 
-  <a class="quick-admin-card" href="https://t.me/PAYMENT_ADMIN_C_TASK" target="_blank">
+  <a class="quick-admin-card" href="https://t.me/EarnMoneyCommunity_bot" target="_blank">
     ⚡ দ্রুত সাপোর্টের জন্য<br>
     Telegram এ Admin কে message করুন
   </a>
@@ -497,7 +672,7 @@
     <div style="background:#0284c7;display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:bold;">SPONSORED AD</div>
     <h3 id="adHeading">বিজ্ঞাপন চলছে...</h3>
     <p style="color:#cbd5e1;font-size:14px;">১৫ সেকেন্ড শেষ হলে উপরের লাল <b>✕</b> বাটনে চাপলে অ্যাকাউন্টে ৳20.00 জমা হবে।</p>
-    <a class="offer-btn" href="https://t.me/telegram" target="_blank">🔗 অফার দেখুন</a>
+    <a class="offer-btn" href="https://t.me/EarnMoneyCommunity_bot" target="_blank">🔗 অফার দেখুন</a>
   </div>
 </div>
 
@@ -596,17 +771,54 @@
     });
   }
 
+  function getReferralLink() {
+    return "https://t.me/EarnMoneyCommunity_bot?start=" + encodeURIComponent(userIdNumber);
+  }
+
+  function copyRefLink() {
+    var link = getReferralLink();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(function() {
+        showToast("✅ রেফারেল লিংক কপি হয়েছে!");
+      }).catch(function() {
+        showToast("রেফারেল লিংক: " + link);
+      });
+    } else {
+      var inputEl = document.getElementById("refLinkInput");
+      if (inputEl) {
+        inputEl.select();
+        document.execCommand("copy");
+      }
+      showToast("✅ রেফারেল লিংক কপি হয়েছে!");
+    }
+  }
+
+  function shareRefLink() {
+    var link = getReferralLink();
+    var shareText = "🎁 Earn Money Community-তে জয়েন করুন এবং আয় শুরু করুন:\n" + link;
+    if (tg && tg.openTelegramLink) {
+      tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent("Earn Money Community-তে জয়েন করুন!"));
+    } else if (navigator.share) {
+      navigator.share({ title: "Earn Money Community", text: shareText, url: link }).catch(function() {});
+    } else {
+      copyRefLink();
+    }
+  }
+
   function refreshUI() {
     var txt = formatMoney(bal);
     document.getElementById("topBal").innerText = txt;
-    document.getElementById("homeBal").innerText = txt;
     document.getElementById("profBal").innerText = txt;
     document.getElementById("topUserId").innerText = "ID: " + userIdNumber;
-    document.getElementById("homeUserId").innerText = userIdNumber;
     document.getElementById("profUserId").innerText = userIdNumber;
     document.getElementById("seenCount").innerText = count + " টি";
     document.getElementById("seenEarn").innerText = "৳ " + earned.toFixed(2);
     document.getElementById("limitTxt").innerText = "(" + (dailyLimit - count) + " টি বাকি | আজ " + count + "/" + dailyLimit + ")";
+
+    var refInput = document.getElementById("refLinkInput");
+    if (refInput) {
+      refInput.value = getReferralLink();
+    }
 
     var startBtn = document.getElementById("startAdBtn");
     if (count >= dailyLimit) {
