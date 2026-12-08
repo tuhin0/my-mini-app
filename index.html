@@ -520,7 +520,7 @@
 
   <div class="home-white-card">
     <div style="font-size:13px;color:#334155;">নতুন আপডেট এবং পেমেন্ট প্রুফ পেতে আমাদের টেলিগ্রাম চ্যানেলে জয়েন করুন।</div>
-    <a class="channel-join-btn" href="https://t.me/https://t.me/Earnmoney communityPayment" target="_blank">✈ 📢 পেমেন্ট চ্যানেলে যুক্ত হোন</a>
+    <a class="channel-join-btn" href="https://t.me/emc_206" onclick="openPaymentChannel(event)">✈ 📢 পেমেন্ট চ্যানেলে যুক্ত হোন</a>
   </div>
 
   <div class="home-white-card" style="text-align:left;">
@@ -686,6 +686,7 @@
 
 <script>
   var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  var paymentChannelUrl = "https://t.me/emc_206";
   var dailyLimit = 45;
   var rewardPerAd = 20;
   var sec = 15;
@@ -696,6 +697,13 @@
   var earned = 0;
   var activeAccountKey = "";
   var tgUser = null;
+
+  function openPaymentChannel(e) {
+    if (tg && tg.openTelegramLink) {
+      if (e) e.preventDefault();
+      tg.openTelegramLink(paymentChannelUrl);
+    }
+  }
 
   function readStorage(key) {
     try {
