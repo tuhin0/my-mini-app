@@ -273,139 +273,421 @@
     margin-top: 12px;
   }
 
-  /* উইথড্র ব্যালেন্স ও অ্যাক্টিভেশন কার্ড */
-  .withdraw-balance-banner {
-    background: linear-gradient(135deg, #1d70e8 0%, #2563eb 55%, #3b82f6 100%);
-    border: 1px solid rgba(147, 197, 253, 0.35);
-    border-radius: 18px;
-    padding: 18px 14px;
-    text-align: center;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-    margin-bottom: 12px;
-  }
-  .withdraw-bal-amt {
-    font-size: 34px;
-    font-weight: bold;
-    margin: 6px 0 14px 0;
-  }
-  .withdraw-meta-row {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .withdraw-min-pill {
-    background-color: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    color: #ffffff;
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: bold;
-  }
-  .activate-action-btn {
-    border: none;
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    transition: transform 0.15s ease, background-color 0.2s ease;
-  }
-  .activate-action-btn:active {
-    transform: scale(0.97);
-  }
-  .activate-action-btn.needs-active {
-    background-color: #ef4444;
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.45);
-  }
-  .activate-action-btn.is-active {
-    background-color: #16a34a;
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.4);
-  }
-
-  /* অ্যাক্টিভেশন প্রম্পট বক্স */
-  #activatePromptModal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 6, 23, 0.78);
-    z-index: 1000;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-  }
-  .activate-modal-card {
-    width: 100%;
-    max-width: 380px;
+  /* উইথড্র কার্ড */
+  .withdraw-main-card {
     background-color: #ffffff;
-    color: #0f172a;
+    color: #1e293b;
     border-radius: 18px;
-    padding: 20px 18px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
-    text-align: center;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    margin-bottom: 14px;
   }
-  .activate-modal-badge {
-    display: inline-block;
-    background-color: #fee2e2;
-    color: #dc2626;
+  .withdraw-card-top {
+    background: linear-gradient(90deg, #0ea5e9 0%, #2563eb 100%);
+    color: #ffffff;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .withdraw-top-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .withdraw-card-body {
+    padding: 16px;
+  }
+  .method-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0 14px 0;
+  }
+  .method-tile {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+    background-color: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .method-tile.selected {
+    border-color: #ef4444;
+    background-color: #fff5f5;
+  }
+  .method-logo-box {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 8px auto;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+    color: #ffffff;
+  }
+  .bkash-badge {
+    background-color: #e2136e;
+  }
+  .nagad-badge {
+    background-color: #f97316;
+  }
+  .method-status-txt {
     font-size: 12px;
     font-weight: bold;
-    padding: 5px 12px;
-    border-radius: 999px;
-    margin-bottom: 10px;
   }
-  .activate-modal-btn {
+  .method-tile.selected .method-status-txt {
+    color: #e11d48;
+  }
+  .method-tile:not(.selected) .method-status-txt {
+    color: #64748b;
+  }
+  .w-field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #1e293b;
+    margin-bottom: 6px;
+  }
+  .w-light-input {
     width: 100%;
     padding: 12px;
+    margin: 0 0 12px 0;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+  .w-min-note {
+    font-size: 12px;
+    color: #64748b;
+    margin: -6px 0 14px 2px;
+    font-weight: bold;
+  }
+  .activate-id-btn {
+    width: 100%;
+    padding: 14px 16px;
     border: none;
     border-radius: 12px;
-    background-color: #ef4444;
-    color: #ffffff;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
   }
-  .activate-cancel-btn {
+  .activate-id-btn.red-id-btn {
+    background-color: #ef4444;
+    color: #ffffff;
+  }
+  .activate-id-btn.green-id-btn {
+    background-color: #16a34a;
+    color: #ffffff;
+  }
+  .id-spinner-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-top-color: #ffffff;
+    display: inline-block;
+  }
+
+  /* অ্যাক্টিভেশন নোটিস বক্স */
+  .task-notice-card {
+    display: none;
+    margin-top: 14px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 14px;
+    border: 1px solid #fecdd3;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    text-align: left;
+  }
+  .task-notice-body {
+    background-color: #fff5f5;
+    border-radius: 12px;
+    padding: 14px 12px;
+    color: #1e293b;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .task-notice-heading {
+    font-weight: bold;
+    color: #0f172a;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .task-notice-p {
+    margin: 0 0 11px 0;
+  }
+  .task-notice-p:last-child {
+    margin-bottom: 0;
+  }
+  .fee-highlight-box {
+    margin-top: 12px;
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+  .fee-amt-big {
+    font-size: 26px;
+    font-weight: bold;
+    color: #059669;
+    line-height: 1.2;
+  }
+  .fee-amt-sub {
+    font-size: 12px;
+    color: #475569;
+    margin-top: 4px;
+    font-weight: bold;
+  }
+  .pay-now-red-btn {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #cbd5e1;
+    margin-top: 12px;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 12px;
+    background-color: #e11d48;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 6px 14px rgba(225, 29, 72, 0.3);
+  }
+  .cancel-light-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px 16px;
+    border: 1px solid #e2e8f0;
     border-radius: 12px;
     background-color: #f8fafc;
     color: #334155;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  /* পেমেন্ট গেটওয়ে স্ক্রিন (নতুন স্ক্রিনশট স্টাইল) */
+  .gateway-screen-card {
+    display: none;
+    margin-top: 14px;
+    background-color: #f8fafc;
+    color: #0f172a;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+    text-align: left;
+  }
+  .gateway-header-green {
+    background-color: #047857;
+    color: #ffffff;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .gateway-order-id {
+    font-size: 12px;
+    color: #d1fae5;
+    margin-bottom: 4px;
+  }
+  .gateway-amt-txt {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+  }
+  .gateway-body {
+    padding: 14px;
+  }
+  .gateway-channel-box {
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 12px;
+  }
+  .gateway-channel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .gateway-lang-pill {
+    font-size: 11px;
+    color: #475569;
+    background-color: #f1f5f9;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: bold;
+  }
+  .gateway-channel-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .gateway-ch-btn {
+    border: 1.5px solid #cbd5e1;
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    color: #0f172a;
+  }
+  .gateway-ch-btn.active-ch {
+    border-color: #16a34a;
+    background-color: #f0fdf4;
+  }
+  .gateway-radio-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #94a3b8;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .gateway-ch-btn.active-ch .gateway-radio-dot {
+    border-color: #16a34a;
+    background-color: #16a34a;
+  }
+  .gateway-steps-card {
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 14px 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .gateway-step-head {
+    font-size: 14px;
+    font-weight: bold;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
+  .gateway-step-num {
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #16a34a;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    align-items: center;
+    justify-content: center;
+    margin-right: 6px;
+  }
+  .gateway-wallet-box {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .gateway-wallet-num {
+    font-size: 18px;
+    font-weight: bold;
+    color: #0f172a;
+    letter-spacing: 0.4px;
+  }
+  .gateway-copy-btn {
+    background-color: #15803d;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
     font-size: 13px;
     font-weight: bold;
     cursor: pointer;
-    margin-top: 8px;
+    flex-shrink: 0;
   }
-
-  input, select {
+  .gateway-sendmoney-hint {
+    background-color: #fff7ed;
+    border: 1px solid #fed7aa;
+    color: #9a3412;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+  .gateway-trx-input {
     width: 100%;
-    padding: 10px;
-    margin: 6px 0 12px 0;
-    border-radius: 8px;
-    border: 1px solid #334155;
-    background-color: #091326;
-    color: #ffffff;
+    padding: 11px 12px;
+    margin: 8px 0 12px 0;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #0f172a;
+    font-size: 13px;
     box-sizing: border-box;
   }
-  .w-btn {
+  .gateway-submit-btn {
     width: 100%;
-    padding: 12px;
+    padding: 13px;
     border: none;
     border-radius: 10px;
-    background-color: #eab308;
-    color: #091326;
-    font-weight: bold;
+    background-color: #64748b;
+    color: #ffffff;
     font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  .gateway-submit-btn.ready {
+    background-color: #16a34a;
+  }
+
+  .withdraw-history-box {
+    background-color: rgba(15, 34, 68, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-top: 12px;
+  }
+  .withdraw-history-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #e2e8f0;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .history-item-row {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
 
   /* সাপোর্ট পেজ স্টাইল */
@@ -753,29 +1035,136 @@
 
 <!-- উইথড্র পেজ -->
 <div id="page-withdraw" class="page" style="display:none;">
-  <div class="withdraw-balance-banner">
-    <div style="font-size:13px;color:#e0f2fe;">আপনার ব্যালেন্স</div>
-    <div id="withdrawBalDisplay" class="withdraw-bal-amt">৳0.00</div>
-    <div class="withdraw-meta-row">
-      <span class="withdraw-min-pill">মিনিমাম: ৳500.00</span>
-      <button id="statusActivateBtn" class="activate-action-btn needs-active" type="button" onclick="openActivatePrompt()">
-        একটিভ করুন
+  <div class="withdraw-main-card">
+    <div class="withdraw-card-top">
+      <div class="withdraw-top-icon">💳</div>
+      <div>
+        <div style="font-size:16px;font-weight:bold;">টাকা উত্তোলন</div>
+        <div style="font-size:12px;color:#e0f2fe;">bKash / Nagad এ পেমেন্ট পান</div>
+      </div>
+    </div>
+
+    <div class="withdraw-card-body">
+      <div class="w-field-label">পেমেন্ট মেথড</div>
+      <div class="method-grid-2">
+        <div id="tile-bKash" class="method-tile selected" onclick="selectPaymentMethod('bKash')">
+          <div class="method-logo-box bkash-badge">b</div>
+          <div id="status-bKash" class="method-status-txt">✓ Selected</div>
+        </div>
+        <div id="tile-Nagad" class="method-tile" onclick="selectPaymentMethod('Nagad')">
+          <div class="method-logo-box nagad-badge">N</div>
+          <div id="status-Nagad" class="method-status-txt">Tap to select</div>
+        </div>
+      </div>
+
+      <label class="w-field-label" for="wAcc">📞 অ্যাকাউন্ট নম্বর</label>
+      <input type="text" id="wAcc" class="w-light-input" placeholder="01XXXXXXXXX">
+
+      <label class="w-field-label" for="wAmt">💵 টাকার পরিমাণ</label>
+      <input type="number" id="wAmt" class="w-light-input" placeholder="৳ 0.00">
+      <div class="w-min-note">মিনিমাম: ৳500.00</div>
+
+      <button id="activateIdBtn" class="activate-id-btn red-id-btn" type="button" onclick="handleActivateIdClick()">
+        <span id="activateBtnDot" class="id-spinner-dot"></span>
+        <span id="activateBtnText">আইডি একটিভ করুন</span>
       </button>
+
+      <!-- অ্যাক্টিভেশন নোটিস বক্স -->
+      <div id="taskNoticeCard" class="task-notice-card">
+        <div class="task-notice-body">
+          <div class="task-notice-heading">✨ Earn Money Community Notice ✨</div>
+
+          <p class="task-notice-p">💸 Withdraw করতে হলে অ্যাকাউন্ট হিউম্যান ভেরিফিকেশন করা বাধ্যতামূলক।</p>
+
+          <p class="task-notice-p">💳 আইডি ভেরিফিকেশন/এক্টিভ ফি : ২১০ টাকা<br>
+          ২১০ টাকার কম বা বেশি পাঠাবেন না এতে আপনার অ্যাকাউন্ট একটিভ হবে না এবং আপনার দেওয়া টাকাও ফেরত পাবেন না।</p>
+
+          <p class="task-notice-p">✨ এটা শুধুমাত্র অ্যাকাউন্ট হিউম্যান আইডেন্টিটি ভেরিফিকেশনের জন্য।<br>
+          আইডেন্টিটি ভেরিফাই হওয়ার পর ২১০৳ আপনার মেইন ব্যালেন্সে যুক্ত হয়ে যাবে এবং সাথে সাথে আপনি সেটি উত্তোলন করে নিতে পারবেন।</p>
+
+          <p class="task-notice-p">👇 নিচে দেওয়া " আইডি একটিভ করুন " বাটনে ক্লিক করে অ্যাকাউন্ট একটিভ/ভেরিফাই করে নিন।</p>
+        </div>
+
+        <div class="fee-highlight-box">
+          <div class="fee-amt-big">৳210.00</div>
+          <div class="fee-amt-sub">এক্টিভেশন ফি (ফেরত যোগ্য)</div>
+        </div>
+
+        <button class="pay-now-red-btn" type="button" onclick="openPaymentGateway()">
+          <span>💳</span>
+          <span>পেমেন্ট করুন</span>
+        </button>
+
+        <button class="cancel-light-btn" type="button" onclick="closeTaskNotice()">
+          বাতিল
+        </button>
+      </div>
+
+      <!-- পেমেন্ট গেটওয়ে বক্স (Send money 01671451891) -->
+      <div id="paymentGatewayCard" class="gateway-screen-card">
+        <div class="gateway-header-green">
+          <div id="gatewayOrderId" class="gateway-order-id">অর্ডার আইডি: 57138923695356</div>
+          <div class="gateway-amt-txt">৳ 210.00</div>
+        </div>
+
+        <div class="gateway-body">
+          <div class="gateway-channel-box">
+            <div class="gateway-channel-top">
+              <span style="font-size:13px;font-weight:bold;color:#0f172a;">পেমেন্ট চ্যানেল</span>
+              <span class="gateway-lang-pill">বাং | EN</span>
+            </div>
+            <div class="gateway-channel-row">
+              <button id="gwCh-bKash" class="gateway-ch-btn active-ch" type="button" onclick="selectGatewayChannel('bKash')">
+                <span class="gateway-radio-dot"></span>
+                <span style="color:#e2136e;font-weight:bold;">bKash</span>
+              </button>
+              <button id="gwCh-Nagad" class="gateway-ch-btn" type="button" onclick="selectGatewayChannel('Nagad')">
+                <span class="gateway-radio-dot"></span>
+                <span style="color:#ea580c;font-weight:bold;">Nagad</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="gateway-steps-card">
+            <div class="gateway-step-head">শুধু ২টি ধাপে, পেমেন্ট সম্পন্ন করুন।</div>
+            <div style="font-size:13px;color:#1e293b;margin-bottom:8px;">
+              <span class="gateway-step-num">1</span>
+              <span id="gwChannelRuleTxt">এই bKash নাম্বারে শুধুমাত্র Send money গ্রহণ করা হয়</span>
+            </div>
+
+            <div class="gateway-wallet-box">
+              <div>
+                <div style="font-size:11px;color:#64748b;font-weight:bold;">Wallet No*</div>
+                <div id="gatewayWalletNumber" class="gateway-wallet-num">01671451891</div>
+              </div>
+              <button class="gateway-copy-btn" type="button" onclick="copyGatewayWallet()">কপি</button>
+            </div>
+
+            <div class="gateway-sendmoney-hint">
+              👉 'Send money' দিয়ে পরিশোধ করুন
+            </div>
+
+            <div style="font-size:13px;font-weight:bold;color:#0f172a;">
+              <span class="gateway-step-num">2</span>
+              <span>TrxID নাম্বার লিখুন (প্রয়োজন)</span>
+            </div>
+
+            <input id="gwTrxInput" class="gateway-trx-input" type="text" placeholder="TrxID অবশ্যই প্রদান করতে হবে!" oninput="updateTrxSubmitState()">
+
+            <button id="gwSubmitBtn" class="gateway-submit-btn" type="button" onclick="submitGatewayPayment()">
+              জমা দিন
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="box-card">
-    <h3>উইথড্র রিকোয়েস্ট</h3>
-    <label>পেমেন্ট মেথড</label>
-    <select id="wMethod">
-      <option value="bKash">bKash</option>
-      <option value="Nagad">Nagad</option>
-    </select>
-    <label>অ্যাকাউন্ট নম্বর</label>
-    <input type="text" id="wAcc" placeholder="01XXXXXXXXX">
-    <label>টাকার পরিমাণ</label>
-    <input type="number" id="wAmt" placeholder="সর্বনিম্ন ৫০০">
-    <button class="w-btn" type="button" onclick="doWithdraw()">উইথড্র সাবমিট করুন</button>
+  <div class="withdraw-history-box">
+    <div class="withdraw-history-title">🕒 উইথড্র হিস্ট্রি</div>
+    <div id="withdrawHistoryList">
+      <div style="font-size:12px;color:#94a3b8;">এখনো কোনো উইথড্র হিস্ট্রি নেই।</div>
+    </div>
   </div>
 </div>
 
@@ -786,24 +1175,7 @@
     <p>নাম: <b id="profName">নতুন ইউজার</b></p>
     <p>আইডি নম্বর: <b id="profUserId">-</b></p>
     <p>ব্যালেন্স: <b id="profBal">৳0.00</b></p>
-    <p>অ্যাকাউন্ট স্ট্যাটাস: <b id="profStatusTxt" style="color:#f87171;">একটিভ করুন</b></p>
-  </div>
-</div>
-
-<!-- অ্যাক্টিভেশন প্রম্পট বক্স -->
-<div id="activatePromptModal">
-  <div class="activate-modal-card">
-    <div class="activate-modal-badge">অ্যাকাউন্ট অ্যাক্টিভেশন প্রয়োজন</div>
-    <h3 style="margin:0 0 8px 0;font-size:18px;color:#0f172a;">অ্যাকাউন্ট একটিভ করুন</h3>
-    <p style="margin:0 0 12px 0;font-size:13px;color:#475569;line-height:1.55;">
-      উইথড্র সুবিধা চালু করতে আপনার অ্যাকাউন্ট একটিভ করুন। নিচের বাটনে চাপ দিয়ে একটিভেশন নিশ্চিত করুন।
-    </p>
-    <button class="activate-modal-btn" type="button" onclick="confirmAccountActivation()">
-      একটিভ করুন
-    </button>
-    <button class="activate-cancel-btn" type="button" onclick="closeActivatePrompt()">
-      পরে করব
-    </button>
+    <p>আইডি স্ট্যাটাস: <b id="profStatusTxt" style="color:#f87171;">আইডি একটিভ করুন</b></p>
   </div>
 </div>
 
@@ -832,6 +1204,7 @@
 <script>
   var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
   var paymentChannelUrl = "https://t.me/emc_206";
+  var gatewayWalletNumber = "01671451891";
   var dailyLimit = 45;
   var rewardPerAd = 20;
   var sec = 15;
@@ -841,7 +1214,10 @@
   var bal = 0;
   var count = 0;
   var earned = 0;
-  var isAccountActivated = false;
+  var isIdActivated = false;
+  var selectedMethod = "bKash";
+  var gatewayChannel = "bKash";
+  var withdrawHistory = [];
   var activeAccountKey = "";
   var tgUser = null;
 
@@ -917,7 +1293,8 @@
       bal: bal,
       count: count,
       earned: earned,
-      activated: isAccountActivated
+      idActivated: isIdActivated,
+      history: withdrawHistory
     };
     writeStorage(key, JSON.stringify(payload));
     if (isNewUser) {
@@ -937,7 +1314,8 @@
         bal = typeof parsed.bal === "number" ? parsed.bal : 0;
         count = typeof parsed.count === "number" ? parsed.count : 0;
         earned = typeof parsed.earned === "number" ? parsed.earned : 0;
-        isAccountActivated = Boolean(parsed.activated);
+        isIdActivated = Boolean(parsed.idActivated);
+        withdrawHistory = Array.isArray(parsed.history) ? parsed.history : [];
         return;
       } catch (e) {}
     }
@@ -946,7 +1324,8 @@
     bal = 0;
     count = 0;
     earned = 0;
-    isAccountActivated = false;
+    isIdActivated = false;
+    withdrawHistory = [];
     saveUserAccount(true);
   }
 
@@ -991,60 +1370,177 @@
     }
   }
 
-  function updateActivationUI() {
-    var btn = document.getElementById("statusActivateBtn");
-    var profStatus = document.getElementById("profStatusTxt");
-    if (!btn) return;
+  function selectPaymentMethod(method) {
+    selectedMethod = method;
+    var bkashTile = document.getElementById("tile-bKash");
+    var nagadTile = document.getElementById("tile-Nagad");
+    var bkashStatus = document.getElementById("status-bKash");
+    var nagadStatus = document.getElementById("status-Nagad");
 
-    if (isAccountActivated) {
-      btn.className = "activate-action-btn is-active";
-      btn.innerText = "✓ একটিভ";
+    if (method === "bKash") {
+      bkashTile.className = "method-tile selected";
+      nagadTile.className = "method-tile";
+      bkashStatus.innerText = "✓ Selected";
+      nagadStatus.innerText = "Tap to select";
+    } else {
+      nagadTile.className = "method-tile selected";
+      bkashTile.className = "method-tile";
+      nagadStatus.innerText = "✓ Selected";
+      bkashStatus.innerText = "Tap to select";
+    }
+    selectGatewayChannel(method);
+  }
+
+  function selectGatewayChannel(ch) {
+    gatewayChannel = ch;
+    var bBtn = document.getElementById("gwCh-bKash");
+    var nBtn = document.getElementById("gwCh-Nagad");
+    var ruleTxt = document.getElementById("gwChannelRuleTxt");
+
+    if (ch === "bKash") {
+      if (bBtn) bBtn.className = "gateway-ch-btn active-ch";
+      if (nBtn) nBtn.className = "gateway-ch-btn";
+      if (ruleTxt) ruleTxt.innerText = "এই bKash নাম্বারে শুধুমাত্র Send money গ্রহণ করা হয়";
+    } else {
+      if (nBtn) nBtn.className = "gateway-ch-btn active-ch";
+      if (bBtn) bBtn.className = "gateway-ch-btn";
+      if (ruleTxt) ruleTxt.innerText = "এই Nagad নাম্বারে শুধুমাত্র Send money গ্রহণ করা হয়";
+    }
+  }
+
+  function copyGatewayWallet() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(gatewayWalletNumber).then(function() {
+        showToast("✅ ওয়ালেট নম্বর " + gatewayWalletNumber + " কপি হয়েছে!");
+      }).catch(function() {
+        showToast("ওয়ালেট নম্বর: " + gatewayWalletNumber);
+      });
+    } else {
+      showToast("ওয়ালেট নম্বর: " + gatewayWalletNumber);
+    }
+  }
+
+  function updateTrxSubmitState() {
+    var trxInput = document.getElementById("gwTrxInput");
+    var subBtn = document.getElementById("gwSubmitBtn");
+    if (!trxInput || !subBtn) return;
+    if (trxInput.value.trim().length >= 4) {
+      subBtn.className = "gateway-submit-btn ready";
+    } else {
+      subBtn.className = "gateway-submit-btn";
+    }
+  }
+
+  function submitGatewayPayment() {
+    var trxInput = document.getElementById("gwTrxInput");
+    var trxVal = trxInput ? trxInput.value.trim() : "";
+    if (!trxVal || trxVal.length < 4) {
+      showToast("⚠️ অনুগ্রহ করে সঠিক TrxID নাম্বার লিখুন!");
+      return;
+    }
+
+    isIdActivated = true;
+    saveUserAccount(false);
+    updateIdActivationUI();
+
+    var gwCard = document.getElementById("paymentGatewayCard");
+    if (gwCard) gwCard.style.display = "none";
+    if (trxInput) trxInput.value = "";
+    updateTrxSubmitState();
+    showToast("✅ TrxID (" + trxVal + ") জমা হয়েছে এবং আপনার আইডি একটিভ করা হয়েছে!");
+  }
+
+  function renderWithdrawHistory() {
+    var container = document.getElementById("withdrawHistoryList");
+    if (!container) return;
+
+    if (!withdrawHistory.length) {
+      container.innerHTML = "<div style=\"font-size:12px;color:#94a3b8;\">এখনো কোনো উইথড্র হিস্ট্রি নেই।</div>";
+      return;
+    }
+
+    var html = "";
+    for (var i = 0; i < withdrawHistory.length; i++) {
+      var item = withdrawHistory[i];
+      html +=
+        "<div class=\"history-item-row\">" +
+        "<div><b>" + item.method + "</b> (" + item.acc + ")</div>" +
+        "<div style=\"color:#4ade80;font-weight:bold;\">৳" + Number(item.amt).toFixed(2) + "</div>" +
+        "</div>";
+    }
+    container.innerHTML = html;
+  }
+
+  function updateIdActivationUI() {
+    var btn = document.getElementById("activateIdBtn");
+    var btnText = document.getElementById("activateBtnText");
+    var btnDot = document.getElementById("activateBtnDot");
+    var noticeCard = document.getElementById("taskNoticeCard");
+    var gwCard = document.getElementById("paymentGatewayCard");
+    var profStatus = document.getElementById("profStatusTxt");
+    if (!btn || !btnText) return;
+
+    if (isIdActivated) {
+      btn.className = "activate-id-btn green-id-btn";
+      if (btnDot) btnDot.style.display = "none";
+      btnText.innerText = "✓ আইডি একটিভ • উইথড্র সাবমিট করুন";
+      if (noticeCard) noticeCard.style.display = "none";
+      if (gwCard) gwCard.style.display = "none";
       if (profStatus) {
-        profStatus.innerText = "✓ একটিভ";
+        profStatus.innerText = "✓ আইডি একটিভ";
         profStatus.style.color = "#4ade80";
       }
     } else {
-      btn.className = "activate-action-btn needs-active";
-      btn.innerText = "একটিভ করুন";
+      btn.className = "activate-id-btn red-id-btn";
+      if (btnDot) btnDot.style.display = "inline-block";
+      btnText.innerText = "আইডি একটিভ করুন";
       if (profStatus) {
-        profStatus.innerText = "একটিভ করুন";
+        profStatus.innerText = "আইডি একটিভ করুন";
         profStatus.style.color = "#f87171";
       }
     }
   }
 
-  function openActivatePrompt() {
-    if (isAccountActivated) {
-      showToast("✅ আপনার অ্যাকাউন্ট ইতিমধ্যে একটিভ আছে।");
+  function handleActivateIdClick() {
+    if (!isIdActivated) {
+      var noticeCard = document.getElementById("taskNoticeCard");
+      var gwCard = document.getElementById("paymentGatewayCard");
+      if (gwCard) gwCard.style.display = "none";
+      if (noticeCard) {
+        noticeCard.style.display = (noticeCard.style.display === "block") ? "none" : "block";
+      }
       return;
     }
-    var modal = document.getElementById("activatePromptModal");
-    if (modal) {
-      modal.style.display = "flex";
+    doWithdraw();
+  }
+
+  function closeTaskNotice() {
+    var noticeCard = document.getElementById("taskNoticeCard");
+    if (noticeCard) {
+      noticeCard.style.display = "none";
     }
   }
 
-  function closeActivatePrompt() {
-    var modal = document.getElementById("activatePromptModal");
-    if (modal) {
-      modal.style.display = "none";
+  function openPaymentGateway() {
+    var noticeCard = document.getElementById("taskNoticeCard");
+    var gwCard = document.getElementById("paymentGatewayCard");
+    var orderEl = document.getElementById("gatewayOrderId");
+    if (orderEl) {
+      var randOrder = Math.floor(100000000000 + Math.random() * 899999999999);
+      orderEl.innerText = "অর্ডার আইডি: " + randOrder;
     }
-  }
-
-  function confirmAccountActivation() {
-    isAccountActivated = true;
-    saveUserAccount(false);
-    updateActivationUI();
-    closeActivatePrompt();
-    showToast("✅ আপনার অ্যাকাউন্ট একটিভ হয়েছে!");
+    if (noticeCard) noticeCard.style.display = "none";
+    if (gwCard) {
+      gwCard.style.display = "block";
+      gwCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    selectGatewayChannel(selectedMethod);
   }
 
   function refreshUI() {
     var txt = formatMoney(bal);
     document.getElementById("topBal").innerText = txt;
     document.getElementById("profBal").innerText = txt;
-    var wBal = document.getElementById("withdrawBalDisplay");
-    if (wBal) wBal.innerText = txt;
     document.getElementById("topUserId").innerText = "ID: " + userIdNumber;
     document.getElementById("profUserId").innerText = userIdNumber;
     document.getElementById("seenCount").innerText = count + " টি";
@@ -1064,7 +1560,8 @@
       startBtn.disabled = false;
     }
 
-    updateActivationUI();
+    updateIdActivationUI();
+    renderWithdrawHistory();
   }
 
   function showPage(name) {
@@ -1156,13 +1653,13 @@
   }
 
   function doWithdraw() {
-    if (!isAccountActivated) {
-      showToast("⚠️ উইথড্র করার আগে 'একটিভ করুন' বাটনে চাপ দিন।");
-      openActivatePrompt();
+    if (!isIdActivated) {
+      showToast("⚠️ উইথড্র করার আগে 'আইডি একটিভ করুন' বাটনে চাপ দিন।");
+      var noticeCard = document.getElementById("taskNoticeCard");
+      if (noticeCard) noticeCard.style.display = "block";
       return;
     }
 
-    var method = document.getElementById("wMethod").value;
     var acc = document.getElementById("wAcc").value.trim();
     var amt = parseFloat(document.getElementById("wAmt").value);
 
@@ -1180,11 +1677,16 @@
     }
 
     bal = bal - amt;
+    withdrawHistory.unshift({
+      method: selectedMethod,
+      acc: acc,
+      amt: amt
+    });
     saveUserAccount(false);
     refreshUI();
     document.getElementById("wAcc").value = "";
     document.getElementById("wAmt").value = "";
-    showToast("✅ " + method + " (" + acc + ") এ ৳" + amt.toFixed(2) + " উইথড্র রিকোয়েস্ট সফল হয়েছে!");
+    showToast("✅ " + selectedMethod + " (" + acc + ") এ ৳" + amt.toFixed(2) + " উইথড্র রিকোয়েস্ট সফল হয়েছে!");
   }
 
   if (tg) {
