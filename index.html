@@ -7,7 +7,7 @@
 <style>
   body {
     margin: 0;
-    padding: 15px 15px 80px 15px;
+    padding: 15px 15px 82px 15px;
     font-family: Arial, sans-serif;
     background-color: #0b1933;
     color: #ffffff;
@@ -21,11 +21,13 @@
     margin-bottom: 12px;
     text-align: center;
     font-weight: bold;
+    border: 1px solid #86efac;
   }
   .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     margin-bottom: 15px;
   }
   .live-box {
@@ -35,6 +37,7 @@
     border-radius: 12px;
     font-size: 11px;
     text-align: right;
+    line-height: 1.35;
   }
   .ad-card {
     background-color: #1558c0;
@@ -96,6 +99,119 @@
     font-size: 15px;
     cursor: pointer;
   }
+
+  /* নতুন সাপোর্ট পেজ স্টাইল */
+  .support-white-card {
+    background-color: #ffffff;
+    color: #1e293b;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+  .support-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+  }
+  .tg-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #24a1de;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+  .support-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #0f172a;
+  }
+  .support-sub {
+    font-size: 13px;
+    color: #334155;
+    margin-top: 2px;
+  }
+  .support-arrow {
+    font-size: 20px;
+    color: #2563eb;
+    font-weight: bold;
+  }
+  .tutorial-red-card {
+    background-color: #dc2626;
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 15px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+  }
+  .yt-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .service-note-card {
+    background-color: #ffffff;
+    color: #1e293b;
+    border-radius: 16px;
+    padding: 18px 16px;
+    margin-bottom: 12px;
+    text-align: left;
+    line-height: 1.55;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+  .service-note-card h3 {
+    margin: 0 0 12px 0;
+    font-size: 17px;
+    color: #0f172a;
+  }
+  .service-note-card p {
+    margin: 0 0 12px 0;
+  }
+  .checklist-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 8px 0 14px 0;
+    font-weight: bold;
+    font-size: 13px;
+    color: #0f172a;
+  }
+  .quick-admin-card {
+    display: block;
+    background-color: #ffffff;
+    color: #2563eb;
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 1.45;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
   #adOverlay {
     display: none;
     position: fixed;
@@ -161,6 +277,7 @@
     display: flex;
     justify-content: space-around;
     padding: 8px 0;
+    z-index: 900;
   }
   .b-btn {
     background: none;
@@ -197,164 +314,4 @@
         <div id="seenCount" style="font-size:18px;font-weight:bold;margin-top:4px;">0 টি</div>
       </div>
       <div class="half-box">
-        <div style="font-size:12px;">আজকের বিজ্ঞাপন আয়</div>
-        <div id="seenEarn" style="font-size:18px;font-weight:bold;margin-top:4px;">৳ 0.00</div>
-      </div>
-    </div>
-
-    <button class="start-btn" type="button" onclick="openAd()">
-      ▶ বিজ্ঞাপন শুরু করুন (<span id="limitTxt">45 টি বাকি | আজ 0/45</span>)
-    </button>
-  </div>
-  <p style="text-align:center;color:#94a3b8;margin-top:20px;">এখন কোনো টাস্ক নেই</p>
-</div>
-
-<div id="page-home" class="page" style="display:none;">
-  <div class="box-card">
-    <h3>Earn Money Community</h3>
-    <p>বর্তমান ব্যালেন্স: <b id="homeBal">৳2,500.00</b></p>
-    <p>মোট রেফার: <b id="homeRef">0</b></p>
-  </div>
-</div>
-
-<div id="page-support" class="page" style="display:none;">
-  <div class="box-card">
-    <h3>সাপোর্ট ও রেফার লিংক</h3>
-    <p style="word-break:break-all;color:#7dd3fc;">https://t.me/EarnMoneyCommunity_bot?start=123456</p>
-  </div>
-</div>
-
-<div id="page-withdraw" class="page" style="display:none;">
-  <div class="box-card">
-    <h3>উইথড্র রিকোয়েস্ট</h3>
-    <label>পেমেন্ট মেথড</label>
-    <select id="wMethod">
-      <option value="bKash">bKash</option>
-      <option value="Nagad">Nagad</option>
-    </select>
-    <label>অ্যাকাউন্ট নম্বর</label>
-    <input type="text" id="wAcc" placeholder="01XXXXXXXXX">
-    <label>টাকার পরিমাণ</label>
-    <input type="number" id="wAmt" placeholder="সর্বনিম্ন ৫০০">
-    <button class="w-btn" type="button" onclick="doWithdraw()">উইথড্র সাবমিট করুন</button>
-  </div>
-</div>
-
-<div id="page-profile" class="page" style="display:none;">
-  <div class="box-card">
-    <h3>প্রোফাইল</h3>
-    <p>নাম: <b>Tuhin</b></p>
-    <p>ব্যালেন্স: <b id="profBal">৳2,500.00</b></p>
-  </div>
-</div>
-
-<div id="adOverlay">
-  <div class="ad-top">
-    <div id="timerTxt">⏳ ১৫ সেকেন্ড বাকি</div>
-    <button id="closeBtn" type="button" onclick="doneAd()">✕</button>
-  </div>
-  <div class="ad-content-box">
-    <div style="background:#0284c7;display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:bold;">SPONSORED AD</div>
-    <h3 id="adHeading">বিজ্ঞাপন চলছে...</h3>
-    <p style="color:#cbd5e1;font-size:14px;">১৫ সেকেন্ড শেষ হলে উপরের লাল <b>✕</b> বাটনে চাপলে অ্যাকাউন্টে ৳20.00 জমা হবে।</p>
-    <a class="offer-btn" href="https://t.me/telegram" target="_blank">🔗 অফার দেখুন</a>
-  </div>
-</div>
-
-<div class="bottom-bar">
-  <button class="b-btn" type="button" onclick="showPage('home')">🏠<br>হোম</button>
-  <button class="b-btn" type="button" onclick="showPage('earn')">☰<br>আয় করুন</button>
-  <button class="b-btn" type="button" onclick="showPage('support')">?<br>সাপোর্ট</button>
-  <button class="b-btn" type="button" onclick="showPage('withdraw')">💳<br>উইথড্র</button>
-  <button class="b-btn" type="button" onclick="showPage('profile')">👤<br>প্রোফাইল</button>
-</div>
-
-<script>
-  var bal = 2500;
-  var count = 0;
-  var earned = 0;
-  var sec = 15;
-  var tmr = null;
-
-  function showToast(msg) {
-    var el = document.getElementById("greenToast");
-    el.innerText = msg;
-    el.style.display = "block";
-    setTimeout(function() {
-      el.style.display = "none";
-    }, 3500);
-  }
-
-  function refreshUI() {
-    var txt = "৳" + bal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    document.getElementById("topBal").innerText = txt;
-    document.getElementById("homeBal").innerText = txt;
-    document.getElementById("profBal").innerText = txt;
-    document.getElementById("seenCount").innerText = count + " টি";
-    document.getElementById("seenEarn").innerText = "৳ " + earned.toFixed(2);
-    document.getElementById("limitTxt").innerText = (45 - count) + " টি বাকি | আজ " + count + "/45";
-  }
-
-  function showPage(name) {
-    var pages = document.getElementsByClassName("page");
-    for (var i = 0; i < pages.length; i++) {
-      pages[i].style.display = "none";
-    }
-    document.getElementById("page-" + name).style.display = "block";
-    window.scrollTo(0, 0);
-  }
-
-  function openAd() {
-    clearInterval(tmr);
-    sec = 15;
-    document.getElementById("closeBtn").style.display = "none";
-    document.getElementById("timerTxt").innerText = "⏳ " + sec + " সেকেন্ড বাকি";
-    document.getElementById("adOverlay").style.display = "block";
-
-    tmr = setInterval(function() {
-      sec = sec - 1;
-      if (sec > 0) {
-        document.getElementById("timerTxt").innerText = "⏳ " + sec + " সেকেন্ড বাকি";
-      } else {
-        clearInterval(tmr);
-        document.getElementById("timerTxt").innerText = "✅ সম্পন্ন! ✕ চাপুন";
-        document.getElementById("closeBtn").style.display = "inline-block";
-      }
-    }, 1000);
-  }
-
-  function doneAd() {
-    clearInterval(tmr);
-    bal = bal + 20;
-    count = count + 1;
-    earned = earned + 20;
-    document.getElementById("adOverlay").style.display = "none";
-    document.getElementById("closeBtn").style.display = "none";
-    refreshUI();
-    showPage("earn");
-    showToast("অভিনন্দন! আপনার অ্যাকাউন্টে ৳20.00 জমা হয়েছে।");
-  }
-
-  function doWithdraw() {
-    var acc = document.getElementById("wAcc").value.trim();
-    var amt = parseFloat(document.getElementById("wAmt").value);
-    if (!acc || isNaN(amt) || amt < 500) {
-      showToast("সঠিক নম্বর এবং সর্বনিম্ন ৫০০ BDT লিখুন।");
-      return;
-    }
-    if (amt > bal) {
-      showToast("পর্যাপ্ত ব্যালেন্স নেই!");
-      return;
-    }
-    bal = bal - amt;
-    document.getElementById("wAcc").value = "";
-    document.getElementById("wAmt").value = "";
-    refreshUI();
-    showToast("উইথড্র রিকোয়েস্ট সফলভাবে জমা হয়েছে!");
-  }
-
-  refreshUI();
-</script>
-
-</body>
-</html>
+        <div style="
