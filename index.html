@@ -132,6 +132,7 @@
     background: #131c31;
     border: 1px dashed #38bdf8;
     border-radius: 16px;
+    cursor: pointer;
   }
   .ad-tag {
     display: inline-block;
@@ -153,13 +154,15 @@
   .ad-link-btn {
     display: inline-block;
     margin-top: 12px;
-    padding: 10px 16px;
+    padding: 11px 18px;
     background: #2563eb;
     color: #fff;
+    border: none;
     text-decoration: none;
     border-radius: 8px;
     font-size: 14px;
     font-weight: bold;
+    cursor: pointer;
   }
 </style>
 </head>
@@ -202,4 +205,148 @@
   </div>
 </div>
 
-<div id="
+<div id="adOverlay">
+  <div class="top-bar">
+    <div id="timerBox">⏳ ১৫ সেকেন্ড বাকি</div>
+    <button id="closeBtn" type="button" onclick="finishAd()">✕</button>
+  </div>
+
+  <div class="ad-box" id="adContainer" onclick="openCurrentAdLink()">
+    <div class="ad-tag">SPONSORED AD</div>
+    <h3 id="adTitle">বিজ্ঞাপন লোড হচ্ছে...</h3>
+    <p id="adDesc" style="color:#94a3b8;font-size:14px;"></p>
+
+    <div class="ad-banner">
+      <div id="adHighlight" style="font-size:16px;font-weight:bold;color:#38bdf8;"></div>
+      <button id="adLinkBtn" class="ad-link-btn" type="button" onclick="event.stopPropagation(); openCurrentAdLink();">
+        🔗 অফার দেখুন
+      </button>
+    </div>
+
+    <p style="color:#64748b;font-size:12px;margin-top:16px;">
+      ১৫ সেকেন্ড শেষ হলে উপরের লাল <b>✕</b> বাটনে চাপলে অ্যাকাউন্টে ১০.০০ BDT যোগ হবে এবং হোম পেজে ফিরবেন।
+    </p>
+  </div>
+</div>
+
+<script>
+  try {
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.expand();
+      var tgUser = window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+      if (tgUser && tgUser.first_name) {
+        document.getElementById("userText").innerText = "স্বাগতম, " + tgUser.first_name;
+      }
+    }
+  } catch (e) {}
+
+  // প্রতিটি বিজ্ঞাপনের url আপনার পছন্দের লিংক দিয়ে বদলে নিতে পারেন
+  var adsList = [
+    {
+      title: "🔥 Mega Community Partner Offer",
+      desc: "আমাদের পার্টনার ক্যাম্পেইন ও বিশেষ আপডেট দেখুন।",
+      highlight: "⚡ Earn Money Community Official Sponsor",
+      url: "https://t.me/telegram"
+    },
+    {
+      title: "💎 Daily Task & Bonus Campaign",
+      desc: "নিয়মিত টাস্ক ও কমিউনিটি ইভেন্টে যুক্ত থাকুন।",
+      highlight: "🎁 Special Bonus & Community Updates",
+      url: "https://t.me/durov"
+    },
+    {
+      title: "🚀 Official Channel Spotlight",
+      desc: "নতুন পেমেন্ট প্রুফ ও নোটিফিকেশন সবার আগে দেখুন।",
+      highlight: "📢 Join Official Channel for Updates",
+      url: "https://t.me/telegram"
+    }
+  ];
+
+  var balance = 0;
+  var secLeft = 15;
+  var timerId = null;
+  var adIndex = 0;
+  var activeAdUrl = adsList[0].url;
+  var toastTimer = null;
+
+  function showGreenNotice(message) {
+    var toast = document.getElementById("greenToast");
+    toast.innerText = message;
+    toast.style.display = "block";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() {
+      toast.style.display = "none";
+    }, 3500);
+  }
+
+  function loadNextAd() {
+    var currentAd = adsList[adIndex % adsList.length];
+    activeAdUrl = currentAd.url;
+    document.getElementById("adTitle").innerText = currentAd.title;
+    document.getElementById("adDesc").innerText = currentAd.desc;
+    document.getElementById("adHighlight").innerText = currentAd.highlight;
+    adIndex = adIndex + 1;
+  }
+
+  function openCurrentAdLink() {
+    if (!activeAdUrl) return;
+    try {
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
+        window.Telegram.WebApp.openLink(activeAdUrl);
+        return;
+      }
+    } catch (e) {}
+    window.open(activeAdUrl, "_blank", "noopener,noreferrer");
+  }
+
+  function startAd() {
+    clearInterval(timerId);
+    loadNextAd();
+    secLeft = 15;
+    document.getElementById("closeBtn").style.display = "none";
+    document.getElementById("timerBox").innerText = "⏳ " + secLeft + " সেকেন্ড বাকি";
+    document.getElementById("adOverlay").style.display = "block";
+
+    timerId = setInterval(function() {
+      secLeft = secLeft - 1;
+      if (secLeft > 0) {
+        document.getElementById("timerBox").innerText = "⏳ " + secLeft + " সেকেন্ড বাকি";
+      } else {
+        clearInterval(timerId);
+        document.getElementById("timerBox").innerText = "✅ সম্পন্ন! ✕ চাপুন";
+        document.getElementById("closeBtn").style.display = "inline-block";
+      }
+    }, 1000);
+  }
+
+  function finishAd() {
+    clearInterval(timerId);
+    balance = balance + 10;
+    document.getElementById("balanceText").innerText = balance.toFixed(2) + " BDT";
+    document.getElementById("adOverlay").style.display = "none";
+    document.getElementById("closeBtn").style.display = "none";
+    window.scrollTo(0, 0);
+    showGreenNotice("অভিনন্দন! আপনার অ্যাকাউন্টে ১০.০০ BDT জমা হয়েছে।");
+  }
+
+  function submitWithdraw() {
+    var acc = document.getElementById("account").value.trim();
+    var amt = parseFloat(document.getElementById("amount").value);
+    if (!acc || isNaN(amt) || amt < 500) {
+      showGreenNotice("সঠিক নম্বর এবং সর্বনিম্ন ৫০০ BDT লিখুন।");
+      return;
+    }
+    if (amt > balance) {
+      showGreenNotice("পর্যাপ্ত ব্যালেন্স নেই!");
+      return;
+    }
+    balance = balance - amt;
+    document.getElementById("balanceText").innerText = balance.toFixed(2) + " BDT";
+    document.getElementById("account").value = "";
+    document.getElementById("amount").value = "";
+    showGreenNotice("উইথড্র রিকোয়েস্ট সফলভাবে জমা হয়েছে!");
+  }
+</script>
+
+</body>
+</html>
