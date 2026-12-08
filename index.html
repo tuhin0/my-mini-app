@@ -7,7 +7,7 @@
 <style>
   body {
     margin: 0;
-    padding: 15px 15px 82px 15px;
+    padding: 15px 15px 84px 15px;
     font-family: Arial, sans-serif;
     background-color: #0b1933;
     color: #ffffff;
@@ -58,8 +58,9 @@
   .half-box {
     flex: 1;
     background-color: rgba(255, 255, 255, 0.15);
-    padding: 10px;
+    padding: 12px 8px;
     border-radius: 12px;
+    min-height: 62px;
   }
   .start-btn {
     width: 100%;
@@ -100,7 +101,7 @@
     cursor: pointer;
   }
 
-  /* নতুন সাপোর্ট পেজ স্টাইল */
+  /* সাপোর্ট পেজ স্টাইল */
   .support-white-card {
     background-color: #ffffff;
     color: #1e293b;
@@ -314,4 +315,119 @@
         <div id="seenCount" style="font-size:18px;font-weight:bold;margin-top:4px;">0 টি</div>
       </div>
       <div class="half-box">
-        <div style="
+        <div style="font-size:12px;">আজকের বিজ্ঞাপন আয়</div>
+        <div id="seenEarn" style="font-size:18px;font-weight:bold;margin-top:4px;">৳ 0.00</div>
+      </div>
+    </div>
+
+    <button class="start-btn" type="button" onclick="openAd()">
+      ▶ বিজ্ঞাপন শুরু করুন (<span id="limitTxt">45 টি বাকি | আজ 0/45</span>)
+    </button>
+  </div>
+  <p style="text-align:center;color:#94a3b8;margin-top:20px;">এখন কোনো টাস্ক নেই</p>
+</div>
+
+<div id="page-home" class="page" style="display:none;">
+  <div class="box-card">
+    <h3>Earn Money Community</h3>
+    <p>বর্তমান ব্যালেন্স: <b id="homeBal">৳2,500.00</b></p>
+    <p>মোট রেফার: <b id="homeRef">0</b></p>
+  </div>
+</div>
+
+<div id="page-support" class="page" style="display:none;">
+  <a class="support-white-card" href="https://t.me/PAYMENT_ADMIN_C_TASK" target="_blank">
+    <div class="support-left">
+      <div class="tg-circle">✈</div>
+      <div>
+        <div class="support-title">Admin কে Message করুন</div>
+        <div class="support-sub">@PAYMENT_ADMIN_C_TASK</div>
+      </div>
+    </div>
+    <div class="support-arrow">→</div>
+  </a>
+
+  <a class="support-white-card" href="https://t.me/ctask247" target="_blank">
+    <div class="support-left">
+      <div class="tg-circle">✈</div>
+      <div>
+        <div class="support-title">অফিসিয়াল চ্যানেল</div>
+        <div class="support-sub">@ctask247</div>
+      </div>
+    </div>
+    <div class="support-arrow">→</div>
+  </a>
+
+  <a class="tutorial-red-card" href="https://t.me/ctask247" target="_blank">
+    <div class="support-left">
+      <div class="yt-box">▶</div>
+      <div>
+        <div class="support-title" style="color:#ffffff;">কিভাবে কাজ করবেন?</div>
+        <div class="support-sub" style="color:#fee2e2;">ভিডিও দেখুন এবং সহজেই শিখুন</div>
+      </div>
+    </div>
+    <div class="support-arrow" style="color:#ffffff;">→</div>
+  </a>
+
+  <div class="service-note-card">
+    <h3>🌟 কাস্টমার সার্ভিস নোট</h3>
+    <p>✦ আপনার যেকোনো সমস্যা, প্রশ্ন বা সাহায্যের জন্য আমাদের এডমিন সবসময় প্রস্তুত।<br>👉 প্রয়োজনে নির্দ্বিধায় এডমিনকে মেসেজ করুন।</p>
+    <p>✦ সকল আপডেট, ঘোষণা ও পেমেন্ট প্রুফ পেতে আমাদের টেলিগ্রাম চ্যানেলে যুক্ত থাকুন। 📢</p>
+    <p style="margin-bottom:6px;">📌 চ্যানেলে আপনি পাবেন:</p>
+    <div class="checklist-row">
+      <span>☑ নতুন আপডেট</span>
+      <span>☑ পেমেন্ট প্রুফ 💸</span>
+      <span>☑ অফার ও বোনাস 🎁</span>
+      <span>☑ গুরুত্বপূর্ণ নোটিশ</span>
+    </div>
+    <p style="margin-bottom:0;font-weight:bold;color:#0f172a;">⚡ এখনই জয়েন করুন এবং আপডেটেড থাকুন!</p>
+  </div>
+
+  <a class="quick-admin-card" href="https://t.me/PAYMENT_ADMIN_C_TASK" target="_blank">
+    ⚡ দ্রুত সাপোর্টের জন্য<br>
+    Telegram এ Admin কে message করুন
+  </a>
+</div>
+
+<div id="page-withdraw" class="page" style="display:none;">
+  <div class="box-card">
+    <h3>উইথড্র রিকোয়েস্ট</h3>
+    <label>পেমেন্ট মেথড</label>
+    <select id="wMethod">
+      <option value="bKash">bKash</option>
+      <option value="Nagad">Nagad</option>
+    </select>
+    <label>অ্যাকাউন্ট নম্বর</label>
+    <input type="text" id="wAcc" placeholder="01XXXXXXXXX">
+    <label>টাকার পরিমাণ</label>
+    <input type="number" id="wAmt" placeholder="সর্বনিম্ন ৫০০">
+    <button class="w-btn" type="button" onclick="doWithdraw()">উইথড্র সাবমিট করুন</button>
+  </div>
+</div>
+
+<div id="page-profile" class="page" style="display:none;">
+  <div class="box-card">
+    <h3>প্রোফাইল</h3>
+    <p>নাম: <b>Tuhin</b></p>
+    <p>ব্যালেন্স: <b id="profBal">৳2,500.00</b></p>
+  </div>
+</div>
+
+<div id="adOverlay">
+  <div class="ad-top">
+    <div id="timerTxt">⏳ ১৫ সেকেন্ড বাকি</div>
+    <button id="closeBtn" type="button" onclick="doneAd()">✕</button>
+  </div>
+  <div class="ad-content-box">
+    <div style="background:#0284c7;display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:bold;">SPONSORED AD</div>
+    <h3 id="adHeading">বিজ্ঞাপন চলছে...</h3>
+    <p style="color:#cbd5e1;font-size:14px;">১৫ সেকেন্ড শেষ হলে উপরের লাল <b>✕</b> বাটনে চাপলে অ্যাকাউন্টে ৳20.00 জমা হবে।</p>
+    <a class="offer-btn" href="https://t.me/telegram" target="_blank">🔗 অফার দেখুন</a>
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <button class="b-btn" type="button" onclick="showPage('home')">🏠<br>হোম</button>
+  <button class="b-btn" type="button" onclick="showPage('earn')">☰<br>আয় করুন</button>
+  <button class="b-btn" type="button" onclick="showPage('support')">?<br>সাপোর্ট</button>
+  <button class="b-btn" type="button" onclick="showPage('withdraw')">💳<br>উইথড্র</
