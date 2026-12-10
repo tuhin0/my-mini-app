@@ -682,34 +682,6 @@
     line-height: 1.45;
   }
 
-  #adminSecretBox {
-    display: none;
-    margin-top: 14px;
-    padding: 14px;
-    border-radius: 12px;
-    background-color: #0b1930;
-    border: 1px solid #38bdf8;
-  }
-  .admin-mini-input {
-    width: 100%;
-    padding: 10px;
-    margin: 6px 0 10px 0;
-    border-radius: 8px;
-    border: 1px solid #334155;
-    background-color: #0f294a;
-    color: #ffffff;
-    box-sizing: border-box;
-  }
-  .admin-mini-btn {
-    padding: 10px 14px;
-    border: none;
-    border-radius: 8px;
-    background-color: #16a34a;
-    color: #ffffff;
-    font-weight: bold;
-    cursor: pointer;
-  }
-
   #adOverlay {
     display: none;
     position: fixed;
@@ -868,31 +840,28 @@
 </div>
 
 <div id="page-support" class="page" style="display:none;">
- 
-    <div class="support-white-card">
-  <div class="support-left">
-    <div class="tg-circle">✈</div>
-    <div class="support-text-group">
-      <div class="support-title">Admin কে Message করুন</div>
-      </a>
+  <div class="support-white-card">
+    <div class="support-left">
+      <div class="tg-circle">✈</div>
+      <div class="support-text-group">
+        <div class="support-title">Admin কে Message করুন</div>
+      </div>
     </div>
+    <div class="support-arrow">→</div>
   </div>
-  <div class="support-arrow">→</div>
-</div>
-<div class="support-white-card">
-  <div class="support-left">
-    <div class="tg-circle">✈</div>
-    <div class="support-text-group">
-      <div class="support-title">
-EarnMoneyCommunity</div>
-      <a class="channel-join-btn" href="https://t.me/emc_209" onclick="openOfficialChannel(event)">
-        ✈ অফিশিয়াল চ্যানেল
-      </a>
+  <div class="support-white-card">
+    <div class="support-left">
+      <div class="tg-circle">✈</div>
+      <div class="support-text-group">
+        <div class="support-title">EarnMoneyCommunity</div>
+        <a class="channel-join-btn" href="https://t.me/emc_209" onclick="openOfficialChannel(event)">
+          ✈ অফিশিয়াল চ্যানেল
+        </a>
+      </div>
     </div>
+    <div class="support-arrow">→</div>
   </div>
-  <div class="support-arrow">→</div>
-</div>
-<a class="tutorial-red-card" href="https://t.me/EarnMoneyCommunity_bot" target="_blank">
+  <a class="tutorial-red-card" href="https://t.me/EarnMoneyCommunity_bot" target="_blank">
     <div class="support-left">
       <div class="yt-box">▶</div>
       <div>
@@ -1063,16 +1032,9 @@ EarnMoneyCommunity</div>
     <p>নাম: <b id="profName">নতুন ইউজার</b></p>
     <p>আইডি নম্বর: <b id="profUserId">-</b></p>
     <p>ব্যালেন্স: <b id="profBal">৳0.00</b></p>
-    <p id="profStatusTap" onclick="handleSecretAdminTap()" style="cursor:pointer;user-select:none;">
+    <p>
       আইডি স্ট্যাটাস: <b id="profStatusTxt" style="color:#f87171;">⏳ পেন্ডিং</b>
     </p>
-
-    <div id="adminSecretBox">
-      <div style="font-size:13px;font-weight:bold;color:#7dd3fc;margin-bottom:8px;">🔐 Admin ID Activate</div>
-      <input id="adminPinInput" class="admin-mini-input" type="password" placeholder="Admin PIN">
-      <input id="adminTargetUidInput" class="admin-mini-input" type="text" placeholder="User ID (যেমন: UID1234567)">
-      <button class="admin-mini-btn" type="button" onclick="verifyAndActivateAdmin()">Activate ID</button>
-    </div>
   </div>
 </div>
 
@@ -1099,7 +1061,6 @@ EarnMoneyCommunity</div>
 
 <script>
   var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-  var ADMIN_PIN = "admin210";
   var ADMIN_USERNAME = "EarnMoneyCommunity_bot";
   var paymentChannelUrl = "https://t.me/emc_206";
   var gatewayWalletNumber = "01671451891";
@@ -1120,7 +1081,6 @@ EarnMoneyCommunity</div>
   var withdrawHistory = [];
   var activeAccountKey = "";
   var tgUser = null;
-  var secretTapCount = 0;
 
   var liveItems = [
     { name: "RIY***", bal: "৳1,200", time: "২০ মিনিট আগে অ্যাক্টিভ ছিল" },
@@ -1339,36 +1299,6 @@ EarnMoneyCommunity</div>
     updateTrxSubmitState();
     updateIdActivationUI();
     showToast("⏳ TrxID (" + trxVal + ") জমা হয়েছে! অ্যাডমিন টাকা রিসিভ করার পর আইডি একটিভ করে দেবে।");
-  }
-
-  function handleSecretAdminTap() {
-    secretTapCount++;
-    if (secretTapCount >= 5) {
-      secretTapCount = 0;
-      var box = document.getElementById("adminSecretBox");
-      var uidInp = document.getElementById("adminTargetUidInput");
-      if (uidInp && !uidInp.value) uidInp.value = userIdNumber;
-      if (box) box.style.display = (box.style.display === "block") ? "none" : "block";
-    }
-  }
-
-  function verifyAndActivateAdmin() {
-    var pinVal = document.getElementById("adminPinInput").value.trim();
-    var targetUid = document.getElementById("adminTargetUidInput").value.trim();
-    if (pinVal !== ADMIN_PIN) {
-      showToast("⛔ ভুল Admin PIN!");
-      return;
-    }
-    if (!targetUid) {
-      showToast("⚠️ User ID লিখুন!");
-      return;
-    }
-    isIdActivated = true;
-    saveUserAccount(false);
-    updateIdActivationUI();
-    document.getElementById("adminPinInput").value = "";
-    document.getElementById("adminSecretBox").style.display = "none";
-    showToast("✅ " + targetUid + " আইডিটি সফলভাবে একটিভ করা হয়েছে!");
   }
 
   function renderWithdrawHistory() {
