@@ -1278,10 +1278,10 @@
     return "UID" + randomPart;
   }
 
-  function generateRefCode() {
+  function generateTrxId() {
     var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    var out = "D";
-    for (var i = 0; i < 11; i++) {
+    var out = "TXN";
+    for (var i = 0; i < 9; i++) {
       out += chars.charAt(Math.floor(Math.random() * chars.length));
     }
     return out;
@@ -1477,15 +1477,15 @@
     var html = "";
     for (var i = 0; i < withdrawHistory.length; i++) {
       var item = withdrawHistory[i];
-      var refCode = item.ref || "REF-" + (i + 1);
+      var trxCode = item.trxId || generateTrxId();
       var dateStr = item.date || formatDateBD();
       html +=
         "<div class=\"history-item-card\">" +
         "  <div class=\"history-left\">" +
         "    <div class=\"history-icon-box\">💵</div>" +
         "    <div>" +
-        "      <div class=\"history-title\">উইথড্র রিকোয়েস্ট</div>" +
-        "      <div class=\"history-meta\">" + dateStr + " • " + refCode + " • " + item.method + " (" + item.acc + ")</div>" +
+        "      <div class=\"history-title\">" + trxCode + "</div>" +
+        "      <div class=\"history-meta\">" + dateStr + " • " + item.method + "</div>" +
         "    </div>" +
         "  </div>" +
         "  <div class=\"history-right\">" +
@@ -1726,20 +1726,21 @@
       showToast("⚠️ আপনার পর্যাপ্ত ব্যালেন্স নেই।");
       return;
     }
+    var trxCode = submittedTrxId || generateTrxId();
     bal = bal - amt;
     withdrawHistory.unshift({
       method: selectedMethod,
       acc: acc,
       amt: amt,
       date: formatDateBD(),
-      ref: generateRefCode(),
+      trxId: trxCode,
       status: "অনুমোদিত"
     });
     saveUserAccount(false);
     refreshUI();
     document.getElementById("wAcc").value = "";
     document.getElementById("wAmt").value = "";
-    showToast("✅ " + selectedMethod + " (" + acc + ") এ ৳" + amt.toFixed(2) + " উইথড্র রিকোয়েস্ট অনুমোদিত হয়েছে!");
+    showToast("✅ " + selectedMethod + " এ ৳" + amt.toFixed(2) + " উইথড্র অনুমোদিত হয়েছে! TrxID: " + trxCode);
   }
 
   if (tg) {
