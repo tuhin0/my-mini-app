@@ -861,7 +861,7 @@
     </div>
     <div class="support-arrow">→</div>
   </div>
-  <a class="tutorial-red-card" href="https://t.me/EarnMoneyCommunity_bot" target="_blank">
+  <a class="tutorial-red-card" href="https://t.me/EarnMoneyCommunity" target="_blank">
     <div class="support-left">
       <div class="yt-box">▶</div>
       <div>
@@ -1062,6 +1062,7 @@
 <script>
   var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
   var ADMIN_USERNAME = "emc_208";
+  var REF_BOT_USERNAME = "EarnMoneyCommunity";
   var adminChatUrl = "https://t.me/" + ADMIN_USERNAME;
   var paymentChannelUrl = "https://t.me/emc_206";
   var gatewayWalletNumber = "01671451891";
@@ -1200,7 +1201,7 @@
   }
 
   function getReferralLink() {
-    return "https://t.me/EarnMoneyCommunity_bot?start=" + encodeURIComponent(userIdNumber);
+    return "https://t.me/" + REF_BOT_USERNAME + "?start=" + encodeURIComponent(userIdNumber);
   }
 
   function copyRefLink() {
@@ -1245,7 +1246,7 @@
       nagadTile.className = "method-tile selected";
       bkashTile.className = "method-tile";
       nagadStatus.innerText = "✓ Selected";
-      bkashStatus.innerText = "Tap to select";
+      bkadStatus.innerText = "Tap to select";
     }
     selectGatewayChannel(method);
   }
