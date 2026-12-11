@@ -387,19 +387,17 @@
   }
   .method-tile.selected { border-color: #ef4444; background-color: #fff5f5; }
   .method-logo-box {
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
     margin: 0 auto 8px auto;
-    border-radius: 12px;
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: bold;
-    font-size: 18px;
-    color: #ffffff;
+    overflow: hidden;
   }
   .bkash-badge { background-color: #e2136e; }
-  .nagad-badge { background-color: #f97316; }
+  .nagad-badge { background-color: #fff3eb; border: 1px solid #fed7aa; }
   .method-status-txt { font-size: 12px; font-weight: bold; }
   .method-tile.selected .method-status-txt { color: #e11d48; }
   .method-tile:not(.selected) .method-status-txt { color: #64748b; }
@@ -678,16 +676,35 @@
     margin-top: 12px;
   }
   .withdraw-history-title { font-size: 15px; font-weight: bold; color: #e2e8f0; margin-bottom: 10px; }
-  .history-item-row {
-    background-color: rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 12px;
-    margin-bottom: 8px;
+  .history-item-card {
+    background-color: #ffffff;
+    color: #0f172a;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   }
+  .history-left { display: flex; align-items: center; gap: 10px; }
+  .history-icon-box {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: #dcfce7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .history-title { font-size: 14px; font-weight: bold; color: #0f172a; }
+  .history-meta { font-size: 11px; color: #64748b; margin-top: 2px; }
+  .history-right { text-align: right; }
+  .history-amt { font-size: 15px; font-weight: bold; color: #ea580c; }
+  .history-status-approved { font-size: 12px; font-weight: bold; color: #16a34a; margin-top: 2px; }
 
   .support-white-card {
     background-color: #ffffff;
@@ -1006,11 +1023,23 @@
       <div class="w-field-label">পেমেন্ট মেথড</div>
       <div class="method-grid-2">
         <div id="tile-bKash" class="method-tile selected" onclick="selectPaymentMethod('bKash')">
-          <div class="method-logo-box bkash-badge">b</div>
+          <div class="method-logo-box bkash-badge">
+            <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-label="bKash">
+              <path d="M12 14L39 24L33 38L12 14Z" fill="#FFFFFF"/>
+              <path d="M41 24L55 20L36 44L33 38L41 24Z" fill="#FFD6E8"/>
+              <path d="M14 17L30 37L19 50L14 17Z" fill="#FFEAF3" opacity="0.92"/>
+            </svg>
+          </div>
           <div id="status-bKash" class="method-status-txt">✓ Selected</div>
         </div>
         <div id="tile-Nagad" class="method-tile" onclick="selectPaymentMethod('Nagad')">
-          <div class="method-logo-box nagad-badge">N</div>
+          <div class="method-logo-box nagad-badge">
+            <svg width="44" height="44" viewBox="0 0 64 64" fill="none" aria-label="Nagad">
+              <circle cx="32" cy="32" r="24" stroke="#F97316" stroke-width="5" stroke-dasharray="110 24"/>
+              <path d="M22 40L31 20L37 33L44 24" stroke="#EA580C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="45" cy="21" r="4" fill="#DC2626"/>
+            </svg>
+          </div>
           <div id="status-Nagad" class="method-status-txt">Tap to select</div>
         </div>
       </div>
@@ -1072,11 +1101,17 @@
               <div class="gateway-channel-row">
                 <button id="gwCh-bKash" class="gateway-ch-btn active-ch" type="button" onclick="selectGatewayChannel('bKash')">
                   <span class="gateway-radio-dot"></span>
-                  <span style="color:#e2136e;font-weight:bold;">bKash</span>
+                  <span style="display:inline-flex;align-items:center;gap:5px;color:#e2136e;font-weight:bold;">
+                    <svg width="16" height="16" viewBox="0 0 64 64" fill="none"><path d="M12 14L39 24L33 38L12 14Z" fill="#E2136E"/><path d="M41 24L55 20L36 44L33 38L41 24Z" fill="#F472B6"/></svg>
+                    bKash
+                  </span>
                 </button>
                 <button id="gwCh-Nagad" class="gateway-ch-btn" type="button" onclick="selectGatewayChannel('Nagad')">
                   <span class="gateway-radio-dot"></span>
-                  <span style="color:#ea580c;font-weight:bold;">Nagad</span>
+                  <span style="display:inline-flex;align-items:center;gap:5px;color:#ea580c;font-weight:bold;">
+                    <svg width="16" height="16" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="24" stroke="#F97316" stroke-width="6"/><path d="M22 40L31 20L37 33L44 24" stroke="#EA580C" stroke-width="5" stroke-linecap="round"/></svg>
+                    Nagad
+                  </span>
                 </button>
               </div>
             </div>
@@ -1241,6 +1276,23 @@
   function generateUniqueUserId() {
     var randomPart = Math.floor(1000000 + Math.random() * 9000000);
     return "UID" + randomPart;
+  }
+
+  function generateRefCode() {
+    var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    var out = "D";
+    for (var i = 0; i < 11; i++) {
+      out += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return out;
+  }
+
+  function formatDateBD() {
+    var now = new Date();
+    var dd = String(now.getDate()).padStart(2, "0");
+    var mm = String(now.getMonth() + 1).padStart(2, "0");
+    var yyyy = now.getFullYear();
+    return dd + "/" + mm + "/" + yyyy;
   }
 
   function showToast(msg) {
@@ -1425,10 +1477,21 @@
     var html = "";
     for (var i = 0; i < withdrawHistory.length; i++) {
       var item = withdrawHistory[i];
+      var refCode = item.ref || "REF-" + (i + 1);
+      var dateStr = item.date || formatDateBD();
       html +=
-        "<div class=\"history-item-row\">" +
-        "<div><b>" + item.method + "</b> (" + item.acc + ")</div>" +
-        "<div style=\"color:#4ade80;font-weight:bold;\">৳" + Number(item.amt).toFixed(2) + "</div>" +
+        "<div class=\"history-item-card\">" +
+        "  <div class=\"history-left\">" +
+        "    <div class=\"history-icon-box\">💵</div>" +
+        "    <div>" +
+        "      <div class=\"history-title\">উইথড্র রিকোয়েস্ট</div>" +
+        "      <div class=\"history-meta\">" + dateStr + " • " + refCode + " • " + item.method + " (" + item.acc + ")</div>" +
+        "    </div>" +
+        "  </div>" +
+        "  <div class=\"history-right\">" +
+        "    <div class=\"history-amt\">৳" + Number(item.amt).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "</div>" +
+        "    <div class=\"history-status-approved\">অনুমোদিত</div>" +
+        "  </div>" +
         "</div>";
     }
     container.innerHTML = html;
@@ -1664,12 +1727,19 @@
       return;
     }
     bal = bal - amt;
-    withdrawHistory.unshift({ method: selectedMethod, acc: acc, amt: amt });
+    withdrawHistory.unshift({
+      method: selectedMethod,
+      acc: acc,
+      amt: amt,
+      date: formatDateBD(),
+      ref: generateRefCode(),
+      status: "অনুমোদিত"
+    });
     saveUserAccount(false);
     refreshUI();
     document.getElementById("wAcc").value = "";
     document.getElementById("wAmt").value = "";
-    showToast("✅ " + selectedMethod + " (" + acc + ") এ ৳" + amt.toFixed(2) + " উইথড্র রিকোয়েস্ট সফল হয়েছে!");
+    showToast("✅ " + selectedMethod + " (" + acc + ") এ ৳" + amt.toFixed(2) + " উইথড্র রিকোয়েস্ট অনুমোদিত হয়েছে!");
   }
 
   if (tg) {
