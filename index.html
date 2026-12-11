@@ -15,6 +15,87 @@
     min-height: 100vh;
     color: #ffffff;
   }
+
+  /* Splash / Loading Screen */
+  #splashScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: radial-gradient(circle at 50% 35%, #0f3d36 0%, #062420 65%, #031614 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+  }
+  #splashScreen.splash-hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .splash-logo-card {
+    width: 96px;
+    height: 96px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #1d8cf8, #0284c7);
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 18px;
+  }
+  .splash-logo-coin {
+    position: absolute;
+    right: -6px;
+    bottom: -6px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #facc15;
+    color: #0f172a;
+    font-weight: bold;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #062420;
+  }
+  .splash-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+    margin-bottom: 8px;
+  }
+  .splash-sub {
+    font-size: 14px;
+    color: #cbd5e1;
+    margin-bottom: 24px;
+  }
+  .splash-bar-wrap {
+    width: 220px;
+    height: 5px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+  }
+  .splash-bar-fill {
+    width: 35%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #38bdf8, #3b82f6);
+    animation: splashSlide 1.2s ease-in-out infinite;
+  }
+  @keyframes splashSlide {
+    0% { transform: translateX(-110%); width: 45%; }
+    50% { transform: translateX(95%); width: 65%; }
+    100% { transform: translateX(260%); width: 45%; }
+  }
+
   #greenToast {
     display: none;
     background-color: #dcfce7;
@@ -758,6 +839,18 @@
 </head>
 <body>
 
+<div id="splashScreen" aria-hidden="true">
+  <div class="splash-logo-card">
+    <span style="font-size:44px;line-height:1;">✈</span>
+    <span class="splash-logo-coin">৳</span>
+  </div>
+  <div class="splash-title">Earn Money Community</div>
+  <div class="splash-sub">আপনার একাউন্ট লোড হচ্ছে...</div>
+  <div class="splash-bar-wrap">
+    <div class="splash-bar-fill"></div>
+  </div>
+</div>
+
 <div id="greenToast"></div>
 
 <div class="header">
@@ -1083,6 +1176,7 @@
   var withdrawHistory = [];
   var activeAccountKey = "";
   var tgUser = null;
+  var splashDismissed = false;
 
   var liveItems = [
     { name: "RIY***", bal: "৳1,200", time: "২০ মিনিট আগে অ্যাক্টিভ ছিল" },
@@ -1093,6 +1187,17 @@
     { name: "FAR***", bal: "৳980", time: "১৫ মিনিট আগে অ্যাক্টিভ ছিল" }
   ];
   var liveIndex = 0;
+
+  function hideSplashScreen() {
+    if (splashDismissed) return;
+    splashDismissed = true;
+    var splash = document.getElementById("splashScreen");
+    if (!splash) return;
+    splash.classList.add("splash-hide");
+    setTimeout(function() {
+      if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+    }, 400);
+  }
 
   function openAdminLink(e) {
     if (tg && tg.openTelegramLink) {
@@ -1585,6 +1690,12 @@
   loadOrInitUserAccount();
   refreshUI();
   startLiveTicker();
+
+  setTimeout(hideSplashScreen, 1400);
+  window.addEventListener("load", function() {
+    setTimeout(hideSplashScreen, 900);
+  });
+  setTimeout(hideSplashScreen, 3500);
 </script>
 </body>
 </html>
