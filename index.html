@@ -840,7 +840,7 @@
 </div>
 
 <div id="page-support" class="page" style="display:none;">
-  <div class="support-white-card">
+  <a class="support-white-card" href="https://t.me/emc_208" target="_blank" rel="noopener noreferrer" onclick="openAdminLink(event)">
     <div class="support-left">
       <div class="tg-circle">✈</div>
       <div class="support-text-group">
@@ -848,7 +848,7 @@
       </div>
     </div>
     <div class="support-arrow">→</div>
-  </div>
+  </a>
   <div class="support-white-card">
     <div class="support-left">
       <div class="tg-circle">✈</div>
@@ -884,7 +884,7 @@
     </div>
     <p style="margin-bottom:0;font-weight:bold;color:#0f172a;">⚡ এখনই জয়েন করুন এবং আপডেটেড থাকুন!</p>
   </div>
-  <a class="quick-admin-card" href="https://t.me/EarnMoneyCommunity_bot" target="_blank">
+  <a class="quick-admin-card" href="https://t.me/emc_208" target="_blank" rel="noopener noreferrer" onclick="openAdminLink(event)">
     ⚡ দ্রুত সাপোর্টের জন্য<br>
     Telegram এ Admin কে message করুন
   </a>
@@ -940,7 +940,7 @@
         </button>
 
         <div id="pendingTrxNotice" class="pending-trx-note"></div>
-        <a id="sendTrxToAdminBtn" class="send-trx-tg-btn" href="#" target="_blank">✈ Admin কে TrxID পাঠান</a>
+        <a id="sendTrxToAdminBtn" class="send-trx-tg-btn" href="https://t.me/emc_208" target="_blank" rel="noopener noreferrer" onclick="openAdminLink(event)">✈ Admin কে TrxID পাঠান</a>
 
         <div id="taskNoticeCard" class="task-notice-card">
           <div class="task-notice-body">
@@ -1047,7 +1047,7 @@
     <div style="background:#0284c7;display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:bold;">SPONSORED AD</div>
     <h3 id="adHeading">বিজ্ঞাপন চলছে...</h3>
     <p style="color:#cbd5e1;font-size:14px;">১৫ সেকেন্ড শেষ হলে উপরের লাল <b>✕</b> বাটনে চাপলে অ্যাকাউন্টে ৳20.00 জমা হবে।</p>
-    <a class="offer-btn" href="https://t.me/EarnMoneyCommunity_bot" target="_blank">🔗 অফার দেখুন</a>
+    <a class="offer-btn" href="https://t.me/emc_208" target="_blank" rel="noopener noreferrer" onclick="openAdminLink(event)">🔗 অফার দেখুন</a>
   </div>
 </div>
 
@@ -1061,7 +1061,8 @@
 
 <script>
   var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-  var ADMIN_USERNAME = "EarnMoneyCommunity_bot";
+  var ADMIN_USERNAME = "emc_208";
+  var adminChatUrl = "https://t.me/" + ADMIN_USERNAME;
   var paymentChannelUrl = "https://t.me/emc_206";
   var gatewayWalletNumber = "01671451891";
   var minWithdrawAmount = 200;
@@ -1091,6 +1092,13 @@
     { name: "FAR***", bal: "৳980", time: "১৫ মিনিট আগে অ্যাক্টিভ ছিল" }
   ];
   var liveIndex = 0;
+
+  function openAdminLink(e) {
+    if (tg && tg.openTelegramLink) {
+      if (e) e.preventDefault();
+      tg.openTelegramLink(adminChatUrl);
+    }
+  }
 
   function startLiveTicker() {
     var box = document.getElementById("liveTickerBox");
@@ -1386,7 +1394,7 @@
       if (sendAdminBtn) {
         if (submittedTrxId) {
           sendAdminBtn.style.display = "block";
-          sendAdminBtn.href = "https://t.me/" + ADMIN_USERNAME + "?text=" + encodeURIComponent("ID: " + userIdNumber + " | Method: " + gatewayChannel + " | TrxID: " + submittedTrxId);
+          sendAdminBtn.href = adminChatUrl + "?text=" + encodeURIComponent("ID: " + userIdNumber + " | Method: " + gatewayChannel + " | TrxID: " + submittedTrxId);
         } else {
           sendAdminBtn.style.display = "none";
         }
