@@ -1195,8 +1195,9 @@
   var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
   var ADMIN_USERNAME = "emc_208";
   var REF_BOT_USERNAME = "Earnmoneycommunitybot";
-  // আপনার Floot / Backend API URL এখানে বসান (যেমন: https://example.com/api/user-status)
+  // Admin Panel-এর আসল API URL এখানে বসান (যেমন: https://your-admin-api.example.com/api/user-status)
   var USER_STATUS_API_URL = "";
+  var REWARD_API_URL = "";
   var refBonusAmount = 180;
   var adminChatUrl = "https://t.me/" + ADMIN_USERNAME;
   var botMainUrl = "https://t.me/" + REF_BOT_USERNAME;
@@ -1211,6 +1212,7 @@
   var adInProgress = false;
   var userIdNumber = "";
   var telegramUserId = "";
+  var userNameValue = "নতুন ইউজার";
   var bal = 0;
   var count = 0;
   var earned = 0;
@@ -1300,16 +1302,16 @@
     try { localStorage.setItem(key, val); } catch (e) {}
   }
 
-  function generateUniqueUserId() {
-    var randomPart = Math.floor(1000000 + Math.random() * 9000000);
-    return "UID" + randomPart;
-  }
-
   function getPrimaryUserId() {
     if (tgUser && tgUser.id) {
       return String(tgUser.id).trim();
     }
     return "";
+  }
+
+  function generateUniqueUserId() {
+    var randomPart = Math.floor(1000000 + Math.random() * 9000000);
+    return "UID" + randomPart;
   }
 
   function generateTrxId() {
@@ -1389,6 +1391,7 @@
     var payload = {
       userId: userIdNumber,
       telegramId: telegramUserId,
+      name: userNameValue,
       bal: bal,
       count: count,
       earned: earned,
@@ -1416,6 +1419,7 @@
       try {
         var parsed = JSON.parse(savedData);
         userIdNumber = telegramUserId || parsed.userId || generateUniqueUserId();
+        userNameValue = (tgUser && tgUser.first_name) ? String(tgUser.first_name).trim() : (parsed.name || "নতুন ইউজার");
         bal = typeof parsed.bal === "number" ? parsed.bal : 0;
         count = typeof parsed.count === "number" ? parsed.count : 0;
         earned = typeof parsed.earned === "number" ? parsed.earned : 0;
@@ -1434,6 +1438,7 @@
     } else {
       isNew = true;
       userIdNumber = telegramUserId || generateUniqueUserId();
+      userNameValue = (tgUser && tgUser.first_name) ? String(tgUser.first_name).trim() : "নতুন ইউজার";
       bal = 0;
       count = 0;
       earned = 0;
@@ -1452,6 +1457,46 @@
     applyReferralAttribution(isNew);
   }
 
+  function applyAdminUserPayload(data) {
+    if (!data) return;
+    var p = data.user || data;
+
+    // 1. User ID (Admin Panel-এর সাথে মিলিয়ে)
+    var adminUid = String(p.uid || p.user_code || p.user_id || "").trim();
+    var tgId = telegramUserId || String(p.telegram_id || "").trim();
+    if (adminUid) {
+      userIdNumber = adminUid;
+    } else if (tgId) {
+      userIdNumber = tgId;
+    }
+
+    // 2. Name
+    var adminName = String(p.name || p.first_name || p.full_name || "").trim();
+    if (adminName) {
+      userNameValue = adminName;
+    }
+
+    // 3. Balance
+    var rawBal = (p.balance !== undefined) ? p.balance : p.bal;
+    if (rawBal !== undefined && rawBal !== null && !isNaN(parseFloat(rawBal))) {
+      bal = parseFloat(rawBal);
+    }
+
+    // 4. Status
+    var rawStatus = String(p.status || p.account_status || p.id_status || "").trim().toLowerCase();
+    if (rawStatus) {
+      var isActive = (rawStatus === "active" || rawStatus === "activated" || p.is_active === true);
+      var prevActive = isIdActivated;
+      isIdActivated = isActive;
+      if (!isActive && prevActive) {
+        showToast("⚠️ আপনার আইডি Admin Panel থেকে Deactive করা হয়েছে।");
+      }
+    }
+
+    saveUserAccount(false);
+    refreshUI();
+  }
+
   function syncAccountStatusFromBackend() {
     if (!USER_STATUS_API_URL) return;
     var tgId = telegramUserId || ((tgUser && tgUser.id) ? String(tgUser.id).trim() : "");
@@ -1462,34 +1507,37 @@
     var url = USER_STATUS_API_URL + sep +
       "telegram_id=" + encodeURIComponent(tgId) +
       "&user_id=" + encodeURIComponent(effectiveId) +
-      "&first_name=" + encodeURIComponent((tgUser && tgUser.first_name) || "");
+      "&first_name=" + encodeURIComponent(userNameValue || "");
 
     fetch(url, { cache: "no-store" })
       .then(function(res) { return res.ok ? res.json() : null; })
-      .then(function(data) {
-        if (!data) return;
-        var payload = data.user || data;
-        var rawStatus = String(
-          payload.status ||
-          payload.account_status ||
-          payload.id_status ||
-          ""
-        ).trim().toLowerCase();
+      .then(applyAdminUserPayload)
+      .catch(function() {});
+  }
 
-        if (rawStatus) {
-          var isActive = (rawStatus === "active" || rawStatus === "activated" || payload.is_active === true);
-          var prevActive = isIdActivated;
-          isIdActivated = isActive;
-          if (!isActive && prevActive) {
-            showToast("⚠️ আপনার আইডি Admin Panel থেকে Deactive করা হয়েছে।");
-          }
-        }
-        if (typeof payload.balance === "number") {
-          bal = payload.balance;
-        }
-        saveUserAccount(false);
-        refreshUI();
-      })
+  function pushBalanceSyncToBackend(actionType, extraPayload) {
+    var targetUrl = REWARD_API_URL || USER_STATUS_API_URL;
+    if (!targetUrl) return;
+
+    var body = Object.assign({
+      action: actionType,
+      telegram_id: telegramUserId || "",
+      user_id: userIdNumber,
+      name: userNameValue,
+      balance: bal,
+      ad_count: count,
+      earned: earned,
+      status: isIdActivated ? "active" : "pending",
+      trx_id: submittedTrxId || ""
+    }, extraPayload || {});
+
+    fetch(targetUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    })
+      .then(function(res) { return res.ok ? res.json() : null; })
+      .then(applyAdminUserPayload)
       .catch(function() {});
   }
 
@@ -1547,7 +1595,7 @@
       nagadTile.className = "method-tile selected";
       bkashTile.className = "method-tile";
       nagadStatus.innerText = "✓ Selected";
-      bkashStatus.innerText = "Tap to select";
+      bkadStatus.innerText = "Tap to select";
     }
     selectGatewayChannel(method);
   }
@@ -1602,6 +1650,7 @@
     submittedTrxId = trxVal;
     isIdActivated = false;
     saveUserAccount(false);
+    pushBalanceSyncToBackend("submit_trx", { method: gatewayChannel, amount: 210 });
 
     var gwCard = document.getElementById("paymentGatewayCard");
     if (gwCard) gwCard.style.display = "none";
@@ -1707,7 +1756,7 @@
       if (sendAdminBtn) {
         if (submittedTrxId) {
           sendAdminBtn.style.display = "block";
-          sendAdminBtn.href = adminChatUrl + "?text=" + encodeURIComponent("User ID: " + userIdNumber + " | Telegram ID: " + (telegramUserId || "N/A") + " | Method: " + gatewayChannel + " | TrxID: " + submittedTrxId);
+          sendAdminBtn.href = adminChatUrl + "?text=" + encodeURIComponent("User ID: " + userIdNumber + " | Name: " + userNameValue + " | Telegram ID: " + (telegramUserId || "N/A") + " | Method: " + gatewayChannel + " | TrxID: " + submittedTrxId);
         } else {
           sendAdminBtn.style.display = "none";
         }
@@ -1755,6 +1804,9 @@
 
   function refreshUI() {
     var txt = formatMoney(bal);
+    document.getElementById("userNameTxt").innerText = userNameValue;
+    document.getElementById("profName").innerText = userNameValue;
+    document.getElementById("avatarLetter").innerText = (userNameValue || "N").charAt(0).toUpperCase();
     document.getElementById("topBal").innerText = txt;
     document.getElementById("profBal").innerText = txt;
     document.getElementById("wBannerBal").innerText = txt;
@@ -1818,6 +1870,17 @@
     }, 1000);
   }
 
+  function creditAdReward() {
+    if (count >= dailyLimit) return;
+    bal = bal + rewardPerAd;
+    count = count + 1;
+    earned = earned + rewardPerAd;
+    saveUserAccount(false);
+    pushBalanceSyncToBackend("ad_reward", { reward: rewardPerAd });
+    refreshUI();
+    showToast("🎉 অভিনন্দন! বিজ্ঞাপন দেখে আপনার অ্যাকাউন্টে ৳" + rewardPerAd + ".00 জমা হয়েছে।");
+  }
+
   function openAd() {
     if (count >= dailyLimit) {
       showToast("আজকের ৪৫টি বিজ্ঞাপন দেখা শেষ হয়েছে!");
@@ -1829,14 +1892,7 @@
     if (typeof window.show_12449014 === "function") {
       window.show_12449014().then(function() {
         adInProgress = false;
-        if (count < dailyLimit) {
-          bal = bal + rewardPerAd;
-          count = count + 1;
-          earned = earned + rewardPerAd;
-          saveUserAccount(false);
-          refreshUI();
-          showToast("🎉 অভিনন্দন! বিজ্ঞাপন দেখে আপনার অ্যাকাউন্টে ৳" + rewardPerAd + ".00 জমা হয়েছে।");
-        }
+        creditAdReward();
       }).catch(function() {
         adInProgress = false;
         showToast("⚠️ বিজ্ঞাপনটি সম্পূর্ণ দেখা হয়নি বা লোড হয়নি। আবার চেষ্টা করুন।");
@@ -1850,14 +1906,7 @@
   function doneAd() {
     clearInterval(tmr);
     document.getElementById("adOverlay").style.display = "none";
-    if (count < dailyLimit) {
-      bal = bal + rewardPerAd;
-      count = count + 1;
-      earned = earned + rewardPerAd;
-      saveUserAccount(false);
-      refreshUI();
-      showToast("🎉 অভিনন্দন! আপনার অ্যাকাউন্টে ৳" + rewardPerAd + ".00 জমা হয়েছে।");
-    }
+    creditAdReward();
   }
 
   function doWithdraw() {
@@ -1890,6 +1939,7 @@
       status: "অনুমোদিত"
     });
     saveUserAccount(false);
+    pushBalanceSyncToBackend("withdraw", { method: selectedMethod, account: acc, amount: amt, trx_id: trxCode });
     refreshUI();
     document.getElementById("wAcc").value = "";
     document.getElementById("wAmt").value = "";
@@ -1903,9 +1953,7 @@
       if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
         tgUser = tg.initDataUnsafe.user;
         if (tgUser.first_name) {
-          document.getElementById("userNameTxt").innerText = tgUser.first_name;
-          document.getElementById("profName").innerText = tgUser.first_name;
-          document.getElementById("avatarLetter").innerText = tgUser.first_name.charAt(0).toUpperCase();
+          userNameValue = String(tgUser.first_name).trim();
         }
       }
     } catch (e) {}
