@@ -1185,7 +1185,7 @@
 
 <div class="bottom-bar">
   <button id="btn-home" class="b-btn active-tab" type="button" onclick="showPage('home')">🏠<br>হোম</button>
-  <button id="btn-earn" class="b-btn" type="button" onclick="showPage('home')">☰<br>আয় করুন</button>
+  <button id="btn-earn" class="b-btn" type="button" onclick="showPage('earn')">☰<br>আয় করুন</button>
   <button id="btn-support" class="b-btn" type="button" onclick="showPage('support')">?<br>সাপোর্ট</button>
   <button id="btn-withdraw" class="b-btn" type="button" onclick="showPage('withdraw')">💳<br>উইথড্র</button>
   <button id="btn-profile" class="b-btn" type="button" onclick="showPage('profile')">👤<br>প্রোফাইল</button>
@@ -1195,6 +1195,8 @@
   var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
   var ADMIN_USERNAME = "emc_208";
   var REF_BOT_USERNAME = "Earnmoneycommunitybot";
+  // আপনার Floot / Backend API URL এখানে বসান (যেমন: https://example.com/api/user-status)
+  var USER_STATUS_API_URL = "";
   var refBonusAmount = 180;
   var adminChatUrl = "https://t.me/" + ADMIN_USERNAME;
   var botMainUrl = "https://t.me/" + REF_BOT_USERNAME;
@@ -1434,6 +1436,45 @@
     if (regCount > referralCount) referralCount = regCount;
 
     applyReferralAttribution(isNew);
+  }
+
+  function syncAccountStatusFromBackend() {
+    if (!USER_STATUS_API_URL) return;
+    var tgId = (tgUser && tgUser.id) ? String(tgUser.id) : "";
+    if (!tgId && !userIdNumber) return;
+
+    var sep = USER_STATUS_API_URL.indexOf("?") === -1 ? "?" : "&";
+    var url = USER_STATUS_API_URL + sep +
+      "telegram_id=" + encodeURIComponent(tgId) +
+      "&user_id=" + encodeURIComponent(userIdNumber);
+
+    fetch(url, { cache: "no-store" })
+      .then(function(res) { return res.ok ? res.json() : null; })
+      .then(function(data) {
+        if (!data) return;
+        var payload = data.user || data;
+        var rawStatus = String(
+          payload.status ||
+          payload.account_status ||
+          payload.id_status ||
+          ""
+        ).trim().toLowerCase();
+
+        if (rawStatus) {
+          var isActive = (rawStatus === "active" || rawStatus === "activated" || payload.is_active === true);
+          var prevActive = isIdActivated;
+          isIdActivated = isActive;
+          if (!isActive && prevActive) {
+            showToast("⚠️ আপনার আইডি Admin Panel থেকে Deactive করা হয়েছে।");
+          }
+        }
+        if (typeof payload.balance === "number") {
+          bal = payload.balance;
+        }
+        saveUserAccount(false);
+        refreshUI();
+      })
+      .catch(function() {});
   }
 
   function formatMoney(num) {
@@ -1855,7 +1896,13 @@
 
   loadOrInitUserAccount();
   refreshUI();
+  syncAccountStatusFromBackend();
   startLiveTicker();
+
+  document.addEventListener("visibilitychange", function() {
+    if (!document.hidden) syncAccountStatusFromBackend();
+  });
+  window.addEventListener("focus", syncAccountStatusFromBackend);
 
   setTimeout(hideSplashScreen, 4500);
   window.addEventListener("load", function() {
