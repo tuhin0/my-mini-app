@@ -1210,6 +1210,7 @@
   var tmr = null;
   var adInProgress = false;
   var userIdNumber = "";
+  var telegramUserId = "";
   var bal = 0;
   var count = 0;
   var earned = 0;
@@ -1304,6 +1305,13 @@
     return "UID" + randomPart;
   }
 
+  function getPrimaryUserId() {
+    if (tgUser && tgUser.id) {
+      return String(tgUser.id).trim();
+    }
+    return "";
+  }
+
   function generateTrxId() {
     var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     var out = "TXN";
@@ -1348,7 +1356,7 @@
 
   function applyReferralAttribution(isNewUser) {
     var refParam = getReferralParam();
-    if (!refParam || refParam === userIdNumber) return;
+    if (!refParam || refParam === userIdNumber || (telegramUserId && refParam === telegramUserId)) return;
 
     if (!referredBy) {
       referredBy = refParam;
@@ -1360,6 +1368,7 @@
       writeStorage(refLogKey, JSON.stringify({
         referrerId: refParam,
         invitedUserId: userIdNumber,
+        telegramId: telegramUserId,
         bonus: refBonusAmount,
         date: formatDateBD()
       }));
@@ -1376,9 +1385,10 @@
   }
 
   function saveUserAccount(isNewUser) {
-    var key = activeAccountKey || ((tgUser && tgUser.id) ? ("emc_tg_" + tgUser.id) : "emc_guest_account");
+    var key = activeAccountKey || (telegramUserId ? ("emc_tg_" + telegramUserId) : "emc_guest_account");
     var payload = {
       userId: userIdNumber,
+      telegramId: telegramUserId,
       bal: bal,
       count: count,
       earned: earned,
@@ -1396,7 +1406,8 @@
   }
 
   function loadOrInitUserAccount() {
-    var storageKeyPrefix = (tgUser && tgUser.id) ? ("emc_tg_" + tgUser.id) : "emc_guest_account";
+    telegramUserId = getPrimaryUserId();
+    var storageKeyPrefix = telegramUserId ? ("emc_tg_" + telegramUserId) : "emc_guest_account";
     activeAccountKey = storageKeyPrefix;
     var savedData = readStorage(storageKeyPrefix);
     var isNew = false;
@@ -1404,7 +1415,7 @@
     if (savedData) {
       try {
         var parsed = JSON.parse(savedData);
-        userIdNumber = parsed.userId || generateUniqueUserId();
+        userIdNumber = telegramUserId || parsed.userId || generateUniqueUserId();
         bal = typeof parsed.bal === "number" ? parsed.bal : 0;
         count = typeof parsed.count === "number" ? parsed.count : 0;
         earned = typeof parsed.earned === "number" ? parsed.earned : 0;
@@ -1414,12 +1425,15 @@
         referredBy = parsed.referredBy || "";
         referralCount = typeof parsed.referralCount === "number" ? parsed.referralCount : 0;
         refBonusApplied = Boolean(parsed.refBonusApplied);
+        if (telegramUserId && parsed.userId !== telegramUserId) {
+          saveUserAccount(false);
+        }
       } catch (e) {
         isNew = true;
       }
     } else {
       isNew = true;
-      userIdNumber = generateUniqueUserId();
+      userIdNumber = telegramUserId || generateUniqueUserId();
       bal = 0;
       count = 0;
       earned = 0;
@@ -1440,13 +1454,15 @@
 
   function syncAccountStatusFromBackend() {
     if (!USER_STATUS_API_URL) return;
-    var tgId = (tgUser && tgUser.id) ? String(tgUser.id) : "";
-    if (!tgId && !userIdNumber) return;
+    var tgId = telegramUserId || ((tgUser && tgUser.id) ? String(tgUser.id).trim() : "");
+    var effectiveId = tgId || userIdNumber;
+    if (!effectiveId) return;
 
     var sep = USER_STATUS_API_URL.indexOf("?") === -1 ? "?" : "&";
     var url = USER_STATUS_API_URL + sep +
       "telegram_id=" + encodeURIComponent(tgId) +
-      "&user_id=" + encodeURIComponent(userIdNumber);
+      "&user_id=" + encodeURIComponent(effectiveId) +
+      "&first_name=" + encodeURIComponent((tgUser && tgUser.first_name) || "");
 
     fetch(url, { cache: "no-store" })
       .then(function(res) { return res.ok ? res.json() : null; })
@@ -1485,7 +1501,8 @@
   }
 
   function getReferralLink() {
-    return "https://t.me/" + REF_BOT_USERNAME + "?start=ref_" + encodeURIComponent(userIdNumber);
+    var refId = telegramUserId || userIdNumber;
+    return "https://t.me/" + REF_BOT_USERNAME + "?start=ref_" + encodeURIComponent(refId);
   }
 
   function copyRefLink() {
@@ -1690,7 +1707,7 @@
       if (sendAdminBtn) {
         if (submittedTrxId) {
           sendAdminBtn.style.display = "block";
-          sendAdminBtn.href = adminChatUrl + "?text=" + encodeURIComponent("User ID: " + userIdNumber + " | Method: " + gatewayChannel + " | TrxID: " + submittedTrxId);
+          sendAdminBtn.href = adminChatUrl + "?text=" + encodeURIComponent("User ID: " + userIdNumber + " | Telegram ID: " + (telegramUserId || "N/A") + " | Method: " + gatewayChannel + " | TrxID: " + submittedTrxId);
         } else {
           sendAdminBtn.style.display = "none";
         }
