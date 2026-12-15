@@ -218,6 +218,7 @@
     margin: 10px 0;
   }
   .ref-amt-big { font-size: 28px; font-weight: bold; color: #0284c7; margin-top: 4px; }
+  .ref-meta-txt { font-size: 12px; color: #334155; margin-top: 6px; font-weight: bold; }
   .ref-link-row { display: flex; gap: 8px; align-items: center; margin: 8px 0 12px 0; }
   .ref-link-input {
     flex: 1;
@@ -905,6 +906,7 @@
     <div class="ref-box-inner" style="text-align:center;">
       <div style="font-size:12px;color:#64748b;">প্রতি রেফারে আয়</div>
       <div class="ref-amt-big">৳180.00</div>
+      <div id="refStatsTxt" class="ref-meta-txt">মোট রেফার: 0 জন • রেফারেল তথ্য: নেই</div>
     </div>
     <div style="font-size:12px;color:#475569;margin-top:10px;">আপনার রেফারেল লিংক:</div>
     <div class="ref-link-row">
@@ -1160,6 +1162,8 @@
     <p>নাম: <b id="profName">নতুন ইউজার</b></p>
     <p>আইডি নম্বর: <b id="profUserId">-</b></p>
     <p>ব্যালেন্স: <b id="profBal">৳0.00</b></p>
+    <p>রেফারকৃত ইউজার: <b id="profRefCount">0 জন</b></p>
+    <p>রেফারেন্সদাতা: <b id="profReferredBy">নেই</b></p>
     <p>
       আইডি স্ট্যাটাস: <b id="profStatusTxt" style="color:#f87171;">⏳ পেন্ডিং</b>
     </p>
@@ -1191,8 +1195,10 @@
   var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
   var ADMIN_USERNAME = "emc_208";
   var REF_BOT_USERNAME = "EarnMoneyCommunity";
+  var refBonusAmount = 180;
   var adminChatUrl = "https://t.me/" + ADMIN_USERNAME;
   var paymentChannelUrl = "https://t.me/emc_206";
+  var officialChannelUrl = "https://t.me/emc_209";
   var gatewayWalletNumber = "01671451891";
   var minWithdrawAmount = 200;
   var dailyLimit = 45;
@@ -1209,6 +1215,9 @@
   var selectedMethod = "bKash";
   var gatewayChannel = "bKash";
   var withdrawHistory = [];
+  var referredBy = "";
+  var referralCount = 0;
+  var refBonusApplied = false;
   var activeAccountKey = "";
   var tgUser = null;
   var splashDismissed = false;
@@ -1238,6 +1247,13 @@
     if (tg && tg.openTelegramLink) {
       if (e) e.preventDefault();
       tg.openTelegramLink(adminChatUrl);
+    }
+  }
+
+  function openOfficialChannel(e) {
+    if (tg && tg.openTelegramLink) {
+      if (e) e.preventDefault();
+      tg.openTelegramLink(officialChannelUrl);
     }
   }
 
@@ -1304,6 +1320,52 @@
     setTimeout(function() { el.style.display = "none"; }, 3500);
   }
 
+  function getReferralParam() {
+    var raw = "";
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
+      raw = String(tg.initDataUnsafe.start_param).trim();
+    }
+    if (!raw) {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        raw = (params.get("startapp") || params.get("start") || "").trim();
+      } catch (e) {}
+    }
+    if (!raw) return "";
+    if (raw.indexOf("ref_") === 0) raw = raw.slice(4);
+    return raw.trim();
+  }
+
+  function applyReferralAttribution(isNewUser) {
+    var refParam = getReferralParam();
+    if (!refParam || refParam === userIdNumber) return;
+
+    if (!referredBy) {
+      referredBy = refParam;
+    }
+
+    var refLogKey = "emc_ref_log_" + activeAccountKey;
+    if (!refBonusApplied && !readStorage(refLogKey)) {
+      refBonusApplied = true;
+      writeStorage(refLogKey, JSON.stringify({
+        referrerId: refParam,
+        invitedUserId: userIdNumber,
+        bonus: refBonusAmount,
+        date: formatDateBD()
+      }));
+
+      // একই ডিভাইসে টেস্ট করলে রেফারারের লোকাল রেকর্ড আপডেট হবে
+      var refRegistryKey = "emc_ref_registry_" + refParam;
+      var currentCount = parseInt(readStorage(refRegistryKey) || "0", 10) || 0;
+      writeStorage(refRegistryKey, String(currentCount + 1));
+
+      saveUserAccount(false);
+      if (isNewUser) {
+        showToast("🎁 রেফারেন্স যুক্ত হয়েছে! আপনার রেফারার ID: " + refParam);
+      }
+    }
+  }
+
   function saveUserAccount(isNewUser) {
     var key = activeAccountKey || ((tgUser && tgUser.id) ? ("emc_tg_" + tgUser.id) : "emc_guest_account");
     var payload = {
@@ -1313,7 +1375,10 @@
       earned: earned,
       idActivated: isIdActivated,
       submittedTrxId: submittedTrxId,
-      history: withdrawHistory
+      history: withdrawHistory,
+      referredBy: referredBy,
+      referralCount: referralCount,
+      refBonusApplied: refBonusApplied
     };
     writeStorage(key, JSON.stringify(payload));
     if (isNewUser) {
@@ -1325,6 +1390,7 @@
     var storageKeyPrefix = (tgUser && tgUser.id) ? ("emc_tg_" + tgUser.id) : "emc_guest_account";
     activeAccountKey = storageKeyPrefix;
     var savedData = readStorage(storageKeyPrefix);
+    var isNew = false;
 
     if (savedData) {
       try {
@@ -1336,18 +1402,31 @@
         isIdActivated = Boolean(parsed.idActivated);
         submittedTrxId = parsed.submittedTrxId || "";
         withdrawHistory = Array.isArray(parsed.history) ? parsed.history : [];
-        return;
-      } catch (e) {}
+        referredBy = parsed.referredBy || "";
+        referralCount = typeof parsed.referralCount === "number" ? parsed.referralCount : 0;
+        refBonusApplied = Boolean(parsed.refBonusApplied);
+      } catch (e) {
+        isNew = true;
+      }
+    } else {
+      isNew = true;
+      userIdNumber = generateUniqueUserId();
+      bal = 0;
+      count = 0;
+      earned = 0;
+      isIdActivated = false;
+      submittedTrxId = "";
+      withdrawHistory = [];
+      referredBy = "";
+      referralCount = 0;
+      refBonusApplied = false;
+      saveUserAccount(true);
     }
 
-    userIdNumber = generateUniqueUserId();
-    bal = 0;
-    count = 0;
-    earned = 0;
-    isIdActivated = false;
-    submittedTrxId = "";
-    withdrawHistory = [];
-    saveUserAccount(true);
+    var regCount = parseInt(readStorage("emc_ref_registry_" + userIdNumber) || "0", 10) || 0;
+    if (regCount > referralCount) referralCount = regCount;
+
+    applyReferralAttribution(isNew);
   }
 
   function formatMoney(num) {
@@ -1358,7 +1437,7 @@
   }
 
   function getReferralLink() {
-    return "https://t.me/" + REF_BOT_USERNAME + "?start=" + encodeURIComponent(userIdNumber);
+    return "https://t.me/" + REF_BOT_USERNAME + "?start=ref_" + encodeURIComponent(userIdNumber);
   }
 
   function copyRefLink() {
@@ -1403,7 +1482,7 @@
       nagadTile.className = "method-tile selected";
       bkashTile.className = "method-tile";
       nagadStatus.innerText = "✓ Selected";
-      bkadStatus.innerText = "Tap to select";
+      bkashStatus.innerText = "Tap to select";
     }
     selectGatewayChannel(method);
   }
@@ -1619,6 +1698,15 @@
     document.getElementById("seenCount").innerText = count + " টি";
     document.getElementById("seenEarn").innerText = "৳ " + earned.toFixed(2);
     document.getElementById("limitTxt").innerText = "(" + (dailyLimit - count) + " টি বাকি | আজ " + count + "/" + dailyLimit + ")";
+
+    var refStats = document.getElementById("refStatsTxt");
+    if (refStats) {
+      refStats.innerText = "মোট রেফার: " + referralCount + " জন • রেফারেন্স: " + (referredBy || "নেই");
+    }
+    var profRefCount = document.getElementById("profRefCount");
+    if (profRefCount) profRefCount.innerText = referralCount + " জন";
+    var profReferredBy = document.getElementById("profReferredBy");
+    if (profReferredBy) profReferredBy.innerText = referredBy || "নেই";
 
     var refInput = document.getElementById("refLinkInput");
     if (refInput) refInput.value = getReferralLink();
