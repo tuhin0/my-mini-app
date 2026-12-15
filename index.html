@@ -973,7 +973,7 @@
     </div>
     <div class="support-arrow">→</div>
   </div>
-  <a class="tutorial-red-card" href="https://t.me/EarnMoneyCommunity" target="_blank">
+  <a class="tutorial-red-card" href="https://t.me/Earnmoneycommunitybot" target="_blank" rel="noopener noreferrer" onclick="openBotLink(event)">
     <div class="support-left">
       <div class="yt-box">▶</div>
       <div>
@@ -1194,9 +1194,10 @@
 <script>
   var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
   var ADMIN_USERNAME = "emc_208";
-  var REF_BOT_USERNAME = "EarnMoneyCommunity";
+  var REF_BOT_USERNAME = "Earnmoneycommunitybot";
   var refBonusAmount = 180;
   var adminChatUrl = "https://t.me/" + ADMIN_USERNAME;
+  var botMainUrl = "https://t.me/" + REF_BOT_USERNAME;
   var paymentChannelUrl = "https://t.me/emc_206";
   var officialChannelUrl = "https://t.me/emc_209";
   var gatewayWalletNumber = "01671451891";
@@ -1247,6 +1248,13 @@
     if (tg && tg.openTelegramLink) {
       if (e) e.preventDefault();
       tg.openTelegramLink(adminChatUrl);
+    }
+  }
+
+  function openBotLink(e) {
+    if (tg && tg.openTelegramLink) {
+      if (e) e.preventDefault();
+      tg.openTelegramLink(botMainUrl);
     }
   }
 
@@ -1354,7 +1362,6 @@
         date: formatDateBD()
       }));
 
-      // একই ডিভাইসে টেস্ট করলে রেফারারের লোকাল রেকর্ড আপডেট হবে
       var refRegistryKey = "emc_ref_registry_" + refParam;
       var currentCount = parseInt(readStorage(refRegistryKey) || "0", 10) || 0;
       writeStorage(refRegistryKey, String(currentCount + 1));
