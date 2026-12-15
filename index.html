@@ -877,7 +877,7 @@
     <div>
       <div id="userNameTxt" style="font-size:17px;font-weight:bold;">নতুন ইউজার</div>
       <div id="topBal" style="font-size:14px;color:#bfdbfe;font-weight:bold;">৳0.00</div>
-      <div id="topUserId" style="font-size:11px;color:#7dd3fc;margin-top:2px;">ID: লোড হচ্ছে...</div>
+      <div id="topUserId" style="font-size:11px;color:#7dd3fc;margin-top:2px;">User ID: লোড হচ্ছে...</div>
     </div>
   </div>
   <div id="liveTickerBox" class="live-box">
@@ -889,7 +889,7 @@
   </div>
 </div>
 
-<div id="page-home" class="page" style="display:none;">
+<div id="page-home" class="page">
   <div class="section-title">📺 বিজ্ঞাপন দেখুন</div>
   <div class="home-blue-banner">
     <div style="font-size:13px;color:#e0f2fe;">প্রতি বিজ্ঞাপনে নিশ্চিত আয়</div>
@@ -930,7 +930,7 @@
   </div>
 </div>
 
-<div id="page-earn" class="page">
+<div id="page-earn" class="page" style="display:none;">
   <div class="ad-card">
     <div>প্রতি বিজ্ঞাপনে নিশ্চিত আয়</div>
     <div class="big-amt">৳20.00</div>
@@ -1160,7 +1160,7 @@
   <div class="box-card">
     <h3>প্রোফাইল</h3>
     <p>নাম: <b id="profName">নতুন ইউজার</b></p>
-    <p>আইডি নম্বর: <b id="profUserId">-</b></p>
+    <p>User ID: <b id="profUserId">-</b></p>
     <p>ব্যালেন্স: <b id="profBal">৳0.00</b></p>
     <p>রেফারকৃত ইউজার: <b id="profRefCount">0 জন</b></p>
     <p>রেফারেন্সদাতা: <b id="profReferredBy">নেই</b></p>
@@ -1184,8 +1184,8 @@
 </div>
 
 <div class="bottom-bar">
-  <button id="btn-home" class="b-btn" type="button" onclick="showPage('home')">🏠<br>হোম</button>
-  <button id="btn-earn" class="b-btn active-tab" type="button" onclick="showPage('earn')">☰<br>আয় করুন</button>
+  <button id="btn-home" class="b-btn active-tab" type="button" onclick="showPage('home')">🏠<br>হোম</button>
+  <button id="btn-earn" class="b-btn" type="button" onclick="showPage('home')">☰<br>আয় করুন</button>
   <button id="btn-support" class="b-btn" type="button" onclick="showPage('support')">?<br>সাপোর্ট</button>
   <button id="btn-withdraw" class="b-btn" type="button" onclick="showPage('withdraw')">💳<br>উইথড্র</button>
   <button id="btn-profile" class="b-btn" type="button" onclick="showPage('profile')">👤<br>প্রোফাইল</button>
@@ -1389,7 +1389,7 @@
     };
     writeStorage(key, JSON.stringify(payload));
     if (isNewUser) {
-      showToast("🎉 নতুন অ্যাকাউন্ট তৈরি হয়েছে! আপনার ID: " + userIdNumber + " | ব্যালেন্স: ৳0.00");
+      showToast("🎉 নতুন অ্যাকাউন্ট তৈরি হয়েছে! আপনার User ID: " + userIdNumber + " | ব্যালেন্স: ৳0.00");
     }
   }
 
@@ -1550,7 +1550,7 @@
     if (trxInput) trxInput.value = "";
     updateTrxSubmitState();
     updateIdActivationUI();
-    showToast("⏳ TrxID (" + trxVal + ") জমা হয়েছে! অ্যাডমিন টাকা রিসিভ করার পর আইডি একটিভ করে দেবে।");
+    showToast("⏳ আপনার TrxID (" + trxVal + ") জমা হয়েছে। অনুগ্রহ করে অপেক্ষা করুন।");
   }
 
   function renderWithdrawHistory() {
@@ -1641,7 +1641,7 @@
       if (pendingNote) {
         if (submittedTrxId) {
           pendingNote.style.display = "block";
-          pendingNote.innerText = "⏳ আপনার TrxID (" + submittedTrxId + ") জমা হয়েছে। অ্যাডমিন টাকা রিসিভ করার পর আইডি একটিভ করে দিবে।";
+          pendingNote.innerText = "⏳ আপনার TrxID (" + submittedTrxId + ") জমা হয়েছে। অনুগ্রহ করে অপেক্ষা করুন।";
         } else {
           pendingNote.style.display = "none";
         }
@@ -1649,7 +1649,7 @@
       if (sendAdminBtn) {
         if (submittedTrxId) {
           sendAdminBtn.style.display = "block";
-          sendAdminBtn.href = adminChatUrl + "?text=" + encodeURIComponent("ID: " + userIdNumber + " | Method: " + gatewayChannel + " | TrxID: " + submittedTrxId);
+          sendAdminBtn.href = adminChatUrl + "?text=" + encodeURIComponent("User ID: " + userIdNumber + " | Method: " + gatewayChannel + " | TrxID: " + submittedTrxId);
         } else {
           sendAdminBtn.style.display = "none";
         }
@@ -1700,7 +1700,7 @@
     document.getElementById("topBal").innerText = txt;
     document.getElementById("profBal").innerText = txt;
     document.getElementById("wBannerBal").innerText = txt;
-    document.getElementById("topUserId").innerText = "ID: " + userIdNumber;
+    document.getElementById("topUserId").innerText = "User ID: " + userIdNumber;
     document.getElementById("profUserId").innerText = userIdNumber;
     document.getElementById("seenCount").innerText = count + " টি";
     document.getElementById("seenEarn").innerText = "৳ " + earned.toFixed(2);
